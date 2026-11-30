@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048619;
-	b=o0Bu3BG40tfXJV1OFpdTGZO4lsg2JxQblKYPK5uo2r67nwSLqJbdneUpA1eLwl3U1R+R
-	 DufdI/fTJfRTpFeeWChGTe7fdgdEQMPksbEzldcmSX/EOpCd2tLQIyODRlJVnLQ55Q1jW
-	 Npb7GRpweHZYrOJONjnxrAK4n9Pdrw/5hJPQu8hOCsOQ0waskO2F5Qw11US9UH6X2t0qE
-	 c44zrpBf9EJs6tG9bFifzn9iYxi3VEdQwFAgZvf5JjEJ7vwwubIHGGvLJiCY8L3EvVQR6
-	 iQq300lNBAWOMtCQnB2qBC6OEccIK0JLhITwrey2g3dSym5FaQj0dGAVIX3RNU6RLrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048619;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c00hy2rbj3T1nGFpyb7xBRgLH+sLwGRJyt0W0TDnqdU=;
-	b=Zt1sGM/FALn488+ZaWsyBKcWCFvPe8LLwknA8SrgBWADu1wUyzlW2mb0lPvVm+5a+Foy
-	 AEB/u7gfdbORxzCg5BvG88TkLPVFeqCoY6e3nxMk5pxd5F8XuyYKmu/CW5u2zMXkVgaow
-	 o1LBviwMPNO1U8ZsxexwZ4fO0j7uFebLjdPGtPcF3JIsCp8W+8NwEYZC0jcS9uGY8gMfR
-	 ewtMuidJgPC1WOMNcvVN9iSIujwzB7Ba8HBZjWF99rd/7GpbNpCRjrL+R81Jvnq3cwwNt
-	 qGvMfjm1Hbi+SFAQ95cT6khigwgYTGwsCgA8c1EF6LZoyx+bJYM4iC99kew9BQxtGjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNKS7upq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796052308;
+	b=cUJ5jmPh+fo1vg0ZycevOJ+1os6SGL0vSDVzmfJ1KCcPOOHPDdmFhEdz/swYOizkoBcC
+	 mFZOj8nmTpY1mNZLpFq43HjceLEDbeTaJUqb7Ti9kDCYuEzDd61eCcikl04ViaRUnwkCZ
+	 RZucciNNvxDdO/9Lm+exPLWQDk7ZGZ1/axNVlr6LE3/Bdohs0bs2uq2P8LbuJ9YdWJux6
+	 4fcTFykJRgqU+2pXHJTa5looGR3oaZ7pXlf1hubUntEINiWMkE4lbKmuKPfNx2FLLceNi
+	 4WOOT1ERtRxHvIJEEPeJpyf1i8+SffEVk1dgd2kjHTUDRISNow1dRdSfV6Jt7dpc5FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052308;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+	b=bg9/DTN78RnvAUNXw9AWe/25+CkWMR1C/ADxF8sVdfH8oM0dQLxP/YwH9jd3KKEIS+EQ
+	 s8+E92t4DvmFmNf5qZ76Gt9D7OcKmklWMrwAm3/Jmt/9phq8IJNfjQUxcMYCA3G/pDFPM
+	 lHQE9gP/qi87FWO+3Cudn3qwH8UtnCLjXqNT8X+6KILObt2aq5UfQ0bDtjk6vGFZ6M8QQ
+	 eqEpYwhYruM7zteD2ZPGoPAnWXBppzYLtjvzZNEJHOh5B6G/Cu31pDoGh1HYcGK1zyZRd
+	 fgKbFZqrw8wq41zgDyVfMFJwbK6FKfTSTSEG62pdctb34IcOg6KWy1EWCliqJysGyog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KJ1/MqUh";
+	arc=fail smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0532606A32A;
-	Mon, 30 Nov 2026 14:23:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6696606A329
+	for <linux-unionfs@vger.kernel.org>; Mon, 30 Nov 2026 15:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6696606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNKS7upq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5674E1F00897;
-	Mon, 30 Nov 2026 14:23:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048619;
-	bh=c00hy2rbj3T1nGFpyb7xBRgLH+sLwGRJyt0W0TDnqdU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eNKS7upqiyvN8ZQ4f0DV2DtPfGbEm+ebM7fdzUEw2zt4HscMcLwkUBHhWu9G2XhFX
-	 jdEbu0rSmLBwM3lgH/p906h9kBwTdQEug3kMrcdBoswR4xfQV3/gT2qPoB4DoLFGMu
-	 cHBLYl4E70iWVk+5262B2bCFqcq9hYL1rrnt6N5jx4GRNCn++mAXsg3En5EZuecJTn
-	 H3ygcPEKNjITXaljQhfKBUbST6/aSBw715YJ3Pf/nKorhWGi7cxEX24cH4JglDKmIx
-	 5uPjv6Cu3t2pZ/4R30X9EiQY5azCBCH/hBr4HRbyAsIjHQBZGwj7+Lw2mTXUB+sEIl
-	 +KrdPoZmidFKw==
-Date: Mon, 30 Nov 2026 15:23:33 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Amir Goldstein <amir73il@gmail.com>, linux-fsdevel@vger.kernel.org
-Cc: Chris Down <chris@chrisdown.name>, 
-	Miklos Szeredi <mszeredi@redhat.com>, linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] ima: handle errors from resolving the real inode
-Message-ID: <20261130-tresor-jungtier-stabil-0d2400376d46@brauner>
-References: <20261116-work-ovl-d_real-v2-0-90564c4ae347@kernel.org>
- <20261116-work-ovl-d_real-v2-6-90564c4ae347@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ1/MqUh
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so13383523a12.2
+        for <linux-unionfs@vger.kernel.org>; Mon, 30 Nov 2026 07:25:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052306; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ktxeIIQAnJuNeaQ8+4DltWa8IsuBj5gtu0TFyj3SFykOzY+5xT7BbI+m2bJasc63ZX
+         c+5XBlXdaYuJEcRsp9UqZy1Bbbk+W+tjOGzMqrW3k4/rfNhLSj/m5ohi9THIefWMBLnw
+         alUFhhp5g3AXsr/fWN0sbZQNREKLrxZT64syN22BiAJ6gsOH98j36PCE/4uRqfph2c8m
+         Z4ykeKLCFoUnLEI/n5pK8FSMh/YMPLjakVIpW6kxVIXNPjbt0D6NO/1eUdednPJRcGww
+         +g0M2dp3ViuOy/xTsODhVq7pMcvFzhoHMArs/hxJZkQErYN+3TBwtRqBsmi1tdQV2K3y
+         MfMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        fh=WhkugIDew0TASXG/JeryLtiVobJGfuoxh0/vaN0kYZE=;
+        b=PNYS+l6ErVWIJimWV9drGWKxEcilPvBjbDGqSTAYcZv6VMXu7VVxD6/w5YpYfpa3z3
+         vLpm2i5WYEzhmbwRerd4/QZjkY6rscwBpavput/1/FlEH3Gdf7J8yu6QquVQOVlp9pwz
+         6zQm+PeVNzdSsuCZwrkNjigsBuT0iw3LVWLhvKxIMBezbe3tp9DZTQVY9jUKQoT/CojA
+         EsKQw6MqEe/E8KRbsiqtYQ31IFm9P+yv8Jt0udlfnE26w88Xzu1aEcdeK/xdGWjlfQFi
+         9/vXNcHUb8WGx7yI166qnfI0ySYZLxNlWQdlpf8+7tet33l/FkBvSHP2LM+vUdPfELRT
+         CX5A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796052306; x=1796657106; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=KJ1/MqUhvkaBlzn169apsPP8k+xofonOrMt+oB2QHyjmUbSkGNhpIJNE5EjdmNXsyu
+         SxKZ0uTXBG1953YcOq46UY4upAq7R+z/fsXUl/LLavbTh58m+JeTmvrJBx3nUKtYAHVs
+         4/ia2XWB1ThjmhgCC+amnmgzwpixssvAt0lnG2prbUuIfBifV+DI0VmvdT8swFEFrUk2
+         mW1TvZ7EirYgPQ3bO6XsvM5GtbfcOd+W4Rprh3neXR56jSvfVGfGS/GY3T/LZXxR29+8
+         mnXGCPX2zU6nDZZHtwufgu7oGD6QSEKsg9Q5ek0q653IWdfB5RhqBC3E+x9D3h3fRVUS
+         zO5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052306; x=1796657106;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Rg46kRYAQxLyekrDuxz5bmPQpgbg4/Ij4oq/ttXK5nI=;
+        b=d7DTD/jSTysHMKOUpilmC0TuEaerP0eyQe2CRyykqFg16XVb1t+mvH++XFBskyGDsc
+         9V+X2ucmCyeSNN2fXisiC+VY8TyiwQf8K2fCgTcEuJKMu8Aw9YJlEpmqB7Rb9VDrLsS4
+         0dL5lnJ82sgOYnqa9Rpip4PFPUy1eSvVYYskz0xZffzdzpPxzbE7UL8T3Y1ND6OVPB7R
+         eFIYABE6liIp9HIvUeXXqrlVQajGdFY/+6LhY8jzwvoiJfGYI9eVonng8a+ebztIAqd+
+         bsS0iDijnKIOuFU8j0qDuwMF0Il1jLnSKMj1Ri/z5GolAlL+YA0fWu+qT/UAZ3vbg2jd
+         56mQ==
+X-Forwarded-Encrypted: i=1; AL+hErFO6pMyau5yGbOZWs6+0SPWZC7d2eDFaIVBwKnYmOPhRsVjr4mx3qbQlEus7qU+V7/EVCyYE2Xor4SkGh/S@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EA8iThvJa8GiIC7lPJSCoUg8pT55dfP7PBWXYM4BCdovC+xId
+	VjIMNUg2o9S66YstSvFkhUv7biBQwJe0tkqtQLQzTUuMnOhzD25p0B8F0hAkIASPQ302QG71hKY
+	TtycbIKZie/3FmExQwCuiqCN8lEKQRK8=
+X-Gm-Gg: AZFdTZexPuriX7EnXlS4EXfynVF+zJuTKP/YaV7HmUTvhkWQY3jvhUMoGd8IeJrigAn
+	RbYMi3OnGnKE1B141kVPsVeufdyAzBg3CMaGCnBeZDb/HQ13KYhzO3tmn42zBuo6Mj7rHIiTgdD
+	juMqt8PO8L8YwLS1eYyPliqQxC4BO/89CueP+uTVXhs0O8oyikM3ysvxCMZuT5aMrOg2A61uYoD
+	zYV3l58LyHRRMiY1UYnmWe9qSVKmOcIpBNfeLaRmw6EIAyg8VjCNopIXGhtQ1Z4/kxp3uSTFfQt
+	zETTMJJwsfxWBlic5yPEbDSmnOuV4qIWrueguAHN6dHg0EFIwyWNMF/B9twtt3bTGFZi6gavlF3
+	Kz/dbIw4/VJrqby7XUPaZPrx42msdpFzZp5qv5R1OtFBYnzSjP6s6HHU8JoIDGfceIzIfUlW2db
+	Ls
+X-Received: by 2002:a05:6402:51cd:b0:6bb:db98:d956 with SMTP id
+ 4fb4d7f45d1cf-6bbdb98db2amr3291586a12.37.1796052305986; Mon, 30 Nov 2026
+ 07:25:05 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -59,34 +105,92 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-work-ovl-d_real-v2-6-90564c4ae347@kernel.org>
+References: <20261129024233.2361718-1-koray.fra@gmail.com> <20261129024233.2361718-6-koray.fra@gmail.com>
+ <aw134JzylIXPJrDV@aalbersh-thinkpadx1carbongen13.rmtcz.csb> <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+In-Reply-To: <DN8LTF94TLFK.1NGER7L964334@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Mon, 30 Nov 2026 16:24:54 +0100
+X-Gm-Features: Aa3M54pgzv4GzH0FXNAsv9j3r6DHDWg4UG9COmhzHJtvEppiwG9oVaHLAWVsEIA
+Message-ID: <CAOQ4uxj4=Wocz0Kv0tYhj3f9FdPqyt5ET0aXTqkebe-eWt9DJQ@mail.gmail.com>
+Subject: Re: [PATCH v3 5/5] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Andrey Albershteyn <aalbersh@redhat.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Hyunchul Lee <hyc.lee@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 16, 2026 at 10:44:03AM +0100, Christian Brauner wrote:
-> Currently, if overlayfs fails to resolve the data of a file it hands
-> back the overlayfs inode. process_measurement() then sees
-> real_inode == inode, skips the detection of changes in the backing file
-> and returns the cached verdict.
+On Mon, Nov 30, 2026 at 3:10=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Mon Nov 30, 2026 at 2:33 PM CET, Andrey Albershteyn wrote:
+> > On 2026-11-29 03:42:33, koraynilay wrote:
+> >> Add documentation for the fileattr API.
+> >>
+> >> Signed-off-by: koraynilay <koray.fra@gmail.com>
+> >> ---
+> >>  Documentation/filesystems/fileattr.rst | 530 ++++++++++++++++++++++++=
++
+> >>  Documentation/filesystems/index.rst    |   1 +
+> >>  Documentation/filesystems/vfs.rst      |  19 +-
+> >>  include/uapi/linux/fs.h                |  28 +-
+> >>  4 files changed, 568 insertions(+), 10 deletions(-)
+> >>  create mode 100644 Documentation/filesystems/fileattr.rst
+> >>
+> >> diff --git a/Documentation/filesystems/fileattr.rst b/Documentation/fi=
+lesystems/fileattr.rst
+> >> new file mode 100644
+> >> index 000000000000..9e3515dc4517
+> >> --- /dev/null
+> >> +++ b/Documentation/filesystems/fileattr.rst
+> >> @@ -0,0 +1,530 @@
+> >> +.. SPDX-License-Identifier: GPL-2.0
+> >> +
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +Fileattr API
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +Overview
+> >> +=3D=3D=3D=3D=3D=3D=3D=3D
+> >> +
+> >> +The fileattr API provides a modern way (instead of the older
+> >> +``FS_IOC_[GS]ETFLAGS`` and ``FS_IOC_FS[GS]ETXATTR`` ioctls) to query =
+and modify inode
+> >> +flags (like immutable and append-only).
+> >
+> > Note, there're man-pages for file_getattr()/file_setattr() merged
+> > for a next release [1] and [2]. The `struct file_attr` man page is
+> > already merged in 6.20 [3].
+>
+> Ah yes thanks, I was indeed modifying those files to add the masks.
+> (But I'll probably finish those after having the actual code and doc
+> finished)
+>
+> > I think it worth referencing these and maybe focus this doc more on
+> > internals?
+>
+> Yes, I'll update the doc to reference these.
+> Should I keep the doc with only stuff that isn't/won't be in the
+> manpages or have *some* things duplicated?
+>
 
-Ok, Mimi asked off-list whether this is limited to overlayfs with an
-fsverity backing file because she couldn't reproduce it on a simple
-overlay. Answering here so it's on the list and because Mimi said that's
-ok:
+You don't need to worry about duplication, only need to consider
+who this doc you are writing is for and then use common sense to know
+if this information is relevant (hint: all possible error codes are not).
 
-It's not limited to verity. ovl_d_real() can only fail for D_REAL_DATA
-and only in ovl_verify_lowerdata():
+It is NOT for userspace programmers, it is for the kernel and filesystem
+developers. For fs developers wanting to convert an fs and for developers
+wanting to add some new flag/value etc.
 
-(1) lazy lookup of lower data
-
-    For example, a metacopy file whose redirect points into a data-only
-    lower layer (lowerdir=...::data). If that data file can't be found
-    then the lookup fails.
-
-(2) verity=on/require
-
-    If the data file doesn't match the digest stored in the metacopy
-    file validation fails.
-
-On a simple overlay without metacopy the lower dentry is the data. So
-d_real() can't fail because nothing has to be resolved.
+Thanks,
+Amir.
