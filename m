@@ -1,99 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796249488;
-	b=r42KWv6pxhwcl4+GBNGFise9rmkovfSAoehtYLZYyLs2tAPBl3Y4KpzRdBWYY+OTjMuO
-	 v3xCmSJKGgYT7KjC8k8KWApqQXE61OJIw1G+/fgNccUJD5q9ArqPnwN/L3UdOghxiN8pS
-	 4rRjAjk+wd4XnDcW5pHJrc0u9EoXJC9YveUWg7EN8MzQyww2pVoQW8pyuItF5GzmB2aPa
-	 R/HU8qQjzHUo2KzT2j/UGpy9hgic8P4iUetI8BavQfAFz8SU2w8r5L5rBNHg3ef8agR2E
-	 DUbAUqJDHD7JUeLAp7hnEU0pnSAQcR0TRoGQpAq/37kNF4wCeLU7zZhzh7XnvxKImLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249488;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796263461;
+	b=ncYTv8ReEHNeFKp5x7xPSkoGm0UXn5bSCSzS8uSY9EC48r5luH7filEygems6axzqdRs
+	 KX2B9+x8A/63CLVXGrrbNL4gKGdgaNYaYpLYapb7faF3746aofYrhpmSOBwjDUhAL/nHV
+	 BOa4gf1gDHBllrvZyCKHLl7FHQPmhQco8gc0rn74+HQIk3sbuDZwcjHwCmeYyS2hp9KJY
+	 0yBzxAYOBZgxZQ8/pOpurX6+q+/0rWS6f1fS7tj/ZSVLTywczNH9a3jltS7ckQ/bqjZ96
+	 ORQnBC+YZ9aN6nw/yy/FYmUIVYkmkm7bLShTp+MxlLQkh24LIS5seRYeJpmyf0H0uwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-	b=tSJuRDkcnNyNAtWwK/wRJsU4Bv+rLu+zJ4Opr/mHBoHDuxIZ2cJHzVjPco9pQPawv3p4
-	 72WtJRC7WCyh8gFWBvbgR2Fr5iEyM83fBKbn7RMAZraawbHSglXfKWmfZL12EoJQAUAgp
-	 vjhnJ/AXkrYcUkAZpKht3rLZO6tz4hqStLpm8pYSj59QLscKvxgIRyBKpTIwHIzj1gdIP
-	 gFuPUv+MI+5VyA0U945+CIenXLBiKFgCRsY1w9vcOspYrpXAHGXaEPQYZaStdMrwV1/xT
-	 Vog6ZjK88fp/29Y8Y4evnSMW6KUxpG4A4hQ2fAS9iMhnfxiApBigTIiu4/UdEVuX24w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBme54V+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+	b=FIfseGAPjUebWv1Ffj4zpZjwU+sfWN1JfFlkoChoI0bAL4KO7/erMwu7YB1ljTE91N7B
+	 wmiMohobhTWe1A51CzuRfliNF4dLbfKlIc1VpAxl0Of1luVAGfbNHcHtZhxeGtEp+rcdt
+	 e1ce3xAIq9R8Hbw89ERK2Q9WDLl4EcSQeZwHcs7jePzDsMEcZZyiVPyYJiQqONRFbw9OD
+	 zFWQ43fJlOPMjnvMyg1pFNc5PtYR6zc3YTzgLpV6m5LN5dghqn46SO8E12UzgLZ+Qq//Z
+	 cNNPo1c879+4CH3mgD4/xvZYrElFv8vJF6q4InVp1BRPpPbN1jnN+4vnd4eqdCOZrxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lA3o+hNN;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D740606A32C
-	for <linux-unionfs@vger.kernel.org>; Wed,  2 Dec 2026 22:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D740606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0EE606A322
+	for <linux-unionfs@vger.kernel.org>; Thu,  3 Dec 2026 02:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmnk.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBme54V+
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso10046702a12.2
-        for <linux-unionfs@vger.kernel.org>; Wed, 02 Dec 2026 14:11:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796249487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RWFo8UXkKaK0JbufXzGGrjR2Wn1T+H/MfJQ/ZfKEdJtGcZcLvBo5kHsy+l7YHdggYO
-         eyU43CNHzz3L48RebvnV5VYif/Iu6PPaa+k2caKJryUUsDMS96KV4EY5jTaZ4Y7rLHUn
-         xjft89pbHCTCZ87Z6rM2NOgAqXqKPxGTp65MbLloiCdVNTTfpqS3I1GaCl9Db6Z3Wus4
-         s7Lvvpz4gcNJpMt8NNoTrvdkFkdMI9Uwk4s7G+5zNqxZjqX+xICw8fdyt3LKOsAdQm9i
-         EQTKWLf25Rul1sAhw+Nh6lfTrKTwgwbYRNqwGUXlp/PLaQOc1ySeGP8RhZHI9jWvp/e0
-         MZWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        fh=IINtfs67fHemla8HlCopFPyBvCUPKDhVTqhITsu5ozs=;
-        b=CfpOPTPcoYjHppdGLCRidimyyBdVnV9mihAkcgrsuXEa5wkk4VzchmV5/gTXktP6wS
-         Q1CZIcKBPSv58mxpL3y6vVesvVewD4/T7Y+UwWoBYFANnOpzcwAk2UkBroxfMDMklDCQ
-         HB9VKMJO2BgtiWKH/E0WITDSJYKEKNXV3GO0Qe4TZSvTsvqehJ6vVgPb0mOWSkPuLxT2
-         ZNxuMv8YoDHRAeuJCDXuxHCOwPTovJ2yFUoAOPccV44T/H/EFDeIVpXY5iIVgvKmCIPn
-         QsvZDrOJ69HjTBgd8QhigexiW0TeLagmexnhpr6AE3Xoc3lsb/RGSfUMhkZiihJYNVHV
-         vr7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lA3o+hNN
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso70576385e9.1
+        for <linux-unionfs@vger.kernel.org>; Wed, 02 Dec 2026 18:04:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796249487; x=1796854287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        b=OBme54V+qhsbHGayFYDGK44PMimKsNxN9+tVC/KoLByEvqxcgV7TyevzQk1G2J9jG8
-         3GCAix+8hoCYlxLZMRwyfb3skccPLoMW7Iez3kpILCi7Q+06pdjt9hh6wJ2slw29Cpwa
-         wXFAJ1cbmkZzeKzeDYgbYWFFfhU0/k3uxXJOeyDYxJu3zaDAqEtTrZ7KfoMjw4uK3T+0
-         TYPWCg8jtSOeFU1Kx/UJMxlacrGDohOZVZl1pPTlknvCWrMg1W3qLFV993Qs/I9URD9v
-         kJ0ul4Ju1vW1pCKUYVXhpRY14LbSv05GtQ7V020tapxHmzaPlrCq9b7nMOMsE/lPVl6O
-         85LA==
+        d=google.com; s=20260707; t=1796263459; x=1796868259; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+        b=lA3o+hNNaxHA2L6M08yO1BtQhUVu/ggxAlVXopPeCys9lQw4SSe0p/PYOymR7N7FGm
+         rcwKt8oIEt/z6V8gzUl13YYWW5AOm4bGHTflbwkoeMi0YiW95LbzatKm7s+tAdMEvxR2
+         BfVyUC1HsNqid84tjV35q353D+CD8MwTXMVDOkkV/AMRKJBrVlXFs3tMOvKDzC4Op1+V
+         zK1W0INdFV9rzN5UWJexsBVBhtahXYV4CEFzTVcX92CguPbMX5RX45fnAXysn/+r/8ht
+         YdFsbAHVEC8rgUiKdyPiPSquqpU7M9d/LRangJ/J0bDGpAMuSK5fSbfXG53X8AIwTxEv
+         mkNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796249487; x=1796854287;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796263459; x=1796868259;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        b=fuQG7ibISxJP6iC+ousnYmBj85t5/8ueqpb9lmbIxy6nE2cZbEsUBX6+U1J/rnbHxR
-         l282lTHvebI0Z1KV4z9qN2yS1iCw5+VSQnYhk+9yyIBrmo8toqNH/vz8yenwwEIxwnhz
-         bgT2mbOwAuHgtIm3VUFcyMg8CNyWzvq8+PxpYPr8ojYilzf4cleeV1TufdsS47VRQMZ4
-         yQj/Hu9VZkBe1HIeYyKdg+dTQjHalcF3i70gPQagMg1UTPn9WrqKBl8e95tJf5oH9irR
-         xSO7FTz6V3fXLzoOdo/j5+2I+t5TObyfazauslPZe5zliTGnJRj4xcaa5CrnM/vGhaNn
-         /PKg==
-X-Forwarded-Encrypted: i=1; AL+hErHyZ/z1ojHLsVwelhFb+XJf1M28enzTicF7LAzgxqmeXLVjLvx5bbKxNw1SeQUe3l2wxS+5oVkN5pYNEpv6@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0RNagB6erVlbqZa9EjIH1bPK8/0Bv+yZF4nKxUj1ncjuDBsmo
-	mM7JI++dr9vZ30K7Ogt7VOzmarXY4RlF5UZGAnpdCmrubFVu6SFhZ2nD5U7qqRq574He96TKOeD
-	qxn9U0bzXnbu/xBxfFsTVFs5hsNjvh90=
-X-Gm-Gg: AZFdTZcuft3LGx75o/9yskQuLadxuuzNk6g+yF9iYOC0nJPoAJxL2sJyPKaz8xhUZsn
-	MM55i4XeABEZi+9j3S9fRdvy7iGrluYzN1FWQK58MlFZspNdIqiauBM86F9Dp+/it3EqidiTLct
-	pNLPOE5Rnd3wb5Dcp00BvU8Wf5yeVRPxHDepK6qlJR/MYqrnjX7AxxtA+1QrzS+8spSPDLYv+wJ
-	j80YHphRpRUMtoQPOCRWL8Jkjb9q2jJZAW93Gnqu0f0vTL7JN8ogkIJECLVHJ9mdrAgdyrylEA0
-	YAZ9voU2d6NnAOZoa3dRARqksLRDMuXnzZboM4kNDNj1WNjY/O/D9lDR+r8yA2+/RgUZdi/N8b3
-	1mz8z1ADk6Hju/d5ECe4lV4RpY3J1cb8fVCSSdCV71IzGm0q/IElseCoqRwJ8AKNJUsQ2nA==
-X-Received: by 2002:aa7:df08:0:b0:6b7:1c:eae6 with SMTP id 4fb4d7f45d1cf-6ba37d63d91mr22143110a12.10.1796249486604;
- Wed, 02 Dec 2026 14:11:26 -0800 (PST)
+        bh=E7+BW2HEdqSFmkQaPXU+Lxd9ZKxjXhAoQGr1OnDgECM=;
+        b=K27wXrhV+3dojIbcKgLju/gOOJxLysFibe4QxqMFNgcKUzTbm8lt3PYW79q9wiA58U
+         u6bTYUAJMfmrIJbGxKHZHn3u7jfDQWjJ/PxG4Sd0VOa3BA/lOaKxiiKC1UUAPMlLYya2
+         oUdU8jntLNPa/WhJczs47RA4mGBCo6svyLlTlPVygawhU1QJyeyZATZFAjdRV4ziL2IM
+         QNdZGhROyM3cniiGB7CuF+Gq2cEvjlGMs1S+UmIpe2tcmlrOM17Ilp2bqa1wqN1OH8c6
+         DfZ27OE7wXBR6OtHU9tsJ3z/PeYxzgFif5tsTQ2tEZJ/+b4RErU5Rg/IjhIBri4C832r
+         xZcA==
+X-Forwarded-Encrypted: i=1; AL+hErHO3nlujoLwIiJFDeup4memKzSfYi9n//K7187os/4jOFkHZ/SKjZ1D/uiFnDM7TU/R2XyOZIANhHcJQkhB@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cf+BGWI9BvnreidTzbj6tx/taHv5sDP9xLt1VSOVlCFNqOmh8
+	kxwoVlV4j+YsfTANhLhhJZ/huYHvkG6BwGvYDs7tUKCsJBJGp4RFzxdT7hLUgzc9G6/IGRpSgg=
+	=
+X-Received: from wmil12.prod.google.com ([2002:a7b:c44c:0:b0:4a1:70b0:32e3])
+ (user=dmnk job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:1389:b0:4af:83ad:8f70
+ with SMTP id 5b1f17b1804b1-4bb88924f66mr828608135e9.35.1796263458377; Wed, 02
+ Dec 2026 18:04:18 -0800 (PST)
+Date: Thu,  3 Dec 2026 02:04:16 +0000
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -102,131 +75,195 @@ List-Subscribe: <mailto:linux-unionfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261118-b4-ovl-containerized-sync-v7-0-54f45743fe55@toxicpanda.com>
- <CAOQ4uxhXTeTv_ydiQoq6-dvbw-ttFKkdNVUJanKmF6haSnbFWg@mail.gmail.com>
- <CAOQ4uxgMO7DQVFwOsK2NTad2bwyktYr4fyeCEFWWVZK5pmqdAA@mail.gmail.com> <179615492018.2.4940547056624271653@bacik.io>
-In-Reply-To: <179615492018.2.4940547056624271653@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Wed, 2 Dec 2026 23:11:15 +0100
-X-Gm-Features: Aa3M54puSWvVJpH3fhhr-HXRqgmVL3bGj3t6--gPiYPeY5goAJHp9DHzyF5B6ls
-Message-ID: <CAOQ4uxg_NhTiVhG2TgQuVOB70e-EmvVBqtw29iwwYhcpOt+5hA@mail.gmail.com>
-Subject: Re: [PATCH v7 0/7] ovl: only sync what was written through the overlay
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Chengguang Xu <charliecgxu@tencent.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.663.g77904e546d
+Message-ID: <20261203020416.3569911-1-dmnk@google.com>
+Subject: [PATCH] backing-file: enforce write seals and writable mapping in mmap
+From: Dominik Maier <dmnk@google.com>
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-unionfs@vger.kernel.org, 
+	linux-mm@kvack.org, dmnk+artist@google.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 10:08=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> > 1. Serialize syncfs calls with ovl s_sync_lock and use dirty list as v1=
-2 did
->
-> Done in v8, and the wait on s_sync_lock is killable.
->
+do_mmap() and mmap_region() check memfd write seals, FMODE_WRITE, and
+mapping_map_writable() on the outer file before calling ->mmap(). When
+backing_file_mmap() switches vma->vm_file onto a backing file, those
+checks are never repeated on the underlying file or address_space.
 
-If the fallback to sync_filesystem(upper) stays, this would cause
-a (false positive) lockdep warning.
+Mapping a FUSE passthrough file backed by a write-sealed memfd
+therefore bypasses F_SEAL_WRITE and F_SEAL_FUTURE_WRITE, granting
+writable shared mappings over a write-sealed memfd or racing past
+concurrent F_SEAL_WRITE additions.
 
-And unmount and ro remount must not skip the sync on a fatal signal.
+Check memfd seals and FMODE_WRITE in backing_file_mmap() before
+vma_set_file(), downgrade read-only shared backing mappings to match
+do_mmap(), and re-validate seals while holding mapping_map_writable()
+across vma_link_file() whenever ->mmap() swaps vma->vm_file.
 
-> > Holding upper s_umount shared during the walk will remove complexity
-> > around freeze of upper and reduces the 3 states to just one dirty/track=
-ed state.
->
-> It does get it down to one state.  The sb_start_write_trylock() and its
-> fallback have to stay though, because freeze_super() sets
-> SB_FREEZE_WRITE and drops s_umount before it calls sync_filesystem().
->
+Fixes: f567377e406c ("fs: factor out backing_file_mmap() helper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+---
+Found with an AI-assisted code review tool (ARTIST) and verified in
+QEMU/KVM across shared writable, mprotect(), and concurrent F_SEAL_WRITE
+passthrough mmap tests.
 
-It takes s_umount again before sync_filesystem().
-If the walk holds upper s_umount shared, could a single
-"skip if frozen or ro" check replace the per-inode trylock
-and the fallback? That may be simpler and won't have the
-lockdep issue above.
+ fs/backing-file.c                 | 10 ++++++++++
+ mm/internal.h                     |  5 +++++
+ mm/vma.c                          | 20 ++++++++++++++++++--
+ mm/vma_internal.h                 |  1 +
+ tools/testing/vma/include/stubs.h | 11 +++++++++++
+ 5 files changed, 45 insertions(+), 2 deletions(-)
 
-> > 2. Replace inode references and shrinker with reclaim list
-> >
-> > Only an evicted tracked an linked ovl_inode needs to be added to the
-> > reclaim list and ihold the upper inode
-> > syncfs synced the tracked list (no extra upper ref) and the reclaim
-> > list (with extra upper ref)
-> > This should get rid of the shrinker hooks
-> >
-> > This is not simple but maybe a lesser evil than the shrinkers?
-> > Not sure.
->
-> I tried this and it has a problem.  I haven't run v8 yet, so this is
-> from reading the code, and I haven't reproduced it.
->
-> The reclaim list gets one entry per eviction, not one per upper inode.
-> The upper inode isn't ours, so there's nowhere to note that it's already
-> on the list, and one upper inode can have many overlay inodes over time.
->
-> A user doesn't need memory pressure to force the evictions.  We have
-> .drop_inode =3D inode_just_drop, and ovl_instantiate() and
-> ovl_remove_upper() both d_drop(), so writing to a file, hard-linking it,
-> unlinking the old name and opening the new one evicts a tracked, linked,
-> dirty overlay inode every time around.
->
-> Each round adds an entry and a
-> reference on the same upper inode, and pruning the 4 oldest frees
-> nothing because they all name that inode.  The memory isn't charged to a
-> memcg, killing the task doesn't free it, and only a syncfs, an unmount
-> or the loop stopping ends it.  The next sync then writes the same inode
-> once per entry while it holds s_sync_lock.  v7 didn't have this because
-> it pinned the overlay inode, so each one had at most one entry.
->
-> An entry can also outlive its file.  A file that's evicted while dirty,
-> looked up again and then unlinked stays pinned by the old entry, so the
-> final iput() that does the delete runs in whichever eviction prunes it.
-> That can be kswapd, and it can block on a frozen upper.  v7 had a work
-> item to keep that iput() out of reclaim.
->
-> I see four ways to deal with the first one:
->
-> 1. Cap the list.  Past some number of entries add no more, and have the
->    next sync do sync_filesystem() on the upper.  A user can then only
->    take their own overlay's sync back to what it is today.
-> 2. Index the entries by upper inode.  That brings back the xarray your
->    first suggestion gets rid of.
-> 3. Don't evict a tracked, linked overlay inode right away, so the next
->    lookup finds it again through iget5_locked().  I haven't checked what
->    else relies on overlay inodes going away at once, and it probably
->    still needs the cap.
-> 4. Go back to v7's pinned overlay inode and the shrinker.
->
-> For the second, skipping the prune when the eviction runs in reclaim
-> and treating an unlinked upper inode as droppable would keep that
-> iput() out of reclaim.  Which would you prefer?
+diff --git a/fs/backing-file.c b/fs/backing-file.c
+index c601b27..f0547d1 100644
+--- a/fs/backing-file.c
++++ b/fs/backing-file.c
+@@ -10,6 +10,7 @@
+ 
+ #include <linux/fs.h>
+ #include <linux/backing-file.h>
++#include <linux/memfd.h>
+ #include <linux/splice.h>
+ #include <linux/mm.h>
+ #include <linux/security.h>
+@@ -373,6 +374,7 @@ int backing_file_mmap(struct file *file, struct vm_area_struct *vma,
+ 		      struct backing_file_ctx *ctx)
+ {
+ 	struct file *user_file = vma->vm_file;
++	vma_flags_t vma_flags = vma->flags;
+ 	int ret;
+ 
+ 	if (WARN_ON_ONCE(!(file->f_mode & FMODE_BACKING)))
+@@ -385,6 +387,14 @@ int backing_file_mmap(struct file *file, struct vm_area_struct *vma,
+ 	if ((vma->vm_flags & VM_SHARED) && IS_APPEND(file_inode(file)))
+ 		return -EACCES;
+ 
++	if ((vma->vm_flags & (VM_SHARED | VM_WRITE)) == (VM_SHARED | VM_WRITE) &&
++	    !(file->f_mode & FMODE_WRITE))
++		return -EACCES;
++
++	ret = memfd_check_seals_mmap(file, &vma_flags);
++	if (ret)
++		return ret;
++
+ 	vma_set_file(vma, file);
+ 
+ 	scoped_with_creds(ctx->cred) {
+diff --git a/mm/internal.h b/mm/internal.h
+index 96cb55d..3a8bea6 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -279,6 +279,11 @@ static inline int mmap_file(struct file *file, struct vm_area_struct *vma)
+ 	return err;
+ }
+ 
++static inline bool backing_file_is_readonly(const struct file *file)
++{
++	return (file->f_mode & (FMODE_BACKING | FMODE_WRITE)) == FMODE_BACKING;
++}
++
+ /* unmap_vmas is in mm/memory.c */
+ void unmap_vmas(struct mmu_gather *tlb, struct unmap_desc *unmap);
+ 
+diff --git a/mm/vma.c b/mm/vma.c
+index c82e930..7a240d0 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -2668,7 +2668,8 @@ static bool map_same_file(struct mmap_state *map)
+ }
+ 
+ static int __mmap_new_file_vma(struct mmap_state *map,
+-			       struct vm_area_struct *vma)
++			       struct vm_area_struct *vma,
++			       bool *swapped_writable)
+ {
+ 	struct vma_iterator *vmi = map->vmi;
+ 	int error;
+@@ -2687,6 +2688,18 @@ static int __mmap_new_file_vma(struct mmap_state *map,
+ 	vma_clear_flags_mask(vma, VMA_LOCKED_MASK);
+ 	error = mmap_file(vma->vm_file, vma);
+ 	map->vm_file = vma->vm_file;
++	if (!error && vma->vm_file && !map_same_file(map)) {
++		if (backing_file_is_readonly(vma->vm_file) &&
++		    vma_is_shared_maywrite(vma))
++			vma_clear_flags(vma, VMA_MAYWRITE_BIT, VMA_SHARED_BIT);
++
++		error = memfd_check_seals_mmap(vma->vm_file, &vma->flags);
++		if (!error && vma_is_shared_maywrite(vma)) {
++			error = mapping_map_writable(vma->vm_file->f_mapping);
++			if (!error)
++				*swapped_writable = true;
++		}
++	}
+ 
+ 	if (error) {
+ 		UNMAP_STATE(unmap, vmi, vma, vma->vm_start, vma->vm_end,
+@@ -2754,6 +2767,7 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
+ {
+ 	const bool is_anon = map_is_anon(map);
+ 	struct vma_iterator *vmi = map->vmi;
++	bool swapped_writable = false;
+ 	int error = 0;
+ 	struct vm_area_struct *vma;
+ 
+@@ -2782,7 +2796,7 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
+ 
+ 	/* Invoke callbacks. */
+ 	if (map->vm_file)
+-		error = __mmap_new_file_vma(map, vma);
++		error = __mmap_new_file_vma(map, vma, &swapped_writable);
+ 	else if (!is_anon)
+ 		error = shmem_zero_setup(vma);
+ 
+@@ -2799,6 +2813,8 @@ static int __mmap_new_vma(struct mmap_state *map, struct vm_area_struct **vmap,
+ 	vma_iter_store_new(vmi, vma);
+ 	map->mm->map_count++;
+ 	vma_link_file(vma, action->hide_from_rmap_until_complete);
++	if (swapped_writable)
++		mapping_unmap_writable(vma->vm_file->f_mapping);
+ 
+ 	/*
+ 	 * vma_merge_new_range() calls khugepaged_enter_vma() too, the below
+diff --git a/mm/vma_internal.h b/mm/vma_internal.h
+index 4f73f0a..71b552b 100644
+--- a/mm/vma_internal.h
++++ b/mm/vma_internal.h
+@@ -23,6 +23,7 @@
+ #include <linux/khugepaged.h>
+ #include <linux/list.h>
+ #include <linux/maple_tree.h>
++#include <linux/memfd.h>
+ #include <linux/mempolicy.h>
+ #include <linux/mm.h>
+ #include <linux/mm_inline.h>
+diff --git a/tools/testing/vma/include/stubs.h b/tools/testing/vma/include/stubs.h
+index 9f5b8e9..e15d903 100644
+--- a/tools/testing/vma/include/stubs.h
++++ b/tools/testing/vma/include/stubs.h
+@@ -441,6 +441,17 @@ static inline void mapping_unmap_writable(struct address_space *mapping)
+ {
+ }
+ 
++static inline bool backing_file_is_readonly(const struct file *file)
++{
++	return false;
++}
++
++static inline int memfd_check_seals_mmap(struct file *file,
++					 vma_flags_t *vma_flags_ptr)
++{
++	return 0;
++}
++
+ static inline void flush_dcache_mmap_lock(struct address_space *mapping)
+ {
+ }
 
-Let's go with 4 with mutex and the single list.
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-One thing to watch: in v7, ovl_untrack() clearing WRITEBACK stopped
-ovl_wait_inode() from re-dirtying an inode unlinked during the wait.
-With a list, untrack can't see the inode the walker holds, so re-check
-the link count before putting it back.
-
->
-> > 3. Try to gate more ovl_track_inode() in existing helpers
->
-> Done in v8.  There are 13 tracking calls outside sync.c now, against 19
-> in v7.
-
-Nice!
-
-But we need a way to tell us if we missed a tracking now or will
-miss one in the future.
-Please add a check that warns untracked dirty upper inode when its
-overlay inode is evicted, at least at unmount after the final sync.
-We probably want to use pr_warn_once() rather than WARN_ON,
-because there may be false positives, but then we also need
-to teach fstests to catch these warnings.
-
-Thanks,
-Amir.
