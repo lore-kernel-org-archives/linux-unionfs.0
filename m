@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796317406;
-	b=0s7yKnPhcpBYfu0RXiui7TPsAZztWfnbwmPPXy7tv/ceWuyHYRkecH9NXBhSzvLxgYEB
-	 AjVluQJ+o1jIFPBXBUJF5dBauq/hnoKTsV4sTuvkksSylooGSn5pcmIGwXYDa73/SHyCX
-	 kHnh+tfNBntec34MiDMiIZ4af06YJqha0Y4nLrkKDAUMzp423R/o7i+gmkflFSJDSZBHf
-	 TZAx9Vhp+uUtXBF3Iq4/6WMBhsMB3utWUbQLOGH4FZVawWTZS3M0kjOt1Qx8IWJsBdP3b
-	 fBBVEtdpfIGbBF5nxNi8bXvxs5syUHLzck81b+4yeEMI/wRX227zqAU635D3OWqxtgA==
+	t=1796319793;
+	b=GfJHc7y3NRYbpyHgC1LwrgsSkv0odhGyyqdJIKuSAWqH3NicyH38WKuHGtuytPk2floR
+	 9JcCgBLhXxGK7Qf1Mvjj0TFYKIzg+5DmKXMA1RCATUTtRsVtKYMBNn54JtdM4ymZJSWbX
+	 u6Rjh7D75KFg0NlgDG98ESEmhn79xWicTh8E8SZva4KU7z48ynEQNFU9DvT8TLJkBD0sV
+	 6uhOeOHBs8/94ToY8160S8Z8MWepfeKKsR3Pcf/bRB+ncsnY59SQSC9cKD06895/aaekO
+	 ndhFWllhDXyN4IRn1jyOyvGlvcT2AD1FrJWjqUAaM/OOmosJks+FCiTDbcg2T6Nixdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-	b=NluGfVFtyceD0cypDuDcEJlW2FEwhQMf4ivyBz7YxNdq5k7jpGiXyVszvx8lPyjAwi7B
-	 PSeufUjXcHsOXOMHVZibY2lrjqKwUJw98H/GPglchN+xmipArIjpQ8emtqZPmEdNOsk+X
-	 EzwAJ6ys5jAJlZ1W1Wxumb2hlzw0MSMrIR0f73Ii9uS3Vtc1L/85IDsB26bYe19EL4ezW
-	 XfEBMdZfchE/g4ghAvi2VY47t0Ooo4H8+yEeBUa2IJqRkE0WD74+iBP0Mpf4EUXcwqkjj
-	 Hjy7wA040d2M4ouzCaWnxLihuwDb1BmV9GBfiyMc9U510C6PnOojQPRpYuuuj0UP/dw==
+	bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
+	b=NxfoB76FOVt+ckTXX6SOy4kVEBb1trE4XHE/04YNOGqDrk6MADYnOXhVPqt85si7eW1K
+	 JbEj0MGKBoTwMgznaa6OmSejjzC+OmK1V+DGlcXJvVa2+FuXNQYGhvqIGW+Mb1GGZwdYE
+	 tqRZTQJtTkawZAKRdSK5loZMQmPAw9Tik6P0hvVdxVdC4czXFNUY7ZBWrqwxeAEv40o4E
+	 rhoSKbZBqI/WImA7STbruX48UF6oPIbb8lCqVoLDTCDrK2KwVlTmiyLAozGpSe01mr24m
+	 KL4xXOZYhANPyizEXFH7MuySf0s7kQd2nQbNDrKVGa/H6XjNpKTbVtUF6PqNVDhqoiQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOPiOB1p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=HcCUBcFn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C56F606A6BA
-	for <linux-unionfs@vger.kernel.org>; Thu,  3 Dec 2026 17:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C56F606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF985606A32D
+	for <linux-unionfs@vger.kernel.org>; Thu,  3 Dec 2026 17:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF985606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xOPiOB1p
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so16401796a12.0
-        for <linux-unionfs@vger.kernel.org>; Thu, 03 Dec 2026 09:03:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796317404; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=HcCUBcFn
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0464dd6b6so1086225ad.1
+        for <linux-unionfs@vger.kernel.org>; Thu, 03 Dec 2026 09:43:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796319792; cv=none;
         d=google.com; s=arc-20260327;
-        b=Tvg3wMS+nvJWbYu59Dg3klUtkHwZwlm0bVQZocAph1XI+ohvcYLOmoojEKH8W+Klgr
-         JiD/ig1YnAJc01Qc3+u7pF5JS1+iiw5QHQFY4AlT444R0Et2aWH8XY7oMGK8SBzShvPm
-         mqCDjaAqgP582/LoPAQn7pm2l/3G1RFfz8dQNroedUhx2rSLm+l2h0XbX5BifTDk2uR0
-         CpTQuIkGE2hQd7dNHqugqe4li1tOTl5ZkRPJnkAiluzXCwhK7GLmcx5bIV5jiFDsb4FM
-         5T+AZENm2VK1v11U9JfSeQ6Nc/thfrxVegPqCpZSlb8J4amVVrLH8nVidyjaodUGkj7z
-         DgBQ==
+        b=lHEhG4+ME73ddX6oUr/eFUvBgzKUuhCF2OkJdBse6s1JzBJSv9/iR6E4y4GuhYyC1I
+         lvLSt4MHlhSCGOrOmkoRv9eOq/osHw9YHHEXxNE+vmMKkDur0KHoJQbNNAHRgnvM8+CA
+         kIta4oi5iggOehUw1PYJBhHEZj/a31rfAMwGiAI2nvwQaYq9jwbu8E8Ff/mNzHf1rLdu
+         sWRUjtjTCla055NiDWfmfhHVeRJQ/GfrX0J5Ky40Ka8UN1XsrJ1qdMaPO0ph6Sz6rHt7
+         dgy69Ig4FSl0JBWiA2RXm8RQCCCjx6aY4Q0WS4yJm7LTiE5Vr3m9rclGRrX3wmYgcolz
+         /lBA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        fh=Wn555Ac2djk5wkhaaFQTWQtylZfIzXk5pk71jKZE9ns=;
-        b=kYDeeNuFBKmQsQc718w6b0fRtJvS/+/aNrYA6u+gse8JiAn4KH+xpyIm3O+Hg74kKJ
-         IHM9mVZ0OK98xT24akoFj35cOOSAecUPCq5gpwAoeXCjEIzXA7fjhfSI3OY5fXD3RsAQ
-         71RoLnPJkDyumAqC5qst9ghhwBlDmq5cPtIi8dhpq0wSY9OSwnlcBLjEQL4DsEnvYtAL
-         yAZL16202Qme1sHAep5FkekwD5BnjzL+6WGJWn0nn9f/YAmhEDR7ILs0JWGt5b+RWUHj
-         bgueBW+ioTP/A382j5HQqW3Rr7ff5GMTDUCdzMWdvvvylxdlyR/FALxbkluiUg7u0Pmn
-         SPZQ==;
+        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
+        fh=ZlwNn0rQw9Y+azHr70FL2LZGc+ErH6WrkmWHKXRgOVk=;
+        b=Tyw4IWiuhOCo0VT7IQBp1vxBQDIU+Z3RuNevki3WLNaa+NdtgxUubpzf/IpEpuHBCG
+         4AOTT4FZml4lwGSUFLh231heynqNkyc/r72JxrUM1fskzBg/vQhCZumW0jHqpWFGXLrm
+         NKuBl7tBhX6wHQ/LTj3EoadmgZScoFuW6f9E4z/RjLqHktxYmurqEts+huPjh7bj5m3r
+         uXWXLF+zq8QI26OylPzNtwx0PGtUz5LwY0pw9XNEVWE53o4ZosQHOFeBUOZM1Et2KY9r
+         lNU0UR7OPw11Zys6pMvGS1wlxZeqyuHvcDD0NxcMk51eLURM8iR4rkEotU2XDvGpCd0b
+         Lxbg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796317404; x=1796922204; darn=vger.kernel.org;
+        d=paul-moore.com; s=google; t=1796319792; x=1796924592; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        b=xOPiOB1psx4z4WTbEt8msalo0o4oHviQHdHixNFbIQtfODDRHoOIlOkbGz5BPCujzR
-         YpWvs0mTMWy1Oi2pRQcqDC+nCTJUrKZGpnH8yqJGTTt8D10aMLDXzWEcVwyy84MU4ovT
-         ZnaRWR4IP3LUuGwhsNRyrcTLz677C9b3JYq7BJFYQkfxFhHrofcdQl+DzGXvlBowE1+f
-         2jyDTvRryGUXxD/EPQ6k8Yjk4p0V7S/sJ8H8QxqasbbhQ1w/CP6WHx7izARm5Rz5Tzau
-         UzOtatxfZilIWzd74joR/iVLXX+ND9AAe4PUjOV+t6hWkz2NhcR95mNLkw2a5cEIc3DY
-         ubBA==
+        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
+        b=HcCUBcFn/Ex3dGMnOOlskXJX1QsVM85MFyvljfy8mqFgo9EzVMjkmuGyNUjrL/41oE
+         FzWDXZqokWM9F93JAq6B1oyrRFuKzCy1GPmWaViUnGigRnSQOUtzBucvU4i8dTDNgPhF
+         ljJxfE/ae6Mdhv55OhmimHUCNTp4XZu1Z1+zc8q0TppBoxIRkdgh7mDlfKN19BZ79tjZ
+         hTu0F3MHJzmTSSi/Wb0bQeiAAjiiTyfAlqxtnuw+2ixFMZ5t1XTCXRi6VyM8qwTYeikB
+         VXLcgF8w6l0ZoycuPdnV5kGWWTwgvpTDLR9+OJkIUAM30rLjiXF5MuWsjzPzgeCA+9mo
+         BGDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317404; x=1796922204;
+        d=1e100.net; s=20260707; t=1796319792; x=1796924592;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nxf0fvUfwai/TjulfTBEWaZzItsLWg8tLAGS+g4dEAo=;
-        b=jygi3RAqRqcACnpoxNbKl+WGJVxMqm3hdGofNDtfdvPvNTZnmKKPaTwReJYTxF1DDs
-         y7UXRy/C04VMjGh+aSiqqjHvEdrCfYtOEFsmmteyttPBxiGjpe3gOYMjhxKP/3iWJLSS
-         ChkZciXN1VERuY2pT5wnOQobDLjt+IFZCZsZ/DA0bU3z6OztccNf3P66sCJdcWh/xews
-         55lJLe19hc+TjX6KDpqmFTJIDtqzH6zWz0ihINW8Fy+ZJL+aP+ee0u672Gw7aDGSK4ix
-         aDBxsyxkMdRHVMuTdhExanw7DWILA0aQyCGV1h1i3DJOQOL8atsNpuzYP1YHzzsWJFck
-         DqAg==
-X-Forwarded-Encrypted: i=1; AL+hErGenfu1BgCqA4KWMEe8WoNCQbV/H01vyV13csYZ7XYVm0Va2yKXlbyxhPX90mSVKJEUpPoomjAyinaMqWXI@vger.kernel.org
-X-Gm-Message-State: APuU4Z91EDbdCC89zGMXFmV3sNiYoNwF1gPWm35u+y+8THgy8qVP8xoc
-	rGv6W3tyL61mhCEwVUo7pKbTmaXNCvU2TKyc+Emx2YY/9bXpgtxYl7+L/Qyp8B8IKUK8Vv3LQCX
-	GrVdM0fHeM8Jfrb0t3rKB5OIofottHE0=
-X-Gm-Gg: AZFdTZd9Uwgx7qgZI03hATN4kyPKmLPqeWqVf+gVv9vCf4u0B6/2k7ZO0RV6HcepRAh
-	2+USQ+R367Rhoh/Weq1bYLm4NWRkJJSjquw408GI9sL0Tbhq31QBLTjh+ebmCeVGQABlS0gnll9
-	F/p87NLKvciQ9617sNSTrlltGNYKHlCUUCCwaCRu0pwENcM7ozu1WDBbltRN2776nQqn6f/MrMT
-	mN00CYlKicggcdOzIhYzhRNriQZsceSz8gA//0cBmPYhQzwJ1K7WmBITcuXq5I3gBXGgPK0yrF6
-	yp2xMRevvYwMY13czKI0pYsrdNy6OUvadcrvDpXlXfe9tDn1fztC/IGg3XUGT5aV3lksl+2NSQy
-	mVrvmI2LGdp/MWy8o3+QFr1QuXJfGhxnQgntdMAWfJoG+0cQSY1U/BmMVPV7DRV2+o0OE5nzLX5
-	XSuv1Sr7kRRUQSbQ8=
-X-Received: by 2002:aa7:c717:0:b0:6bc:ab23:98e4 with SMTP id
- 4fb4d7f45d1cf-6bcab2495cbmr1095842a12.6.1796317404067; Thu, 03 Dec 2026
- 09:03:24 -0800 (PST)
+        bh=c3UFe45T3F/arUwcv7Jk87G69WX+xtesQEUiNDQ5HQA=;
+        b=Bjx29urRGRTToqd4JP903BUL4XkhyZdqvTRVJs8mPGWc6vC7TMkNmOeRhXNql6sl1A
+         Ntd5E8s3PkXnaNpq2usqhl87MjUEL8cwqCz8cOYdNnhgIqX6Zj0xYtEs1f0diogKJb8k
+         ncEeVVP6x3/tY6umN4xhvZVZWBUPtxoQVdYvR8L9SoDPjwcG55d4kU5GdyoKHquwevYM
+         nKqYRkf5Emo3IFoB6FIqkQm65vci3EI6uh7Krj4EfyvirQC5qSBJwVfFH32QZ3ZOVP0l
+         VyRFXoJ/RFJT5xkTpVr5KdQjnBMsws3qbs+vXcKaKSINxMNLe7HKJ3h7fVgnmzi3NAZr
+         WxBw==
+X-Forwarded-Encrypted: i=1; AL+hErEvy3vq7qccpSIxWWjD6tAXIBsPP9OjY54Ddh/9XXcgjYv8tXYenEq/CQTAhvAlPoSQefmDzOlOUzT1dfs8@vger.kernel.org
+X-Gm-Message-State: APuU4Z/m/2WBwI592L+jZ4z6OIfYG0YDyCxWFkFLnBdoZi6Gcj/xLXsb
+	iBxNFCJ5fXBK48Ajij5NjBeN9RnXHXgTNNefXYhXeYnuVlcb7ajhlvkjmY44rtA+eRmBcu78p+x
+	Zjstr2BVV4jLcwNPEPAK4Aa5E14QuWdyNtA+ZPeoj
+X-Gm-Gg: AZFdTZe+O+WekdQDPfax7hUMqEk3oF3RnkT1cQ2DU6siE/CB0d+WxJ6PPSNFduTsTz/
+	oF0ZFYz9N2hwiQWyJOI9pZzind9k63nEMUS81GXBWeUh0IhzEylVIymXIChnlSXwUkOYeGPGWOz
+	X4xe0eDxFZWU0bzObWESF/PaArBGQAP1OEKW+dKnnbg6XpLpKHh0GrZHxy6D9Hvax14MO3vOBru
+	WdzjgJGxJTsU+LI7NCKPYMOgn8+HYmCyE5d+khq4lKJPkKGXAg6RBqYjAb/pdGPaejaAYpbCXhs
+	KjeuVyaXcBRxSn2Y1vx+yQpd5I00ifx+3WDocuowIPVlaFfW2aJRmovquEOM8umPeaKwJjMs9YR
+	+jeuFSAO+PWyxsq501Dyp7d/HHVhnWS5+rB2qfo/i360eVm0XtAhGayY2CMZcJjZfL8LK
+X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id
+ d9443c01a7336-2f03f1cf406mr529008105ad.57.1796319791874; Thu, 03 Dec 2026
+ 09:43:11 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,141 +104,77 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-6-koray.fra@gmail.com>
-In-Reply-To: <20261202215427.798262-6-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 18:03:12 +0100
-X-Gm-Features: Aa3M54rdGuS3kpzACdYkSpWKoWPQxmMAoNvvx7TK2XjRnSyfEPFT4D3ZO52PHXc
-Message-ID: <CAOQ4uxhY+UzFub5Nh24jHpaZzC-7f5W-Y__r3vJCmqOquc1xsA@mail.gmail.com>
-Subject: Re: [PATCH v4 5/7] ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+References: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
+ <CAOQ4uxiK4fFWXXjfT00HKX2Ew+ns=MxT8jKGVYwnhz--M-ZFtg@mail.gmail.com> <CAGn_itxFkmKYsg3iCti5KkO7f2Mz3DXS0VUQN9Q8nmmbEHAMyA@mail.gmail.com>
+In-Reply-To: <CAGn_itxFkmKYsg3iCti5KkO7f2Mz3DXS0VUQN9Q8nmmbEHAMyA@mail.gmail.com>
+From: Paul Moore <paul@paul-moore.com>
+Date: Thu, 3 Dec 2026 12:42:59 -0500
+X-Gm-Features: Aa3M54rGYBfehvLjqkiVrewoykZ17Vud8UAqw1KoTcaQpm2iOaXiWPw81sBBe8k
+Message-ID: <CAHC9VhSbwe8HRr1FZ963SEF=FJ6t90_gteeoxvy6NRR9n9PFKQ@mail.gmail.com>
+Subject: Re: [PATCH] ovl: put the copy-up credentials when the copy_up hook fails
+To: Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+	Christian Brauner <brauner@kernel.org>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
+	Vivek Goyal <vgoyal@redhat.com>, linux-unionfs@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
-ote:
+On Thu, Dec 3, 2026 at 10:12=E2=80=AFAM Anton Protopopov
+<a.s.protopopov@gmail.com> wrote:
+> On Thu, Dec 3, 2026 at 4:05=E2=80=AFPM Amir Goldstein <amir73il@gmail.com=
+> wrote:
+> > On Thu, Dec 3, 2026 at 11:31=E2=80=AFAM Anton Protopopov
+> > <a.s.protopopov@gmail.com> wrote:
+> > >
+> > > The security_inode_copy_up() function calls the inode_copy_up hook of
+> > > every LSM in turn and stops at the first error. SELinux and Smack
+> > > allocate new credentials with prepare_creds() and return them in
+> > > *new. If an LSM which runs after them fails the hook, for example a
+> > > BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
+> > > returns the error and the credentials leak. Nobody puts them: the
+> > > cleanup of the copy_up_creds class skips error pointers.
+> > >
+> > > Put the credentials before returning the error. put_cred() accepts
+> > > NULL, so this is also right when no LSM allocated them.
+> > >
+> > > Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security h=
+ook for unioned files")
+> > > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> > > ---
+> > >  fs/overlayfs/copy_up.c | 4 +++-
+> > >  1 file changed, 3 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
+> > > index c147ad155b79..6195e5d47174 100644
+> > > --- a/fs/overlayfs/copy_up.c
+> > > +++ b/fs/overlayfs/copy_up.c
+> > > @@ -732,8 +732,10 @@ static const struct cred *ovl_prepare_copy_up_cr=
+eds(struct dentry *dentry)
+> > >         int err;
+> > >
+> > >         err =3D security_inode_copy_up(dentry, &copy_up_cred);
+> > > -       if (err < 0)
+> > > +       if (err < 0) {
+> > > +               put_cred(copy_up_cred);
+> > >                 return ERR_PTR(err);
+> > > +       }
+> > >
+> > >         if (!copy_up_cred)
+> > >                 return NULL;
+> > >
+> > > base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> >
+> > Hi Anton,
+> >
+> > A fix is already staged, by the LSM maintainer:
+> >
+> > https://lore.kernel.org/linux-fsdevel/7695c09e696343176f9d1e1c3a3f4105@=
+paul-moore.com/
 >
-> Switch ntfs_fileattr_get() and ntfs_fileattr_set() to use FS_XFLAG_*
-> xflags instead of FS_*_FL flags.
->
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  fs/ntfs/file.c | 44 ++++++++++++++++++++++----------------------
->  1 file changed, 22 insertions(+), 22 deletions(-)
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 50be49f4c913..ca088e7d636b 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -159,27 +159,27 @@ int ntfs_fileattr_get(struct dentry *dentry, struct=
- file_kattr *fa)
->  {
->         struct inode *vi =3D d_inode(dentry);
->         struct ntfs_inode *ni =3D NTFS_I(vi);
-> -       u32 flags =3D 0;
-> +       u32 xflags =3D 0;
->
->         if (NVolShutdown(ni->vol))
->                 return -EIO;
->
->         if (NInoCompressed(ni) || NInoWofCompressed(ni))
-> -               flags |=3D FS_COMPR_FL;
-> +               xflags |=3D FS_XFLAG_COMPR;
->         if (NInoEncrypted(ni))
-> -               flags |=3D FS_ENCRYPT_FL;
-> +               xflags |=3D FS_XFLAG_ENCRYPT;
->         if (vi->i_flags & S_IMMUTABLE)
-> -               flags |=3D FS_IMMUTABLE_FL;
-> +               xflags |=3D FS_XFLAG_IMMUTABLE;
->         if (vi->i_flags & S_APPEND)
-> -               flags |=3D FS_APPEND_FL;
-> +               xflags |=3D FS_XFLAG_APPEND;
->         if (vi->i_flags & S_NOATIME)
-> -               flags |=3D FS_NOATIME_FL;
-> +               xflags |=3D FS_XFLAG_NOATIME;
->         if (ni->linuxflags & NTFS_LINUXFLAGS_NODUMP)
-> -               flags |=3D FS_NODUMP_FL;
-> +               xflags |=3D FS_XFLAG_NODUMP;
->         if (!NVolCaseSensitive(ni->vol))
-> -               flags |=3D FS_CASEFOLD_FL;
-> +               xflags |=3D FS_XFLAG_CASEFOLD;
->
-> -       fileattr_fill_flags(fa, flags);
-> +       fileattr_fill_xflags(fa, xflags);
->         return 0;
->  }
->
-> @@ -207,8 +207,8 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, =
-struct dentry *dentry,
->  {
->         struct inode *vi =3D d_inode(dentry);
->         struct ntfs_inode *ni =3D NTFS_I(vi);
-> -       u32 allowed =3D FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL |
-> -                     FS_NOATIME_FL;
-> +       u32 allowed =3D FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | FS_XFLAG_N=
-ODUMP |
-> +                     FS_XFLAG_NOATIME;
->         u32 readonly =3D 0;
->         u32 linuxflags =3D ni->linuxflags & ~NTFS_LINUXFLAGS_MASK;
->         unsigned int new_fl =3D 0;
-> @@ -219,42 +219,42 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap=
-, struct dentry *dentry,
->         if (err)
->                 return err;
->
-> -       if (fileattr_has_fsx(fa))
-> +       if (fa->fsx_extsize || fa->fsx_cowextsize || fa->fsx_projid)
->                 return -EOPNOTSUPP;
+> Great, thanks!
 
-This open coding is ugly see my comment in patch 6 about
-fileattr_has_unsupported_fsx_flags().
+FYI, it's in Linus' tree as of December 1st.
 
->
->         /* chattr passes the unchanged read-only flags back to us too. */
->         if (NInoCompressed(ni) || NInoWofCompressed(ni))
-> -               readonly |=3D FS_COMPR_FL;
-> +               readonly |=3D FS_XFLAG_COMPR;
->         if (NInoEncrypted(ni))
-> -               readonly |=3D FS_ENCRYPT_FL;
-> -       if ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL))
-> +               readonly |=3D FS_XFLAG_ENCRYPT;
-> +       if ((fa->fsx_xflags ^ readonly) & (FS_XFLAG_COMPR | FS_XFLAG_ENCR=
-YPT))
->                 return -EOPNOTSUPP;
-
-There is a mid series regression here, which is fixed by patch 6:
-
-Setting xflags for compressed files fails with EOPNOTSUPP
-because vfs clear COMPR and ntfs does not allow clearing COMPR
-on compressed files.
-
-There is already a regression in patch 4 for encrypted files.
-vfs clears ENCRYPT and ntfs does not allow this.
-
-AKAICS, ntfs is the only filesystem that enforces those restrictions
-so it is the only filesystem regressed by patch 4.
-
-The fix is to include in patch 4 the fix to ntfs:
-
-         /* chattr passes the unchanged read-only flags back to us too. */
-        if (fa->flags_valid &&
-            ((fa->flags ^ readonly) & (FS_COMPR_FL | FS_ENCRYPT_FL)))
-                return -EOPNOTSUPP;
-
-The if (fa->flags_valid && stays in patch 5 and goes away in patch 6.
-
-Thanks,
-Amir.
+--=20
+paul-moore.com
