@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293888;
-	b=2BSDFd3QW0z9rTzUnGvUpAr5B8kECz/UAo7+W5IYd3gZv47CG1Mj5kLR8Vgi1N45IO8o
-	 TcWJMbn+ckPcUfpXyubh81oJDnEGwfrYBV5l6taiFw7zih5WVzaAN2l0qlEwm4RpiMeyF
-	 UxTmSqjhcUfD9ZHh9Sdpqy8/ZMzkodVHnYLp4nLDaobmW4+nd9sNNZLrkI+7VqkNme/uf
-	 oie2WkTeEbQONezN8mnEgvK4h4EEioRPnkMzTr7XzXo4y/LMlyX7T6lqmw9zdMJBQjAZI
-	 qW7PAUH085RDpPJsjuPlFx0l7z6fryNwhQZspCP/AxNdGdkflYUX0Al2XWOZ84AilCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293888;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796297918;
+	b=DskraMDttLMqTgfpFED/gmSb/svc1lQ6cMRC3OXIaVBieecBM/wOjsJoDqa52onOvOlX
+	 iKzEVTaz7BeQaP+TeaESD+zwlsV55cNJ5OPjaZXdqow/tU3hkTDeO1WwsfK35JcmKmv++
+	 jXmYWui3a1Ld6cs8lWDRJNcLg3nHQ9VcY4Yw558diDyHkm5vy942TYi3HP5gUFPsz8MR8
+	 M9gzCct58YMpgAabH9RJpX5wJQL40MSV66v9OSS3phw5XQTWhfyIoz+IBOnCnx3wfVVuu
+	 xteErgx45RHPnaO5P91QmVTlt9/rwAm8Ic0tltZO3PJ78jmOvLP+4QBWWM89/l+llpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297918;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SlsmHcR4LuMzCx4iYhuWwuWPF30m2oVXxzQAT+vNa+0=;
-	b=CMnMGMuOECVb5r2OpjolvplJgcPv16fqVxZP9/fl4ZW6bsTx/z5DesHW5aiIAoVlNQGT
-	 NZPTRmKaBIAD6NyRzIJn9hVgRTSvP2dT+REHBfKE7cbXwF/RMYf8FpISIMyPWmT2i7Vii
-	 cD5kVDIXOlDce5WUyqzE4ovDdSbEygv8JLyp74CZw4++407TTh9RwUdo04Pdr7A7Uos0A
-	 d0cP4KX9csYT8Q2bySAx4LrvmhAjIBdsr0R9xhDqpj4JxxkR7635ZodBjn3ephoLNESLe
-	 kO0ccEz4WFroFiWdHWLIG+Pix5xq7NHZVR6hHpDVMs+AtatFRA2b0wU8jj+GXjSSa/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ap+Q3iJBELAp4aQQFi4l+rOfdGEKnr8jKiWyzTz1kaU=;
+	b=HxDys3rPOz+WFgsQ5vlKFK0YOopQjBuNU9jHeNjeupStrTzTA4nXg+Y5XvD/rk1ndJf5
+	 PREzEZKH/7xomvrpq8ojgaGvgMZHdlM6D/YoqlMfSCo6svhSGcyCUDhzWhvfEot6iZ6BT
+	 UQDG7kdNx9X4U0cg1ytu0e+SrCeS20Y2L+QuEwO2IL+2TisPpAICFKJev/1FyYduxUGbq
+	 JIp5g4gOQLIs3dZVCme3CjyOVUEsO03CPxGCto9h0JomyV07rXGCrhnxU95bkcM9ApUh5
+	 JQeThXzYkIDLcmhQMPIbtSWq2/YLfB7O84ZC9Su0MQCwLWeEtpCjl9754Yh0tVkZDkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04qVEuHP;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DoDfGnCl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17FF606A32C
-	for <linux-unionfs@vger.kernel.org>; Thu,  3 Dec 2026 10:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F17FF606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F390D606A680
+	for <linux-unionfs@vger.kernel.org>; Thu,  3 Dec 2026 11:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F390D606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=04qVEuHP
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so116440255e9.1
-        for <linux-unionfs@vger.kernel.org>; Thu, 03 Dec 2026 02:31:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DoDfGnCl
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so16343918a12.3
+        for <linux-unionfs@vger.kernel.org>; Thu, 03 Dec 2026 03:38:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796297916; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jBihTinJZko/IJ5k7itUXu5YCWsEfzaBsIRpZq11kOakstwIQGFQOaYdnzz0ljP+Ei
+         +usCpuzcpL/QRYaX+Xry++9ieQB4Mfg6/XTtEGnBhUiN3EHcnqO8tVfDr/2+/0Vdu+NT
+         PBazl6b+lJ3hTzX3ILUC7AHnkA/E5vHJcDLyrp8zqrGl7ICsKt39px8D24zukOEp7n/B
+         yoX3Ltd39nuNMis9KeR7yGd5emhB+x/ArBnOLo/OdtGFJPzrCC2XpTkpssiKBvn0ZwEF
+         SXrO6KKuB1iGwXkZJ7rerhr0yMriU7rCC+zi5DbIPyrwghTbj8EKrYtiaIXxDjtSGSMl
+         Ytnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ap+Q3iJBELAp4aQQFi4l+rOfdGEKnr8jKiWyzTz1kaU=;
+        fh=55VkJ220kmt5BpwaD4kig8coJ+XO9qIEPdTdkbqKeTE=;
+        b=ZtgzqW95BjNRWlsWa4TYMjiPmNbPWcmhefUOocNqAMUhaKoxjvWUUdO1I2H9ELv8+l
+         8Ds2iw9Lbfr+l1Dit3T77VZyXg+n0tw5QOWYSwl5M8AvobSGtglTFCXQv3gcVdO9ZiJh
+         ZEslNbQBlCrgv5Jo/XnWF5bsjdJ8cM8CieFW3gLzOK+dFzIN7yxMaFNoLnoCk9BiuCry
+         F1gSomgTxXcS32SaiVCYlo5qTXaaRg5XrWSrs2SrNKkM7xGJDrvXSSINNz4nn+OAJpLj
+         fU0heTFgsi3dxNs6niG+WlzyuGwlYeVBV8Cw0T3f/9CjhAnKMEanJzr2DBoFG6sNUYaT
+         g4+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796293886; x=1796898686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SlsmHcR4LuMzCx4iYhuWwuWPF30m2oVXxzQAT+vNa+0=;
-        b=04qVEuHPwQCjgQJvH+rpsO+mOHf9/9I31Swx1wU20nO8jzVbq+ITiEXS/E4VcV1En9
-         +Q7J0b4pp5tan9fRAXQNtpt5t3Bwi7d96OP251V3vs4uxvv/VqGL8OZncI5veD9J80Vy
-         nt8wGUdqqoXh2f5Hd2kYcVxoQiznjgz30sIYDqAfOU4Utf3lwjcMrnLyx3y6unabXpdY
-         OP8BoJqX9eTNjNmFzN70JcK7wSyrADnxX5fKMI9YpP876euXzX/yLN8t/oJTJtBHhQn3
-         EXyUy6nlmQ1tLRijagMlmXZl/nqzL+bo9KyCPeCFU6qU6foz9IdzVdZzo6UcV/p3y5pN
-         q2kA==
+        d=gmail.com; s=20260707; t=1796297916; x=1796902716; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ap+Q3iJBELAp4aQQFi4l+rOfdGEKnr8jKiWyzTz1kaU=;
+        b=DoDfGnClS3CIHmVJoqnLqEf8bFzL4z31EBqetdhiEJit7HdvcYBJ7LjX3ywp0+LXUL
+         kEZfwl6ncDGQRrBrEVug3MBeh1ft76YcVUfAx64wE19h7TwUSFO8+hi6T9uywyHsLkMD
+         d7sESRj3ZRJmy6vHf64zkI+GrRVBznfk6yVIoe/lE+LP9gmc9vyJAuf1nAmWYdr6lvD4
+         e8R/QZ/4n02SDeXnvLIuJEMchVMQHawPaA1cBdI8dS8w6APLwyoD/rTnK1ewwOVuriwC
+         qrkGdI+jZ40z+UiJWt9BQU4M2A3eYfNFloNtMxEprd4jl1W4ls1uV+lnyLDFp//7jAUJ
+         YlHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293886; x=1796898686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SlsmHcR4LuMzCx4iYhuWwuWPF30m2oVXxzQAT+vNa+0=;
-        b=Flry+PzztWrtj2EgKk96wDSsvgU2oy9IrmDs6VW2PixDsX9H9gnDVJXEQA8inLKizm
-         rJmbD+//2IR5qyUhuEXGCUsZ4iwK0hMrDU+xiqKgkNdCZC9YCEG4RvPfzdvWNRF0s7b8
-         ZfUJEx8xofHmGL2aThnZciq1ijQepqR/Sk2KSwht6kBJS3a2ODSlJ8qQAgikhSg/NyMR
-         kiqUAg8M6X9jl955o533aqCaCEvRm4ezahvQ4n99WsmqaFfDT0p2kydwW4QC7XO3btuh
-         Jt8td/d9ldIYi6T6FK9eUgnRsl0wX6ptZAf9M2e4YOmmcywYbL4N/1ndXOfNEbYRd7SU
-         LJEA==
-X-Forwarded-Encrypted: i=1; AL+hErG74prcvSvCfG9IrjTOpRgnKI06qxx2tsoLrRS9IDuFcWP4awqVzW1VWfqrUELPKdKsCaf4wV826yNBxw3U@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GMInvh/MVcpsFhAxy2dL6dM6M+xmIoe7TC3LKPnJaAEaE4L6b
-	VbXbfkjQPPY/lslQwv6Zj4zl7SHSoUxSYx7/3jN37q+U3CflY+za9RW5
-X-Gm-Gg: AZFdTZevGbueHSxnHJ9OfqJL172qrK0//WWGaSXfsYdYx7ASkYixpMNkD+eSN9UoIvn
-	gU1ePsZbpYYAfO7gtkbAYUtuY+l3UOrX8157lugzXg9IEuczLG6jplNuO4WEikiHq91bMHZ3ekr
-	6xgonvmWPgH4Y73u1qYalpmLEHBXgXwWRM4rVwnwwxpal+jMXxcDQGEHMx2EwZgHQlFaSWhI+4i
-	ycLYw4/6swrPAIPPkCpbnVuzTm8oiYtoum7OuZtx+3VUsc2fA0Eh0M59VEUz0H7cPooKVZkneOe
-	aD2l40ydWPgFwdvuZiznNJdB6l596uAEM1y552osIHRqdLNHdChXxdzzgVbWlHeD/mpLrLl3g5d
-	JBLBxdUv6SWQMoHIHetubmXLVjcJl6J0rANE7X1T89fbxua7znDW9U2P8lx8UyOYGi7+yopNmLl
-	HRf1PfB++18KkPtThK1uu2NZj5SEwVtWDbAoFNH+7/b8ngQnIPVcIT3cU1iRKEFdIolY+QjJwoh
-	giAm1uo8+SnKrnncEOHregpcQboQe+ZbHxMO1b4Bsgkcn8f2f+JhrWDKzZz6iIaNq/ghh0jNMiT
-	fK5p1zycJsU7wn98O27/5bO0uYqk3MdcixkednhJcCYKfq0feP1M8KHVx99KlN+CQlNGcg==
-X-Received: by 2002:a05:600c:46d3:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bb88812200mr924684205e9.17.1796293886220;
-        Thu, 03 Dec 2026 02:31:26 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005f4bdsm58924375e9.9.2026.12.03.02.31.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:31:25 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	linux-unionfs@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ovl: put the copy-up credentials when the copy_up hook fails
-Date: Thu,  3 Dec 2026 10:42:43 +0000
-Message-ID: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796297916; x=1796902716;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ap+Q3iJBELAp4aQQFi4l+rOfdGEKnr8jKiWyzTz1kaU=;
+        b=pQF38FYCilVATWbWhb+miHpfxZ2LzT3OsTA70ZfRsOsJ38qRUKGOhptl/zqND34fep
+         dhbySn0na4MT/gSdPWQSGNQWgW+Mzq4qKN3+pFT2+Y/CbT/pO7gTTf6d1y4bNXHNbuTS
+         gLVl48zurTrRMP6adX7+4BdPvRn3pKzZI7DYJWkOXTusSb3zdh/EuKshp2iS6FNzgMOf
+         C4OwJdrnTn9hHhIgs58hrnoS7EZJpR5J4xv5QkGhMwnU05cIcZYz3ZiOF74nXubpndGK
+         zANd5l6+S0joD7edvwvqHhJRX7yLfh8S22QXDyJVD7t4x+UnpT8w+Dt3nQG8CasQfTnQ
+         plGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFX+pzfi2hpGu2D00HVWxRao3maup6jWJVlf4tu/+MPwoxSH5fo+AQlpOZYkQc2EUmaWeHD9c2HiIQ4eHGU@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2q//++vv4TSlfk+Ngu5WFPzBcPSxQoJ5/j05FetiVYLq8XGMM
+	1PRmKp+LAQq1MYGT/bbYCt2hZoFqh/O8OVThCnJ3FxaYREu9+j9Obw3YGO8DrHIPGOC2bV9+KA6
+	T9yU2xewD+rtCxxbZyQQ2OwWrLa30xfp/C04EAac=
+X-Gm-Gg: AZFdTZdh3IsvvvlnFVvGWosoIx5c5qzZl7pciVFOiq6s3secklpBYPelhnfmTvftu0b
+	yF0vpgZ49H9hYiJb+N/zZhchxvRWvyMG/ias2Akwu0N3azmsok6ipTtvZ3bNqzpUF2aSlhgLFeu
+	ViFXB2k1sT1sc26sdJX1zhOQlfkYU3f+W7yVtSRgHvNJQlfiDq6V8uxQCmk7ZSmWmU9Jiw/KyXP
+	QeKJWSP9afth3H6XSoRvwyUsTIVX2UMSWW8ZwuGDHpW5GvnX/g50Mo3kz6kUnVJcAzKJOU79dUG
+	u3z4sVwcfs559bz8tSoA4x+zH2iADj/7cKOnxKamAO/2cxKebsUwKIRcZoSzGX4cIvS7eugyB1s
+	xxa4dp7X4bA6b7GVlzZaHQQ2uSB05Y27qjRO5uJdVV6J+PaYU7u6gg2d7pFjHZ1CS//l6AA==
+X-Received: by 2002:aa7:cacc:0:b0:6bc:550e:f9ae with SMTP id
+ 4fb4d7f45d1cf-6bc552d84e1mr3747580a12.19.1796297916101; Thu, 03 Dec 2026
+ 03:38:36 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -101,40 +104,60 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261203052506.53945-1-dingf3ng@gmail.com>
+In-Reply-To: <20261203052506.53945-1-dingf3ng@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 3 Dec 2026 12:38:24 +0100
+X-Gm-Features: Aa3M54pXF0U5P_Xi9CpAg2L4n79temUspMCcGcoVGB_PESzavfrdIH6BnTgc7vk
+Message-ID: <CAOQ4uxgOVVMsdvL0JxwAXL9gsXrYxX8iegUBBDu8WkMh_nGXaA@mail.gmail.com>
+Subject: Re: ovl: a write refused with EFBIG still clears the set-ID bits
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, linux-unionfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The security_inode_copy_up() function calls the inode_copy_up hook of
-every LSM in turn and stops at the first error. SELinux and Smack
-allocate new credentials with prepare_creds() and return them in
-*new. If an LSM which runs after them fails the hook, for example a
-BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
-returns the error and the credentials leak. Nobody puts them: the
-cleanup of the copy_up_creds class skips error pointers.
+On Thu, Dec 3, 2026 at 6:25=E2=80=AFAM Ding Feng <dingf3ng@gmail.com> wrote=
+:
+>
+> Hi,
+>
+> On overlayfs, a write that the upper filesystem refuses still clears
+> S_ISUID and S_ISGID. backing_file_write_iter() calls file_remove_privs()
+> (fs/backing-file.c:305) before the backing file's write runs
+> generic_write_checks(). ext4 and tmpfs check first, then strip, so a
+> refused write leaves the mode alone.
+>
+> A 06777 root-owned file of 2048 bytes; uid 65534 with RLIMIT_FSIZE 1024
+> writes 10 bytes at offset 4096, which fails with EFBIG. On v7.4-rc5
+> (x86_64, QEMU):
+>
+>   ext4                 mode 6777 -> 6777
+>   tmpfs                mode 6777 -> 6777
+>   overlayfs over ext4  mode 6777 -> 0777
+>
+> It drops privilege, so it is no security problem, but overlayfs differs
+> from the filesystems below it, and FUSE passthrough shares
+> backing_file_write_iter(). Stripping after the write would open a window
+> where a set-ID file has new content, so the fix I have in mind is the
+> ext4 order: run generic_write_checks() on the overlay file before
+> file_remove_privs(). Would you take a patch along those lines?
+>
 
-Put the credentials before returning the error. put_cred() accepts
-NULL, so this is also right when no LSM allocated them.
+Hi Ding,
 
-Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
----
- fs/overlayfs/copy_up.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Sorry, but Linux does not make any guarantee about whether the
+set-ID bits are cleared when a write fails.
 
-diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-index c147ad155b79..6195e5d47174 100644
---- a/fs/overlayfs/copy_up.c
-+++ b/fs/overlayfs/copy_up.c
-@@ -732,8 +732,10 @@ static const struct cred *ovl_prepare_copy_up_creds(struct dentry *dentry)
- 	int err;
- 
- 	err = security_inode_copy_up(dentry, &copy_up_cred);
--	if (err < 0)
-+	if (err < 0) {
-+		put_cred(copy_up_cred);
- 		return ERR_PTR(err);
-+	}
- 
- 	if (!copy_up_cred)
- 		return NULL;
+EFBIG happens to fail before the strip on ext4, but that is an
+implementation detail, not something overlayfs needs to copy.
 
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> ovl_fallocate() and ovl_copyfile() also strip before the lower call, but
+> native ext4 fallocate does the same on a refused call, so I left them
+> out here.
+
+I think this proves the point above.
+
+Thanks,
+Amir.
