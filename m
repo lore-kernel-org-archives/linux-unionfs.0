@@ -1,100 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796385208;
-	b=baeNa3lf1ig2a3XCHWl3sSj0h+TE2uVhocjt/0QP+tthnmXILn59e6km5FjPgD7zq9qh
-	 x9Us7ichpHZipglVb9XIreuInO8Rmo1qoMjpuh4FCmrqof395TwVeAgj7jPycdhB6CQTR
-	 oFgHJHQmLPTPapHNo7XfhalrquGOnqvTSck23TEGJvR2ub5G/vnGag4L1gwV9vpiCk7Z0
-	 fWeMEuZRT7nbeOiJeDgEqFE/fl+d4oIRZgMD3RnK7ZL9b6wIwYKQBWZ9Xz2BPyXohYz8M
-	 JbmYjdajSjdm45bAmKWJ+vHNISAShayzBkeHYKdHFiKHdzTiAE6ncNmCtMyYqvwzcrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385208;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393153;
+	b=FwsmEcC0PElWQeIEEKcChKV72EHYGco//CiVDgNwKwXFKqUwszM4rcuA5gl6nbZVvVY3
+	 VYe5pPsBgD6PVCDGLX40a3OKezLScFrRlDQHHT+Oz4rsz61gio9rGsz8QxGEoGusjE30g
+	 8GBzG32vgPLP6TZgfck9Ey57m1o/i2r0lGR6RYhscQxf+ijAJLlBEMpDW7nlGXtOFvs+J
+	 Luo3rJAAIo6fY1kOQIUY8mAC+kT1qDDJrZ1hlFFP+9UiVwi2JEWY+eeZQ2qTH5KpmJSg9
+	 2C7xvQv2gSvLOIJBo8qkGYDWdgebuwDcxj2P5KW+Xhb5yjjdRBsvvlgCmHwiZhdCnCw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-	b=1oCGhQrslSThNgAp78rQdqQiVwuIM+yl+daKe15H3zTDFTkiUYQ0Qg/hZuPdLHVtoOb9
-	 DVJ+pXsnZhBcd+Zr1Scfr7W2zfMQfCaATNok3HrRP6iUVtj0njS4ax/jgd2mfjV59QRqT
-	 CvXOJmfM75M9zqNL4FT1YrbICacN9E2rc3gkW+L2bPYkfkBf7FZMaiodUWK/6eOM6xcO8
-	 dqoVqc1zJs8IUjOloCILrsVi0tiD7zgGB6ZkPJ9VH0ZNHF0RtyVb5dSRFeuFRvhyf4f7o
-	 NjD8pDsWpOOTjZhvYONvDa9xre5yPTc41Pb06U3eReUlHzeGkHxWGb1wwzB0nVpiZJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
+	 References:In-Reply-To;
+	bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+	b=uy/VDfKHqc15BskSw6EP5YxnJFWKq3WkUcow0v4KAxvEbsBLMKwsC8xn4XNMgwZ2c013
+	 RsDGvfXq8ZZFkDJ/3jy/TYbZDunI5RBIJZdsUUDP65IopyKmjwhVjWHLBrcrRnGPw2cbN
+	 r5dn56XiV6zNNMmfdiHFfuU+xIGCXkEbhLaWosb91jP7E6pIjCaCniAtv1imGmQmxheWh
+	 ua4e+CWi2zrUO58lscyRfmIB+q0dAYxXPtNcYYkC7E3I6qqcwejNZTh29M3/xjgBFLx9M
+	 KfSQV4Z5oMBM7GlZt/e3RkyA1mkcx5vMLTtRPo2HgHU9cRfYETh4Qhf4urmXeM+POtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B58A606A337
-	for <linux-unionfs@vger.kernel.org>; Fri,  4 Dec 2026 11:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B58A606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92171606A32F
+	for <linux-unionfs@vger.kernel.org>; Fri,  4 Dec 2026 14:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92171606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q4otmE6V
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so1282300a12.0
-        for <linux-unionfs@vger.kernel.org>; Fri, 04 Dec 2026 03:53:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796385207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lC2iWlW6MT9RVVNndx8qnTLPPddJFqLZqD8/PBR0PbL8sfxqyRO62xHGupcVUHZDw4
-         UJMRQ/HiMOV5qL3JQ+x9bhM4MhKbbV9EGa+8Cyb3PKvmwGaPab957HRU1z6DyPOHHIMc
-         mdgID9G2lxvIsNLbyHBojqPdAXKckzjL1CD5QCNwq3x5S3vQavHvZEUfw/z02tfZ0xtD
-         8U+u4rqi9hdMxAamWJ28oiWYdLdZRfY09bvsREtdhU+HB2U0y72QcO4a7uPdDMG8TDJY
-         YxhfFLEK88I9O7QGrYcuN2C3JeWd9HWqNMgAnnKYs47cGK/KPAHtG1SCyvgkYMOa3GfH
-         upWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        fh=yKmeqeAKNk2q02FbsdZphcEmbXHxJinWRcc1Pg4/CG4=;
-        b=FiAjd/u3phpXfFFf8u3bPC0Xir2IJp99ef9LRdDUBfEbJfCgkKrhrtz4JqN31lXSxu
-         pTfyzsdktRc1CAuBiMtliP2tdvLJPHuNQwnI3EFpcLGASul3Dot7qlBWRdgkrZhKRopO
-         NzN3HMvpGKJAOlDxQLSVSSimiKwud7oVoUNZX5DET/3IIkxv4+lo7QKezAXlNFYh75g6
-         1yAG8La23v2NURUBa3AA1808fp98PjTThjktQqWOCS3mu9Dt6lYS5k+AGaT8zUUoW96f
-         Qqjyp1e0NR8kYUV2NO3WVD1pnIvGKSjjZB4eNBtbMBpHxGsRQTnE02usXzXIAdU7fx+R
-         Jj1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LItddZzQ
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a42b34e930so849537f8f.2
+        for <linux-unionfs@vger.kernel.org>; Fri, 04 Dec 2026 06:05:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796385207; x=1796990007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        b=Q4otmE6VpaqXYH78uiRHs1me7gZQsFudRbog4Cw17plnD8VeWzhotkTAaTEwjQ4e34
-         Bx0nGqYCNST/i3KzCiyXReO97A+CzjX0H6Sg0Mr9PWlnHq6vtuDcQL2/2nr2tc242SzT
-         48n51ydR6Wc7oBKWQx+FLBV69rBWMg7OE71tWSoX9mmVwoT/dors/1wwqG6TsUn+YT69
-         hkUZa7DSlU19v2KJl0GdOoY9GG2dfZXhm4b6NGDxcv8HybNXACdXM4HK5E1NMH/wJlcC
-         9AQQ6yirQbTu1ixmit5C6da1GMu+AF8CSXxz5mbH4A4OzfSddj56Kr5kwHAu1ykFfwOD
-         f30Q==
+        d=gmail.com; s=20260707; t=1796393151; x=1796997951; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=LItddZzQZsyAS46C1kpMkpniyHK11lxrVoYe2okhpSTQJFipsJp8Vxp898K6QB9OY8
+         DewQgSp5dYKdPHqLNJooVJSYFbAECR8XzSs3Nc+MW+jRz1eukFa950mYp/x4hEC9nUI+
+         lStXjh70Bry20YRLib7nH1T0iV1b0NrGPRbhvGZppPD/kV6HIa2TWDKvZOqjNZ5R/GGP
+         A0p6Q4udTGnXxAZ319KTMCm2vQE98cWHXIFwOcfLtULjBGIL6md/6XvBmNqXbi/Wg0ok
+         tUdZcViFDlu1Hbrvy3iuNKRVqLyOLRSCbsi4dPK+oBPAlYqfEd8H1HiMdaqoRFWRUpt1
+         sAMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796385207; x=1796990007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m7bXU+y2l0zlQolJvuSHR7EivtjWPEuEi31+NbLA720=;
-        b=lLCAG/IHORbZUTyMzoBFL871I2AIzhySfpod3YOt9jxWmOOQoYkxkhW825jlW5FbW+
-         baJW4m0GcqTnM8s8WbLnelYHcxSIXWjf5rxFDBgT7OGpWJs8KZaIw4Zj+GMnr+y9GRLv
-         2kFgpVQfSIvFYIZEVMnMS/fLj9+pp139orrUnqZj0c2c4pE0+tNipmEYvjrEJJwoEev7
-         8VUteIHjqlAK1UHm6v6j/cgA2rkvoFwDNxJnpAuUgXVRxCAaOWLsUavy8D33GAK0jsyz
-         K3L3NwXe8MYsttdLZsoectNR6J82yX4gLtH6Djn061B1FbCRymSLHsEjEBQ16mx1B7xx
-         ruIA==
-X-Forwarded-Encrypted: i=1; AL+hErGisSgrg4H/LpQUDJoEhUMVZMeSUtPR4WGXHXPGhE9qUGSe+Cr2gkok6jPhd+R4cBBVmaIloPs2Z+ICgGJX@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CGWZBMa24z/++96RZv5alrcapAIRAg9L9zqFf3w1DPrII5fw2
-	7KB5oGVaTLTWoI6QtJy+Hy8xEt2QPbhnW4RNPweLuHn9GCHskxg7L5LNMIk+LlxTQFwq82oyy+5
-	pZWsi23GfOdb1LdjNlbIUrVtPbQcPwz7Heqp85Z4=
-X-Gm-Gg: AZFdTZdyQZy4ERGcGKJl7+m1o4F3R97QQ2nk25GYXghJjE8AJotvkOB5225r4vaNtRN
-	loRfwAXXWfvroS36aMrvl8FQztUY6UyFxATB8eXsndBzK5UA3AvPg9eAzb4Cq37JoPoJocuLn5U
-	fdLwVypM/Jobr2vJIqdWvq9LVCqRH1y/3aHAPihhhuyJX6a9ZlipJJHv8depGcohcYRIAlvy6tK
-	QRXWrgOczgGxxU5K9K1ig9me3H9vWVR8rU4x17lRHCrkW/D7tNkhMR99BM53NAuQZ+AeO3EUNc2
-	rejOoNUmVA1b+VxLc5gHI09393AIi1D6u1brdXFeFAu6S6R8QQ6etrd25EHS6+geHEuGD34kZRa
-	5v7t3t6GzcELRywTNouBN3KxGcXojxcOuSk0Jtp7MxyVNWPCPzHdmjr0R/64LBCVRXObAGQ==
-X-Received: by 2002:a05:6402:104f:b0:6b8:968e:a07b with SMTP id
- 4fb4d7f45d1cf-6bc9c68ba90mr2409457a12.10.1796385206229; Fri, 04 Dec 2026
- 03:53:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796393151; x=1796997951;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4PkmDat4McHOKybarwliD/j/dyWrmlJIHpFHbZjmfyQ=;
+        b=pS00+f6MxDfFSdRQ1jP6pWaZliFbOPBiPD/+kKQrCJ/IwVAm99OgBCgQgeBrYUlMlL
+         soaU+vF1TGSARygao2620pro+/1S3bgxFJr19Ug1dvYNKmjcdwB6q1u51D20cwUAm90p
+         J25tL2xpx24AXJ5pGNkMIxLzNj5S1nGNpyZBoQCyMfng1TIBoi460DmxtfwQl6dcrqH6
+         pbwV84/EVX/k0Rp1AhElajOB8lAJYtnMUTR7JmOQ2m6ochnVrs6fpKyWRr0cNEW0Zpw3
+         34twkjr6IR7oxdf11licxYyGytOp5hJQBejd8Ba/mpEJ0PI0CSJj3R7ZRsqTEcsnnXE6
+         725g==
+X-Forwarded-Encrypted: i=1; AL+hErHYPIPIEP/sYaL3dwLEnjzpT0OChTxQ8MVU92UB30VSQ2fa3r94ACuyMsUjAGymJLWO6tJQbKra60cmtuao@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPTTr4xxN+lkEL8rFAUftSkW81e9gRxC0lnnbGyVQUgymUtIFT
+	kX36JRJ9d9yUemVhv1Ub9GCvuH2ATKZSIF+ePe1/4SRqswzHY3tMbNKV
+X-Gm-Gg: AZFdTZdJL3US0R3C9hq8gh0K8+7BblltDldsVS4O/K0BxGRqn6gm73AZbXfJTw1sbL+
+	br4AwJjC6/6s8ZeYFgqW019eKiqyafBL6eb14G0/FRJVU5hwv+HKQHHb2dbZHF8FcsehAnHqITa
+	sjrMGuSwk3g86AKlcKKCXQgXlyiEWDv9QJuEfKtCX3ykzaRH78V53iKTxcMtaCjUqtaM3BC5rJG
+	5xuIX0MEFKJLT83B8osW8T7MBEVEKxikbPhUhU1DNG6dqPsunlf2WXu6poYvFgyn4aKHpLGcZ8T
+	l0OySFAPqERUmesc8l7lrNlZvLB08P4Pk1aG2H3auea8Qqa5XXzTSzpC/90GntwTO0sotpkDBuQ
+	qRqrV9xLV3ivXJg37dKil46LO1rGEp43iaWKPnlsFzjY/+HQ+tVtl0kuoFVRcY59M2/TnsR69F5
+	1iJ3e5G+Dm4+L0JqKWaE1JQ0UoPNKG8DacQ8oLiNiQGW278gNthdjuebFO1LV4oBQVvyM2F9AcT
+	rZhKG0uQnWyYvssKp8ZsLZrZhSjdo9bZgBspqbo2NbsA8eMULsnqmmH7zXavTc9/WpZENDJhTQ7
+	jr4Mwq8g9qQwymzpg3jPYkVONlAeNpwRN0BOhDB2U6N1Ad0t
+X-Received: by 2002:a05:6000:1a8c:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4d1ea69e301mr4586671f8f.31.1796393150290;
+        Fri, 04 Dec 2026 06:05:50 -0800 (PST)
+Received: from localhost ([130.192.98.149])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm5951124f8f.22.2026.12.04.06.05.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 06:05:49 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -103,109 +86,160 @@ List-Subscribe: <mailto:linux-unionfs+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
-In-Reply-To: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 4 Dec 2026 12:53:14 +0100
-X-Gm-Features: Aa3M54qyWxjuSlKnDpWFMi8aONryy_cyYPQXGNDNGTgqOx5yRnNbhZf2jKTXwp4
-Message-ID: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
-Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
-To: imeoer@gmail.com
-Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
-	fuse-devel@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 15:05:38 +0100
+Message-Id: <DNC07ZA7HW2M.1DBPWZ3RCS4M1@gmail.com>
+Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
+ <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
+ <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
+ <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
+ <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
+ Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+From: "koraynilay" <koray.fra@gmail.com>
+To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
+ <koray.fra@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261202215427.798262-1-koray.fra@gmail.com>
+ <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com>
+ <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com>
+ <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+ <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+ <DNBHRDG9W7P2.3O58E7BX732IA@gmail.com>
+ <CAOQ4uxgDr2ENDzRN8CpOZw6VVvr7kLbFjw1qaTtN=Y7pn_-P8A@mail.gmail.com>
+ <DNBIELTZPYTD.3DYIH3G2S1GWY@gmail.com>
+ <DNBJCCVIF3ZQ.3TWT8QZBX62DS@gmail.com>
+ <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+In-Reply-To: <CAOQ4uxi46-TQ5LG7tLH9GEoepfBnWmBTb4EyXB0__69eASjpVg@mail.gmail.com>
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-On Fri, Dec 4, 2026 at 4:19=E2=80=AFAM Song Yan via B4 Relay
-<devnull+imeoer.gmail.com@kernel.org> wrote:
+On Fri Dec 4, 2026 at 10:18 AM CET, Amir Goldstein wrote:
+> On Fri, Dec 4, 2026 at 1:52=E2=80=AFAM koraynilay <koray.fra@gmail.com> w=
+rote:
+>>
+>> On Fri Dec 4, 2026 at 1:07 AM CET, koraynilay wrote:
+>> > On Fri Dec 4, 2026 at 12:45 AM CET, Amir Goldstein wrote:
+>> >> On Fri, Dec 4, 2026 at 12:37=E2=80=AFAM koraynilay <koray.fra@gmail.c=
+om> wrote:
+>> ...
+>> >>
+>> >> We are talking past each other.
+>> >>
+>> >> I didn't mean to remove any INFORMATION that you included in your
+>> >> docs, I just proposed a compact format for the same exact
+>> >> information that was in two bloated tables inside one compat
+>> >> table, so I ask again: what information is missing in the table
+>> >> format that I proposed?
+>> >>
+>> >>> >  | ``NOCOMP``       |   -   | RW  |  ....
+>> >>
+>> >> is a non converted old flag entry
+>> >>
+>> >>> >   | ``COMPR``          | RO | RW  | Compressed file flag.
+>> >>
+>> >> is a readonly converted flag
+>> >>
+>> >>> >   | ``BTIME``          | MRW | -  | Birth time.
+>> >>
+>> >> a masks only flag
+>> >>
+>> >> What information does it not describe that you want another table or =
+more
+>> >> columns to describe?
+>> >
+>> > Ah, I'm sorry, yeah I understand now, that makes sense.
+>> > Basically it's "concept" "xflag support" "flag support" and if someone
+>> > wants to see the actual macros they can just grep the concept string a=
+nd
+>> > find both, right?
+>>
+>> Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
+>>
+>> What do you think?
+>>
 >
-> From: Song Yan <imeoer@gmail.com>
+> Awsome!
 >
-> When looking up a copied-up non-directory file with a lower origin
-> after dcache eviction (e.g. drop_caches=3D2), ovl_lookup() decodes
-> trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-> stores the resulting disconnected dentry (d_parent =3D=3D d, d_name =3D=
-=3D "/")
-> in oe->lowerstack[0].dentry.
+> Things to improve:
+
+Updated: https://koraynilay.neocities.org/vfs-masks/fileattr
 >
-> On the next cached lookup, ovl_revalidate_real() invokes
-> d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-> dentry, passing d's own non-directory inode as dir and "/" as name.
-> VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-> lowerdir this fails persistently with -ESTALE: since 6.16 (commits
-> 2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+> 1. The order (by bit order) makes no sense.
+>    I suggest to order similar to your seconds table:
+>    Start with BOTH, which are likely the most important,
+>    followed by XFLAGS only, followed by FLAGS only.
+>    Those are arguably the legacy least important and when
+>    a legacy flag is converted to an XFLAGS it goes up the
+>    list because it is obviously important.
 
-So it is since v7.1 (when both commits exist)
+Added the requirement to move the line up in the "Adding new flags"
+section.
 
-> while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-> immediately; on older kernels fuse_get_dentry() invalidates the entry
-> timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-> which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
-> -ESTALE without dropping the overlay dentry, subsequent accesses keep
-> failing until the overlay dentry is evicted.
->
-> Reproducer with a FUSE lowerdir:
->
->   mount -t overlay ovl \
->     -o lowerdir=3Dlower,upperdir=3Dupper,workdir=3Dwork,index=3Don merged
+> 2. MRW: Read-write only with masks.
+>    I know I suggested the name, but now it looks a bit like RMW...
+>    It would read better as RWM (Read-Write only with Masks)
+>    and would look better in the legend.
+>    I am indecisive about the desired internal order in the table for
+>    XFLAGS-only vs. MASKS-only (RWM). With PROJINHERIT
+>    being the last in the BOTH group, this order also happens to
+>    place PROJID just below PROJINHERIT which is a nice outcome
 
-index=3Don is not needed for the repro AFAICT
-decoding of origin happens regardless
-(I don't think we have a way to opt-out of it)
+I used RW/M since IMO RWM reads even more like RMW than MRW.
 
->   echo copied >> merged/f
->   sync && echo 2 > /proc/sys/vm/drop_caches
->   stat merged/f   # ok
->   cat merged/f    # ESTALE
->
-> Skip ->d_revalidate() in ovl_revalidate_real() when parent =3D=3D d.  The
-> upper dentry is still revalidated as usual, and a disconnected lower
-> origin (or mount root) has no parent-child name binding to revalidate.
->
+> 3. Some flags are implemented by a single filesystem, e.g. most of the
+>    XFLAGS-only flags are XFS-only and HUGE_FILE/EXTENT/EA_INODE are
+>    ext4-only. You already note "(XFS)" for REALTIME and FILESTREAM;
+>    please do that consistently for all single-fs flags, so readers know
+>    which flags are generic and which are fs-specific.
 
-Thanks for reporting this bug!
+Added the (filesystem).
 
-> Fixes: 5be1fa8abd7b ("Pass parent directory inode and expected name to ->=
-d_revalidate()")
+> 4. FS_RESERVED_FL is reserved for e2fsprogs, it is not a file
+>    attribute and has no place in this table.
+>    The "Reserved for ext3/ext4" comments in uapi fs.h are historical
+>    bit allocations, not descriptions. INLINE_DATA, HUGE_FILE and
+>    JOURNAL_DATA are real attributes, describe what they mean.
+>    EOFBLOCKS has no in-tree user, so it can be dropped or marked unused.
 
-I think the bug predates this commit, probably:
-
-   Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle"=
-)
-
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Song Yan <imeoer@gmail.com>
-> ---
->  fs/overlayfs/super.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index e61aab199..51150b4e8 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -104,6 +104,15 @@ static int ovl_revalidate_real(struct dentry *d, uns=
-igned int flags, bool weak)
->                         parent =3D dget_parent(d);
->                         dir =3D d_inode(parent);
->                 }
-> +               /*
-> +                * A disconnected lower origin dentry or mount root has n=
-o
-> +                * parent directory or real component name to revalidate.
-> +                */
-> +               if (parent =3D=3D d) {
-> +                       if (!(flags & LOOKUP_RCU))
-> +                               dput(parent);
-> +                       return 1;
-> +               }
-
-simpler, before dget_parent()
-
-        /* Like the VFS, do not revalidate a root or disconnected dentry */
-        if (IS_ROOT(d))
-            return 1;
+Removed these.
 
 Thanks,
-Amir,
+koraynilay
+
+> Thanks,
+> Amir.
+
+
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRJ2XvJtXGwULYEerQ0bnTtJTDoOAUCaxLIswAKCRA0bnTtJTDo
+OJtRAP9XbZjGAPFn5XGS5wRcIVm1Yl+wSwraGLxoKivpov7IFgD/UxDY/Z95lKUE
+gToRcZylpsCkSPCvrzEHSOD4tSVgBQ0=
+=xF7/
+-----END PGP SIGNATURE-----
+
+--4c3071dfff439c2a6d5f9b61affb31cc27a5745e3203ef85cb4c5fd4140c--
