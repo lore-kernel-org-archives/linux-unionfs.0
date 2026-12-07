@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687547;
-	b=QHkNu7QFxx2zQcFRbM5XNo2930RLeQXzr3B/Glb+s0wkC6604pbzwEzsM8QmksA/3pwG
-	 SoEHFhwQUnnPkH65JMLs0ZZRqTbdQy/RBUB3NH9u+NeCKQhPqG13b+Hg7kmAMAmTQNr3z
-	 WIR/cMHE2F/WjsZrL3JzsS4e8mQVAzs1aus9xEzF3aLouwdk/sAwQQ62mSKEn0rEr7FpF
-	 WC3nWyLGUz8EeWtBFmQkNc6Jcj3UOI1XdtFmKP/8VEBdi0OqMxhpkpgezm1AwbTggNsEx
-	 Qjnmo8RATo3vK3JgGW+qU1IvmQfkcfv+dm1VmwoUDY9fk8tJ1GS4hIoMAy70tngEk4A==
+	t=1796687543;
+	b=kH4H6glRgTRmf5lgvKpIq0sOMBiMG4eOx9l3YkopWuyFC81uO+9DbPYHqKJ1PTgb/o7y
+	 X7NC9xGzD6deYrPYQFzBxAP5G2OimvOSjzK9wldIMyAipsoQaRqBquEBaZ0ZzW8GtNOZj
+	 5X7dxHjQ50VT9abSiK+666Qi3z3yZQAlYVDjAfbOqMmHCnUJK9HCMMDZzCVP3Q4e/uFZ1
+	 ustmYnfbzI0otWYrDAFcD0EAuZYarbpgi/3+p8RZsUB5olfnFuQecB5Vt86DCcDjJKiAv
+	 JMi78/lYfjQs8G0qBC9BVm5I756CmQgaJeNzAuAbqQWirFWuRh4HDJ3XKbQCkkXK9Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796687543;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-	b=blsPFWEMz/sfA+whhAD3m9sAlobAUi4D4vbV/bmJFDSHQtubN782rMSx+WoxYfobB9/H
-	 pTMaBh+VNmqlNVaDZ5+fqItT4eqX9Wr7S0YZI+EKA47I3wdCxJ4g6AJ0Kit4+ll0JLuxv
-	 RW4emmkwkUnEa/Gm1YJvdI/1wmLwVJtsSJP6jD9g2ZORPXCYUe1T4xBk3rzBADURlRLFI
-	 Y5I+iSRut361M2pHk3n32wmstOnCmofES8SB7p/Ei53xa0PYPPcpNXYE5ya6QZccbsU3U
-	 p06WgXnaybG9qjfSGmbcXCP5TFVElJ/TK4BngzolT95FJEWBgZH7fP8xFYtPBKY4K4A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P5FUtT/eegzQMlrlCzUZAIVfU5+F2Ml9SHo/yQIHmkI=;
+	b=FF6TCX02GFpwoHlQ0KmBXglRYiz6apZYh0YctZ+MbuN35VVKMa/4rmDeNWBUjmHx4XW9
+	 GAZ/B6yuy9Shtw0kc7q6zw28Cl/zqBkRFwIpruvJKpUaoPQ8pYbeZsPMh2QFQRFfTyEJc
+	 O3WnD10zUmsiDBmQCV1S1PVOK+Kb8qG6RNL05geB5EOlWUYEnyCPzXGmpAOQBD27lNt4K
+	 RiicYmZMbM+ss268tp5m9y9Vaos+S9HsBHRswkLB4njR8zpHiZ4htlsI/1tqX4o8An0sH
+	 nlp/chRp87wVXGGohS/xVFGQeqGZCZ2JyzjlJAw/Kekeed1Fh98ewG0x9CoHfty2pCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTWrggDi;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyuEAnYp;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D05360A260B
-	for <linux-unionfs@vger.kernel.org>; Mon,  7 Dec 2026 23:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D05360A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA346606A335
+	for <linux-unionfs@vger.kernel.org>; Mon,  7 Dec 2026 23:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA346606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mTWrggDi
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo272847f8f.0
-        for <linux-unionfs@vger.kernel.org>; Mon, 07 Dec 2026 15:52:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyuEAnYp
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso2850754f8f.1
+        for <linux-unionfs@vger.kernel.org>; Mon, 07 Dec 2026 15:52:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796687546; x=1797292346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-        b=mTWrggDisZSw5cbOz1wsaXIQSq2h67tmEN8ND43V6KnMHd6jTROpe/5X1kpmtpXjUn
-         gxXFZB9QUdYQr52R07ZVPPEvVbi6yqfkdGT9cStAS+IAVnYPEGGGe+QpeX3Xc3hCL+DL
-         OjBrrD1mHQua0/VW3dd7pukdDv9Cu8PZxYwS9+inxCGxe2e+Qwvfl3+ITxYIrGHyhHuz
-         TALJaYMR9NI5k4nSydNx1hPH97cV7aGYdbr4MksodNzzdvsGXBRzdOmugtX8sr6QhQYD
-         he1DGVwnINmgyn+N7vwvMOJ0y0w6ybhFwYONmdjGJVxIGe3zDa6/UzT2RejhMuvogcAC
-         sBUg==
+        d=gmail.com; s=20260707; t=1796687541; x=1797292341; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P5FUtT/eegzQMlrlCzUZAIVfU5+F2Ml9SHo/yQIHmkI=;
+        b=eyuEAnYpaxYysXT9guRUYBe7Of0J5fxjrXPt0RhUn5m8gIA5bXnZaDqcHYHVRzMfij
+         4eoHRw5EWZ4ZskP0I5q1UVjdQsUNUUP7TNQrbt7G2iRaXxn6BVPL96ZzI4ThMPn9j1sC
+         iGTPt7oqfH2txNid/u4KYdnm9WckquL8hQfnFTg2/LXKttuELZuEOSmOetou1rYvU8SR
+         2GvmSSRrV2uY3VtfpljE5QyLTsFwk0nRtYE6mCm0+inDci+R2PvDE1me0nVb1e3EHebn
+         Er1hy3Vx5nmm0bpeNntXlc5cQoQ0bmg0IV7l/lGBnkvDQtbQOcNaioDV6Qkdm5Hb0MX0
+         aFZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796687546; x=1797292346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OqL5hHi6hLVGFT6Aacr7KUBhC39/yvl2ReiuHuJJAwE=;
-        b=LI58kQu3VO9vfpUL2ivwBDlZYHeieN24eMJXgmCtaaTn8EIuUrUrx40wOPRUBkM3ty
-         zhNRztSnjxTOeXJD+gRQuYCDuAZVg1ob3sSE7R5tJNrk/Cj18ENuURkmmDgmI2XA2lzQ
-         wG8JiSZ7RA6vfiJj6CbWrcbVQAy75rd/nrXbfXqufh5gvRSl1AIky3aIRRAPW/ev8JWA
-         wWbpXQwwLwn5dDtyzta0tkp+Soxsu998c1+PzRsljEhsBw0rFYaP8EB6kMHArYqBoI/N
-         DloDczQTaKd9bwxn+wKFkI16R6SQf+Xo9nVcCkZgU/0Y4Up17GJqUYOQcyq2CZ8hd6b6
-         +iYA==
-X-Forwarded-Encrypted: i=1; AL+hErEZY65eqe8PsZ41oQqtk51HubrCi5hWqRWPck5arPUWisBr08/Oq7ncd8rPm/+OoPHv9QvwJVJL+ejCg6Zv@vger.kernel.org
-X-Gm-Message-State: AB4q+uFq5yz111VpLAbqHMZ6hWqX0PMT3Bh1saQTtfpPfm8I/RzDTlGW
-	b5HAh35fbkpMP1jnz0+dd6yEH1sz6oFX/UtvwuUaXNrai1hzEX6LV24B
-X-Gm-Gg: AZFdTZcOloTCByCkyAcfP2YcNjAKADZ7JZyWogOINqn4KYuwY4u9/nzUIMRo/9MHA19
-	tjzgujtEASbV3+qVXy0yDwLZyFrYVxtjbIutKeR79fcpGhA3VGED0b9PZ2e8Onu4Cod16iR1Yhc
-	9Kfg9e5LetTilAghabQzDiGvdj3S/XsSH0ZSR9u4pR7y0+6FCXj4bIkHA4xadmORXIrlDBqrYfS
-	wWwgaPhbEXI63zhIksqNVVC2J1BE/50bF2jpZMIV7U1tMVud29u+vSRknHQOE1PKfGAQTTgdEV2
-	DmGv3U2NxZm/ImeC7Ly7LoOakXtDhjVYi71QIDzflJKO3K+LuCEM0WjfF47Tm/oBXh1ebAlQCzL
-	Wqb6near70D/J4fcUjd5mEfHKiIAFCER7/FBeHzsoDF3rdSff8EYYOTu5bBd/nzVRd6mjPbztkr
-	jTyzsgUw6S/CXI3Dic8JS65a5v4rvAJzVbhO0yfRz8worSn2WGdLjguT8x1pT+9SQAqzbnV17An
-	DOxf1aqmGOTyYzgFVLP7/Qk+GlU5jkMEI9mEgN+EtlApCFaAioGIWzxySKG+zwxv134oDgS3vvK
-	udJRiwldp4vlVt6DtGS2DolD
-X-Received: by 2002:a05:6000:40e1:b0:4bf:2fa1:3c44 with SMTP id ffacd0b85a97d-4dd81a5c860mr1916072f8f.14.1796687545929;
-        Mon, 07 Dec 2026 15:52:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796687541; x=1797292341;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P5FUtT/eegzQMlrlCzUZAIVfU5+F2Ml9SHo/yQIHmkI=;
+        b=d41yId3NVWh0pqvDQ80qpk4qa0CsR8hKKL/app0zwOB+FRZMIhmFpHycfi2HU7oXXo
+         Nu07Kah4ewrnsGwvjh8l3PIbZLSDKBB1rZM08JWlfIJ0GssmF+9l5OyZRsqLhdt8WOzF
+         KuPrAbXCOCP2LVDNp5+oY+DeZWaukpsJeaBtj2lq6BJPAPjciElH3HYUX0kCJK4L5dRA
+         De0cAntMrRIqNLbyVlP+qJ+F4KcOA9rCyDTSb0d80o0M24+PxNV7TkOKJHKNdgJd55ZF
+         jjkQOgYgRaSwuAwalB4IzRxK6cxnQDUY8xy8WreNlmfgIYpof3dTV6d9QdPVwdx3W5Cw
+         D1bw==
+X-Forwarded-Encrypted: i=1; AL+hErFc3h2eYGItorYU9zpOfVCz+gSpwPBbJCcGeT8UnBsOx/ozVvsQ3RubX0UWPnyn5uRXJSwulr2BYlpn76xL@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlikGJA2DytT25eF4NvDKIU7zXL5OIuRJroKUytmM35I1wofMw
+	3RM9r9ll7mcJO8B92ZlBLKphrmGHdOVfzkPvKQhucf6XyA5aPWcyfAPg
+X-Gm-Gg: AZFdTZeDrdbUv8fO8d9yyXruypfyPudMpzdW5JeAF4ySQ0gf7jN61l8gFuLXMAu8fKr
+	sIcOvY9bShc8RhgmEvc9cZAkxufLf9VnAJC9Ae1g4h+YEPmnizRuoEEVwi3KimVfJ8R5HofXraY
+	brkaEAJsA/h9iUqTqx7kuXrTyxUbPYnkoBbHEuEoSw3QBTQih1Y36gHO8kpgYMP77orwKEKNWB8
+	khECMJlA+rDKsKExk/Qu1VbtDRDvZ8pJBrcLPgAyqxoVEJxUUG/Qj0Mrfs9+GDCry71j3wCtYqJ
+	v3z2k8J1j2Zx6vyy2+R6wYUBZQRR4tFDCzGukyUrjmN4pIvPC0VGuZl1cTZSVv+UZyiiQViNUyq
+	UJiFoKsGe+JV7K+5MMa15JDQzqYQ2IddjAWkrRvrO9baUZgh4CaiLlvz68Yiii8WZkPjZNgK2DZ
+	erSF37rieyuG19hXWZs7PRhRCbkbbbyBERjTD/PstqU0/75QUJovLreWZaMSiVBgz+r204jGi4w
+	a0DGV44C6y7Dcn6y0OujiA464aD5MefVsk3xUpAa/QqPA63Iqn5dn5wf9YQ3FORuHj2mwyCZ2C2
+	BajXL5C+HpKgajMDnkBKAleCqx4i0dntkNp2eUiN13p4OQ==
+X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4d1ed1b5b03mr23528710f8f.57.1796687540852;
+        Mon, 07 Dec 2026 15:52:20 -0800 (PST)
 Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm34475722f8f.9.2026.12.07.15.52.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm34475722f8f.9.2026.12.07.15.52.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 15:52:25 -0800 (PST)
+        Mon, 07 Dec 2026 15:52:20 -0800 (PST)
 From: koraynilay <koray.fra@gmail.com>
 To: Namjae Jeon <linkinjeon@kernel.org>,
 	Hyunchul Lee <hyc.lee@gmail.com>,
@@ -111,12 +110,10 @@ Cc: Eric Biggers <ebiggers@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-unionfs@vger.kernel.org,
 	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v6 03/12] fs: switch fileattr_set_prepare() to xflags and refactor projid check
-Date: Tue,  8 Dec 2026 00:51:56 +0100
-Message-ID: <20261207235205.2180813-4-koray.fra@gmail.com>
+Subject: [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
+Date: Tue,  8 Dec 2026 00:51:53 +0100
+Message-ID: <20261207235205.2180813-1-koray.fra@gmail.com>
 X-Mailer: git-send-email 2.56.1.dirty
-In-Reply-To: <20261207235205.2180813-1-koray.fra@gmail.com>
-References: <20261207235205.2180813-1-koray.fra@gmail.com>
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -128,74 +125,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In preparation for the addition of masks to the fileattr API, switch
-fileattr_set_prepare() checks from using FS_*_FL flags to FS_XFLAG_*
-xflags and refactor project ID value check to be cleaner.
+This is a follow up patch series stemmed from [1] and [2], splitting the
+_mask change for the fileattr API into its own separate patch series.
 
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-Signed-off-by: koraynilay <koray.fra@gmail.com>
----
-v6 changes:
-- reorder before fileattr_set_preserve() patch;
-- restore fscrypt_prepare_setflags() flags usage and add TODO comment;
-- move xflags_to_flags() addition to the VFS masks patch.
+The series extends the fileattr API with xflags masks by introducing:
+- fa_xflags_{rw,ro}_mask fields to struct file_attr
+- fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_masks
+  selectors to struct file_kattr
+- AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
 
- fs/file_attr.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+These masks have the following semantics:
+- rw_mask:
+  * for filesystems: advertise which xflags they support changing
+  * for userspace: specify which xflags it wants to modify
+- ro_mask:
+  * for filesystems: advertise which xflags they support only reading
+  * for userspace: ignored
 
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index cc1621d3b710..a9a9b1c0f1de 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -185,16 +185,18 @@ static int fileattr_set_prepare(struct inode *inode,
- 			      const struct file_kattr *old_ma,
- 			      struct file_kattr *fa)
- {
-+	u32 changed = (fa->fsx_xflags ^ old_ma->fsx_xflags) & FSX_FSXATTR_MASK;
- 	int err;
- 
- 	/*
- 	 * The IMMUTABLE and APPEND_ONLY flags can only be changed by
- 	 * the relevant capability.
- 	 */
--	if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_FL) &&
-+	if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
- 	    !capable(CAP_LINUX_IMMUTABLE))
- 		return -EPERM;
- 
-+	/* TODO: change this function and its signature to xflags */
- 	err = fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags);
- 	if (err)
- 		return err;
-@@ -204,21 +206,20 @@ static int fileattr_set_prepare(struct inode *inode,
- 	 * namespace. Enforce that restriction only if we are trying to change
- 	 * the quota ID state. Everything else is allowed in user namespaces.
- 	 */
--	if (current_user_ns() != &init_user_ns) {
--		if (old_ma->fsx_projid != fa->fsx_projid)
-+	if (old_ma->fsx_projid != fa->fsx_projid) {
-+		/* Caller is not allowed to change the project ID. */
-+		if (current_user_ns() != &init_user_ns)
- 			return -EINVAL;
--		if ((old_ma->fsx_xflags ^ fa->fsx_xflags) &
--				FS_XFLAG_PROJINHERIT)
--			return -EINVAL;
--	} else {
- 		/*
- 		 * Caller is allowed to change the project ID. If it is being
- 		 * changed, make sure that the new value is valid.
- 		 */
--		if (old_ma->fsx_projid != fa->fsx_projid &&
--		    !projid_valid(make_kprojid(&init_user_ns, fa->fsx_projid)))
-+		if (!projid_valid(make_kprojid(&init_user_ns, fa->fsx_projid)))
- 			return -EINVAL;
- 	}
-+	if ((changed & FS_XFLAG_PROJINHERIT) &&
-+	    current_user_ns() != &init_user_ns)
-+		return -EINVAL;
- 
- 	/* Check extent size hints. */
- 	if ((fa->fsx_xflags & FS_XFLAG_EXTSIZE) && !S_ISREG(inode->i_mode))
+This allows userspace to not have to do a RMW cycle when using the
+file_[gs]etattr() syscalls, avoiding possible race conditions and
+simplifying their usage.
+
+The series also introduces the missing FS_XFLAG_PROJID flag so that
+programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
+kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
+FSX_FILEATTR_MASK group of xflags that will be used moving forward for
+any new xflag (like the one proposed in [2]).
+
+In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
+FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
+converted to the new mask API as an example. Old programs will also get
+these new flags, which should be fine since xflags were made to be
+expandable.
+
+Documentation/filesystems/fileattr.rst explains how this API can be used
+by both userspace and filesystems along with the various semantics (it
+doesn't go into *too much* detail though, since that would mean writing
+the code itself). The rendered page can be found at [4].
+
+The series has been tested with custom xfstests [3] (generic/816-835,
+xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
+quotas and extent size hints), Btrfs, and F2FS. The tests have now been
+manually reviewed, rewritten where needed, and verified to pass.
+
+To help me develop this patch series I used Gemini 4 (all models) in
+antigravity-cli to audit the code, find edge-cases, propose possible
+fixes, help draft and run the tests above and help with comments /
+language / style.
+
+Thanks,
+koraynilay
+
+v6 changes (some also reported in each relevant patch for review
+convenience):
+- drop ",overlayfs" / ",ntfs" prefixes from patch subjects and change
+  "initial" to "VFS" in the vfs implementation patch subject;
+- move size macros move to the UAPI patch instead of the set_preserve()
+  patch;
+- put set_prepare() patch before set_preserve();
+- add set_preserve() explanatory comment;
+- move FSX_FSXATTR_SET_MASK addition from the projid patch to the vfs
+  implementation patch;
+- clean set_convert()'s first if;
+- restore fscrypt flags usage and add TODO to switch it to xflags;
+- move xflags_to_flags addition from the set_prepare() patch to the vfs
+  implementation patch;
+- move file_attr_to_fileattr call back to before path lookup in
+  file_setattr;
+- change `fa->fsx_projid > 0` to `fa->fsx_projid` in the projid patch;
+- clear masks in ovl_fileattr_get() in the vfs implementation patch,
+  reword get_only_masks commit message (as per [5]) and make the
+  get_only_masks comment clearer;
+- use fileattr_fsx_ok() in fileattr_has_fsx();
+- add comment to fileattr_has_fsx() on who should use it;
+- add value field column in flags table in docs and rename the attribute
+  column name from "Flag" to "Attribute";
+- improve some more doc language;
+- add Amir's Reviewed-by tags after the requested changes (thanks again!);
+- remove overlayfs bug report from cover letter (*should* be stale now);
+- review the xfstests.
+
+v5 changes:
+- split the v4 masks patch (3/7) into smaller patches, and separate
+  get_only_masks into the overlayfs fix patch;
+- move FSX_COMMON / FSX_RDONLY_MASK comments into the rename patch;
+- add FSX_EXTSIZE_MASK to the rename patch to avoid having to always OR
+  the two extsize macros in the later patches;
+- simplify file_attr_to_fileattr() with an early return when !use_masks;
+- fix mid-series ntfs regression by guarding the COMPR/ENCRYPT check
+  with fa->flags_valid (kept in xflags conversion patch, removed in the
+  masks conversion patch);
+- move NTFS_{RO,RW}_XFLAGS macros into the xflags conversion patch;
+- replace open-coded extsize/projid/cowextsize check with
+  fileattr_fsx_ok(), rename fileattr_has_invalid_fsx_masks() to
+  fileattr_fsx_masks_ok(), and build it on top of fileattr_fsx_ok() in the
+  masks conversion patch;
+- docs: merge the two flag tables (ordered BOTH, XFLAGS-only,
+  FLAGS-only, drop RESERVED/EOFBLOCKS, add single-fs notes and
+  descriptions);
+- docs: clarify {flags,fsx}_valid for get vs set;
+- docs: document get_only_masks's writable-counterpart requirement;
+- docs: add the Filesystem Contract for Masks section;
+- add patch comments for 2/12, 8/12, 9/12 and 10/12.
+
+v4 changes:
+- add patch 2/7 to shorten internal xflag macro names (FSX_*) and document
+  FSX_COMMON / FSX_RDONLY_MASK;
+- split ntfs conversion into flags->xflags (5/7) and masks support (6/7);
+- add use_masks and get_only_masks selectors to struct file_kattr, and clamp
+  FS_IOC_SETFLAGS in fileattr_set_convert() (as discussed in [9]);
+- rename fileattr_set_{rmw_to_mask,mask_to_rmw}() to
+  fileattr_set_{to,from}_masks();
+- reject rw_mask == 0 and clearing value attributes with non-zero values
+  with -EINVAL;
+- add FSX_FSXATTR_SET_MASK and clamp unmasked new_xflags in
+  fileattr_set_from_masks();
+- add fileattr_has_invalid_fsx_masks() and use it in ntfs_fileattr_set();
+- update docs per v3 review (focus on internals, reference man-pages,
+  VER0/VER1 phrasing);
+- dropped all Assisted-by tags and add LLM-usage explanation above.
+
+v3 changes:
+- refactor the big if/else in vfs_fileattr_set() to a
+  fileattr_set_convert() helper and simplify (hopefully?) its code;
+- drop fscrypt flags -> xflags patch and just use xflags_to_flags() in
+  vfs;
+- add FS_XFLAG_COMPR/ENCRYPT in a separate patch instead of in the ntfs
+  one ([6]);
+- move FILE_ATTR_SIZE_VER* variables from the uapi header to the
+  internal header ([7]);
+- rename AT_FILE_ATTR_MASKS to AT_FILEATTR_MASKS ([8]);
+- change "legacy" references to "rmw" references in both comments and
+  helper names ([8]);
+- add docs.
+
+v2 changes:
+- make fa_xflags_{rw,ro}_mask in struct file_attr __u64;
+- add AT_FILE_ATTR_MASKS to opt in to mask semantics instead of needing
+  unreliable heuristics on usize and mask values;
+- reject intermediate sizes between VER0 and VER1;
+- reject non-zero masks on SET without AT_FILE_ATTR_MASKS;
+- add patch 2/4 for fscrypt_prepare_setflags;
+- add xflags_to_flags() / flags_to_xflags() and
+  fileattr_set_{legacy_to_mask,mask_to_legacy}() to translate between
+  legacy RMW callers/filesystems and _mask callers/filesystems;
+- clamp fa->fsx_xflags to rw_user_mask in file_attr_to_fileattr();
+- update fileattr_set_prepare() to validate capabilities and projid
+  changes against rw_user_mask / xflags;
+- move the rw_mask == 0 early-return no-op from file_setattr() into
+  vfs_fileattr_set();
+- put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
+  in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
+- update ntfs_fileattr_set() to apply only bits selected in
+  fsx_xflags_rw_mask;
+
+[1]: https://lore.kernel.org/CAOQ4uxg8aVcWyNiFDk8djdn-M3xJcu_7-kRxVq9jjFsbcGp1ew@mail.gmail.com/
+[2]: https://lore.kernel.org/CAOQ4uxjVQ9cjV=_jBjQtNg9zCuWUEJT9KNYMKV+1jwBkHen5OA@mail.gmail.com/
+[3]: https://github.com/koraynilay/xfstests/tree/patches-in-queue
+[4]: https://koraynilay.neocities.org/vfs-masks/fileattr
+[5]: https://lore.kernel.org/CAOQ4uxhyGgr_vwT=QaZ7-1r_PLuCQm9538dzO1yHpEoEkz9W_A@mail.gmail.com/
+[6]: https://lore.kernel.org/CAOQ4uxgJjy3TaORBkMOdef-JvzX2uA5K2sbMDEcLqmpkedsESw@mail.gmail.com/
+[7]: https://lore.kernel.org/CAOQ4uxi6oyFj_A9nPbgGeSufGo11L2N=QxLi2DW=ZKy25YQ5Tw@mail.gmail.com/
+[8]: https://lore.kernel.org/CAOQ4uxhA+93bo5WseLxe7cAvJHJ8eQodoQHLwh=iToyEVkeXEA@mail.gmail.com/
+[9]: https://lore.kernel.org/DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com/
+
+koraynilay (12):
+  fs: use goto out on error in vfs_fileattr_set()
+  fs: rename FS_XFLAGS_MASK and shorten other internal macro names
+  fs: switch fileattr_set_prepare() to xflags and refactor projid check
+  fs: factor out fileattr_set_preserve()
+  fs: add VFS implementation of xflags masks to fileattr API
+  fs: add UAPI implementation of xflags masks to fileattr API
+  fs: add missing FS_XFLAG_PROJID xflag
+  fs: let filesystems report fileattr masks on get only
+  fs: advertise COMPR/ENCRYPT xflags in file_getattr()
+  ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
+  ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
+  docs: add fileattr API documentation
+
+ Documentation/filesystems/fileattr.rst | 465 +++++++++++++++++++++++++
+ Documentation/filesystems/index.rst    |   1 +
+ Documentation/filesystems/vfs.rst      |  19 +-
+ fs/file_attr.c                         | 396 ++++++++++++++++++---
+ fs/ntfs/file.c                         |  98 +++---
+ fs/overlayfs/copy_up.c                 |   2 +-
+ fs/overlayfs/inode.c                   |   7 +-
+ include/linux/fileattr.h               | 136 +++++++-
+ include/uapi/linux/fcntl.h             |   6 +
+ include/uapi/linux/fs.h                |  38 +-
+ 10 files changed, 1045 insertions(+), 123 deletions(-)
+ create mode 100644 Documentation/filesystems/fileattr.rst
+
+
+base-commit: d8d9179592a52044a52591b31b914cfc0edbf36d
 -- 
 2.56.1.dirty
 
