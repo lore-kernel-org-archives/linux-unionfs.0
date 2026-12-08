@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724493;
-	b=wJB0Ovswv+Xvg8ZCuQW9JyBthUIpZEfiUB+LWtNnqe7qx1+SNZ39io1idZOCmMbyigHw
-	 XApSZuOYl3a+K4HChSrikhCTQP4VlNPE+0VMSX4l2Dp5uIeX7vRmgEMmrZFUBRNs2c+wB
-	 TU1w73N80+p1HIFVvlmhdRILi70Vj5y4Zkj+BRkwiH4ecANRaDLqsLH4cmVgKWZ5/Nyfi
-	 eoaLEXA+M6fWqOx+ckSLTKoKLTr+JMK8DSsvJLpFMZgCKLKGTYVYqtl7FtnaddMeqmc8d
-	 zAWDWhzmxHXbZkBiMl2RJUyDDPfCsT3iu4OioVH36UtSQKHnkPdFcZ7i6G8urekNWDg==
+	t=1796724494;
+	b=tjN7A+GGDcokrVvDdhVtQT4ZmYeI7Mv56P0Oskr/VfVBT1qcqsa3o5Yp9CEmXKk1mTeo
+	 nG/BCbXXIlIuBiSV4qM+dRlUWkxf2V6vWCz6GVu3LLyxklohjEAcG0Fh7f4H3En5dRf3T
+	 iXom1zGHALZrm6Wb0DFMDrtCvs6b674o3fFST77FNf8bGLvq3EPy8wUgYbjdOEPnG4B9l
+	 GpNK5fe8zP+q3nXwrWw0ykEsTwTV4/SeQXUvVwmysGws0ZRckoV37Kb1lHwoybKvQndbU
+	 k615XSmlQu6S7+wXejUJ7xgMLDOHrgTysby7s4/U5BVEjcibtdV9CHEI2ez66CuMUbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724494;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-	b=zsMzh7Bp2l1hbLEIqBb8RRGwdCfuSAu8fU61AMYpH7KEXEnI/Uhg+22U+sijtPuf/ERv
-	 Fh2Xzfdf1vP1dfW+ZadWljXP+fbOyS++k/JCPTa78Vb4kGTRSWMj+na73W9wCkgd843fv
-	 XhRoQH4P9rQi+edNbNo/UlReLt/BvDKyWgfGERsl6UzvJn++feJYD6wwSTfXL96Uj80vy
-	 YjVoFtU4MeozTj9xVV+ZxFMRlrDNR7/ilgw6sjr8LgEcw2AxvpZAsgil57c7wL2Z+0VfO
-	 kaH91e5aT0s1sFoSjXP9Ye7SQH5NJ05h8YwiIf04THjH/hPwuBF+SQ27+3wTLifenPw==
+	bh=j7ngcJwzpleg6b0ysPbHJbq6hWlrRZYAIRZfki6NJEQ=;
+	b=4lO2/YyPq60ymZIwQlMSuHSLaFtoQafhT3DNal6fOTtV4ZRpsDQhsfyZEVnjL+kRh/Ii
+	 JNwiwJOHad3r3GAOBGoAepPY/Dr36at4x878SaZCGJIh5AU5r1rVmJV0M2P7NRhh++szc
+	 otM6ueAp66vqJ15eNE7SpF0HDzHoPGYo1pgAUft6S2HZLLalPk0Ukjfr9+rGCxNBIX4MY
+	 fvmBsWGWx9Fr1AsCqGURMM1qaFvU2C/lLC06xBxPY0PW7NVxbnoUhnb4ZOnppDhxB9Lyw
+	 +fGW/kKkTu8zI8HYGyPF4VzCNT90HIgyGEjoi4ArG0iAKuuB6+8ydsQ+l0AK7E1oIGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ttCCuCx9;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F077E606A334
-	for <linux-unionfs@vger.kernel.org>; Tue,  8 Dec 2026 10:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F077E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326F9606A338
+	for <linux-unionfs@vger.kernel.org>; Tue,  8 Dec 2026 10:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 326F9606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUpigQxM
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e09aa5264so2681677f8f.2
-        for <linux-unionfs@vger.kernel.org>; Tue, 08 Dec 2026 02:08:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ttCCuCx9
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35483555e9.2
+        for <linux-unionfs@vger.kernel.org>; Tue, 08 Dec 2026 02:08:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796724491; x=1797329291; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796724492; x=1797329292; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-        b=uUpigQxMurp8mBqbs2mvZxx2cG9+BEINls6uhKRrWeScAgspL22YWh7sSe318jo8Dh
-         AGve/3EIS4YqN+FPBSqk05iTpIIvPCpOcokJJug/xTL/GYPvT+qUi7cl3+NJ/PzwOVNq
-         8HVLPrjpdsoigM1CS2h30t3U7ke373ZATMtDV2WOBhekPToG4PxGymLKei7wIlMjvIP3
-         FV3u6v6NWZxxCwZCEd9GbHsOd88JdkhdL2i+T9wOkbSUAOr2UiW3qbKtnLlkKxHI9bFt
-         D8ukKQ1AKSHB+xZ/Q3wH2C7xH4ybz8HcIBdWmzk0qkHK0H6Pw0ZqS2VRYHUAoLd4N9eZ
-         BKAw==
+        bh=j7ngcJwzpleg6b0ysPbHJbq6hWlrRZYAIRZfki6NJEQ=;
+        b=ttCCuCx9EYB4Yv5oL4vLd/pq0ciPj3vWhIZ9dgZpe0girSBTYc72xiTDw7tAzNL/Ra
+         g9/7+mWrtkZPATaIo3dV9gY+oXOBNPtbZdfC6eL3LD+ZqBue345a6TaRJFC8YO4/tB/l
+         iLAXLLmiI3inKR3DKz1n4HWyVDneRTdiy0v98dltW38LN1BEws5x7oCGtqqerHur+Qws
+         echPjGnOv+kPrP3Us4L6NqI+qXwUJGYwYx/x5xSAuYAmigMsgcRjdmQlofF+LNMLm5d7
+         tsIKFKoTIISkUTop66p6ubfVwrVBoVikjcMrwiuYd0hi0FUJtox8qfMlSlgbvZUp5KUl
+         Sj9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724491; x=1797329291;
+        d=1e100.net; s=20260707; t=1796724492; x=1797329292;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g9aSzqNZpzaylmq94kdO4YRu4iieG+8aZBl3mXbMmxs=;
-        b=zEvt5aaZrfOt8YvAXN6S03gFpc7MnoNgmOxwBaAAMGd5T2MNPVzvIwSmVEtBmPlYmy
-         y1nfOKAvBDqnSXJt54QxHEiJeHyEPThC3Y7jGGAbkeyWz5jJpSkXq6hEqvffE0IS2raR
-         z6+lHS1mt39RWXMVZqraOqTIL75yIQD1nzrUz69LsUaqgpaNB6wrjphUDYW/ptD5dGif
-         sD82pVGWgFk3eCIP7fAy+mbxOz4InGjbRhHFR5PFjE+WbHLDbyNBZVE/jYYfUiGVGgD2
-         Ydv8BjNK7YlgyrQIWYxjN1XtE1YkRB5DBkoMdD50GgR8ukm9WmSmr7zmDU0+0wTQphY9
-         dSaw==
-X-Forwarded-Encrypted: i=1; AL+hErEF0l5z7+OT5lgAcuQYxy4xbJ1NBR9lDQeWdRa9cEDGaKIH1YTOA7SjfzQHcjz/u0eTHlnHfWGxGSiiE/c5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpktAsjx1GFtaCdspjd9DnoCbDPGQ8VaZjHMT26ydJMSIUDv53
-	5C+3DGlNXrTFfG1jPWA16+/2vcBMKqUsQhpWCSN/PcN9+DTnCgbJEWDZ
-X-Gm-Gg: AZFdTZc9Vl+n3Xr6KDuaAIgKif8Kt3ZNxbyQp834IWvvR1Lz9kpfvxJauVhMSGYwbnz
-	7usRVx1dvecg4TCKzX+CHteyjPUvRasMGYn3nGJE63frxap4Z7SlE3uEVXwuFadt8gWe+7oumGv
-	n5I3pAmmAjCqloT86sWmqEsKc6KKzkWwPp5CH4yFoMe7+YdU5wgfklLmjOqX9ywbCdFt2oNhU86
-	rK58FPO3PT0EYXsVAe60pJqV/asMxvQNi+5VzToODVVsgecSEmXlombyGokjkfzw0CMn4GWdR7S
-	2+DA/BhKTEA62OqKd6Bil76wK/Eew7eJjo4aJm3HLiVhPFZcc6lsWOslct1xVgqHEwrihSuR209
-	QoqsVG92Ur3zuekZOjuRKohCH6tJULtDferzTBxnBC2AM7Qsf8efxn3sGY13T6FR4zDVj0p2r10
-	3e3Lod9gx+nUDF/vcME8mFKFAhVoB23QPRTLy9Iv/J8BYlSeoHyyqcLmkYwgHpt8wUUXmm02QHk
-	yys5htOCNHLCg8nRW3wDovgzkDv5IhTLCVH2U77R6tyWSUzwaPa5wiGt+s4UsWb/Jkd3ieAoV8u
-	xEM0+Yzm3vPvS/50CGih3ROgt/E6OoN3x9V8BVlMPc16HUyod9Q5etK53K28/UzcR4xqYIdtpvg
-	3xFsym0cwBmU=
-X-Received: by 2002:a05:6000:491e:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4d1eb0300fcmr27927669f8f.31.1796724491080;
-        Tue, 08 Dec 2026 02:08:11 -0800 (PST)
+        bh=j7ngcJwzpleg6b0ysPbHJbq6hWlrRZYAIRZfki6NJEQ=;
+        b=KGhglC+lKMUV4Df+iOYQ0KUswOyVe6FLQNQEycgnM3ke1o0wSpj2Md47VlVG4sHIj3
+         B5PrRWqxVoWQPHv7SvzbETKsyUy4Jj+AzI6xX8umdRno+iAgICofK7oPIkcsNOOJl3oS
+         tXymJdUVpLEYGcjNFS961WWZVamrRrL/A4BjrD3cFn87tc3gBFcu+3g2X92M+obLOAdc
+         5MRftKT/5Z9DC9eP6gUcWNI5Phgm5sFkbzIeCbkSRUwaWCWAXISSDIuONmoFrJk9MgRQ
+         c1QFqChuT8NYr1Gy/aeFn2VzbqhgghUlGeU4nUe2x97y3eVVwk27tODRMtDZe+s/L1mN
+         X+iA==
+X-Forwarded-Encrypted: i=1; AL+hErGn1qktXCph36MEe8k1wOkhQgTEhGiCjbCgol+GeZxxTs0ETyVAyr+WwBwq8UHEhbHu8ROJjkY8UMf8FEiF@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ILTKx7BcOn6F8QSgGrxCgczU7TrID8Me6tIJnVZeIf26X/DKK
+	u7vCalgNFb5W9Y+J6tdTe++cXtlisL0a3hRXrVCAV7Wn3LBP0HdmcQ9S
+X-Gm-Gg: AZFdTZetXt9sYkFuN7H+z7BMhnQM5CeedZfKLvEWna3ZqhiQHVqZtRYfwiaTeHvnkSD
+	VJ9JS9tpMZUWJ0Ft80luHlVTU8UcZxVXKj67xH0NGr1/xhG5aNa/j4El2fPbAtmgQ5Ze+sLFEZ5
+	wQ3nz1aFE/WIp0q4MCi+4gVt4hDNrE/+Ak7u3zILbR39om4Ii8MitmiSRctdC9nfe8Roa/AL0Bq
+	qb5DXS6USYYJWuPrPlJweolyDeD3p+fNBRGdZI1oZ0dQ0++4lfkCcp39oUcYTshoOqxNl50SgLZ
+	EjzbC7qa7ttmyItUzrzsbDA1VEdrzwStVVu6AZEUp6gh5f2jlECC0vYPPKZ9yBUmQ2EL6c9H6+a
+	xtpo+rcndYi6rZZHKreAO24a22aX/d/1KWbcmCaTrM1Yu6S2e2A6mWr72kgZDfB9TPvx8kBun6s
+	GHxGtgnBOwtD5P08Wmey8dL++OugrpINggIIgEcVcnD6PDPFadQlEPnXYByugpxyz79BN6WrUpG
+	iqiNPDf5YnFY5crTxrKOn+SbR/gldwxwUcptFxwsftVPfyhTIvZBSqzWsbnWD992aoY8ls+ebYu
+	5byGmHRvvxKmzagfyCEeVdWCBcvMHB09FhGLep/X5/AS0QFmiN3BhNf23FJl6qMOfzWbZO6Q1fQ
+	tOQ00fn9Ukd/NZUm5fhkQFsBI6R8E3yFB
+X-Received: by 2002:a05:600c:1d15:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bbeb8dd644mr283882205e9.22.1796724492445;
+        Tue, 08 Dec 2026 02:08:12 -0800 (PST)
 Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dbf82ff3adsm9629980f8f.19.2026.12.08.02.08.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07c03ab9sm74392895e9.2.2026.12.08.02.08.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:08:10 -0800 (PST)
+        Tue, 08 Dec 2026 02:08:11 -0800 (PST)
 From: Amir Goldstein <amir73il@gmail.com>
 To: Christian Brauner <brauner@kernel.org>
 Cc: Miklos Szeredi <miklos@szeredi.hu>,
 	Giuseppe Scrivano <giuseppe@scrivano.org>,
 	linux-unionfs@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] ovl: compare lower idmaps by their mappings
-Date: Tue,  8 Dec 2026 11:08:06 +0100
-Message-ID: <20261208100808.1221072-2-amir73il@gmail.com>
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+Subject: [PATCH 2/2] selftests: overlayfs: accept equal lower idmaps on same fs
+Date: Tue,  8 Dec 2026 11:08:07 +0100
+Message-ID: <20261208100808.1221072-3-amir73il@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208100808.1221072-1-amir73il@gmail.com>
 References: <20261208100808.1221072-1-amir73il@gmail.com>
@@ -106,101 +105,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With index=on or nfs_export=on, overlayfs fails the mount if two lower
-layers on the same filesystem have different idmaps.  It compares the
-idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
-a new idmap object, even for the same user namespace.  Container
-runtimes, such as podman with --userns=auto, idmap each lower layer
-with its own mount_setattr() call, using the same user namespace, so
-their mount now fails, although all the layers map the same ids.
+Two lower layers on the same filesystem, which were idmapped by separate
+mount_setattr() calls with the same user namespace, have equal idmaps.
+Verify that overlayfs accepts them with index=on, as container runtimes
+like podman with --userns=auto set up their layers this way.
 
-Add mnt_idmap_equal(), which compares the uid and gid mappings of two
-idmaps, and use it to compare the lower idmaps.
-
-Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
-Closes: https://github.com/podman-container-tools/podman/issues/30442
 Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Cc: stable@vger.kernel.org
 Signed-off-by: Amir Goldstein <amir73il@gmail.com>
 ---
- fs/mnt_idmapping.c            | 37 +++++++++++++++++++++++++++++++++++
- fs/overlayfs/super.c          |  2 +-
- include/linux/mnt_idmapping.h |  1 +
- 3 files changed, 39 insertions(+), 1 deletion(-)
+ .../filesystems/overlayfs/idmapped_mounts.c   | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
-index bed57094cef00..70c3ff74933f7 100644
---- a/fs/mnt_idmapping.c
-+++ b/fs/mnt_idmapping.c
-@@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap *idmap)
+diff --git a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
+index 5df42cf3e6883..bff3bc47451d0 100644
+--- a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
++++ b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
+@@ -543,4 +543,52 @@ TEST_F(idmapped_overlay, reject_same_sb_mixed_idmaps)
+ 	EXPECT_EQ(close(fsfd), 0);
  }
- EXPORT_SYMBOL_GPL(mnt_idmap_put);
  
-+static bool uid_gid_map_equal(const struct uid_gid_map *a,
-+			      const struct uid_gid_map *b)
-+{
-+	u32 nr_extents = a->nr_extents;
-+
-+	if (nr_extents != b->nr_extents)
-+		return false;
-+	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+		return !memcmp(a->extent, b->extent,
-+			       nr_extents * sizeof(a->extent[0]));
-+	return !memcmp(a->forward, b->forward,
-+		       nr_extents * sizeof(a->forward[0]));
-+}
-+
-+/**
-+ * mnt_idmap_equal - check whether two idmappings map the same ids
-+ * @a: the first idmapping
-+ * @b: the second idmapping
-+ *
-+ * Each idmapped mount created by mount_setattr() gets its own copy of the
-+ * idmapping, so two mounts idmapped with the same user namespace have
-+ * different idmapping objects.  Compare the mappings themselves.
-+ *
-+ * Return: true if @a and @b map the same ids, false otherwise.
++/*
++ * With index=on, same-superblock lower layers may use idmaps with the same
++ * mapping, even if each layer was idmapped by its own mount_setattr() call.
 + */
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
++TEST_F(idmapped_overlay, same_sb_equal_idmaps)
 +{
-+	if (a == b)
-+		return true;
-+	/* The nop and invalid idmappings have empty maps */
-+	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
-+		return false;
-+	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
-+	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
-+}
-+EXPORT_SYMBOL_GPL(mnt_idmap_equal);
++	char lower1[PATH_MAX], lower2[PATH_MAX];
++	char upper[PATH_MAX], work[PATH_MAX];
++	int fd_lower1, fd_lower2, fsfd, mfd;
 +
- int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct seq_file *seq, bool uid_map)
- {
- 	const struct uid_gid_map *map;
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index e61aab1999d36..36a9d7e1372b9 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1157,7 +1157,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
- 
- 			if (!fs->lower_idmap) {
- 				fs->lower_idmap = idmap;
--			} else if (fs->lower_idmap != idmap) {
-+			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
- 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
- 				       l->path.dentry);
- 				iput(trap);
-diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
-index 78eeef4c29965..79f159ae20e34 100644
---- a/include/linux/mnt_idmapping.h
-+++ b/include/linux/mnt_idmapping.h
-@@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
- 
- const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap *idmap);
- void mnt_idmap_put(const struct mnt_idmap *idmap);
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
- 
- vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
- 		     struct user_namespace *fs_userns, kuid_t kuid);
++	if (!ovl_supported())
++		SKIP(return, "overlayfs not supported");
++
++	snprintf(lower1, sizeof(lower1), "%s/l", self->base);
++	snprintf(lower2, sizeof(lower2), "%s/l2", self->base);
++	snprintf(upper, sizeof(upper), "%s/u", self->base);
++	snprintf(work, sizeof(work), "%s/w", self->base);
++	ASSERT_EQ(mkdir(lower2, 0755), 0);
++	ASSERT_EQ(chown(lower2, ID_HOST, ID_HOST), 0);
++
++	fd_lower1 = idmapped_layer_fd(lower1, ID_HOST, ID_NS, ID_RANGE);
++	ASSERT_GE(fd_lower1, 0);
++	fd_lower2 = idmapped_layer_fd(lower2, ID_HOST, ID_NS, ID_RANGE);
++	ASSERT_GE(fd_lower2, 0);
++	fsfd = sys_fsopen("overlay", 0);
++	ASSERT_GE(fsfd, 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
++			       "source", "test", 0), 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
++			       "upperdir", upper, 0), 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
++			       "workdir", work, 0), 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_STRING,
++			       "index", "on", 0), 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_FD,
++			       "lowerdir+", NULL, fd_lower1), 0);
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_SET_FD,
++			       "lowerdir+", NULL, fd_lower2), 0);
++
++	ASSERT_EQ(sys_fsconfig(fsfd, FSCONFIG_CMD_CREATE, NULL, NULL, 0), 0);
++	mfd = sys_fsmount(fsfd, FSMOUNT_CLOEXEC, 0);
++	ASSERT_GE(mfd, 0);
++	EXPECT_EQ(close(mfd), 0);
++	EXPECT_EQ(close(fd_lower1), 0);
++	EXPECT_EQ(close(fd_lower2), 0);
++	EXPECT_EQ(close(fsfd), 0);
++}
++
+ TEST_HARNESS_MAIN
 -- 
 2.56.1
 
