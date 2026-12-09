@@ -1,94 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825402;
-	b=sUrkZaoz29Xzm16YMLvKj+NtSOeC2FLWk08DVPBFU0sLfg3DSQP3HGh1eI7VAxVpSvgo
-	 BBSr7BavF7jjo3FdT6k3HvgPqWcyYfDFPHThYOmg0MoSMphgSdOdEpuNepavTmiFq+meb
-	 PHyfXGt33JTXcaaKpe4EShcfV3KlVfwr146cIQRmkyf41B+I9SKDXlE2ERxQiZ+7kCQ81
-	 DGkwhi/B/m7uNfWmGQ+Ts1Rt93iIcxugStlHmgRIR53v8O9QjOVgzXdPTyWYj1zibjRUH
-	 r7KCVSlchMa+yXzyf5lkytbBPYN8KqDvrYhyKz4ySIjyVcyu6HR8cP/VmXidbEChcLg==
+	t=1796827205;
+	b=2C6Sd7cHQiw3nyUEnUk/l4jP3zMU/OtgNwlu3oyIq38V6uYwTX7Th//ikHrxvtIODKMU
+	 GrZT46tYH3dXG4ePL7i7EZSwMPZG/fYvU6y12rdoLtBQQauzv+a2MaQPsz6hchvDsi31X
+	 qTN2mNG4jQkDNdfIp/jvQjmCvld74KR8ihHmOZrOxczkoh1nOqQT0vpjcvJLjWIPqohly
+	 3clkpgLi9zEjp2Q03EViTER/r2LJBxXOskXcIq8X1cWohFBRl9T4jjZw8VRuYWtN9tj5m
+	 EaMFh5bymD7tlYzP/vIknEmHQh98+bF3aPRv7mj24fA8slHF2zVkcmMSryhI+kE6MYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AFNb3qgiWCb9v2RBMM1vBr7WAFPglVsR57rN+uc5atg=;
-	b=ssMPrD0lEG253ozNjKqMdrsxOzFSsCJoJQ435sDbBnXZnD5lOKArg7Tys7MPqNHLTWD3
-	 5pJ5SMOELYJGihGZZek5VLqe53+uaIdOtl7n/yQRVNTJWJ68t/7y1LuS7PpViIr5cUbaF
-	 soSf/IYxrsOv2A+1zHQTpVGWhU9/vVUjeWzJzbZGmBREArd2tYOgww4k2Mqlgkm6L8DWI
-	 YQe4go2/pKAiKKp7PCckbcKxyZLr0giD1Yoaa5T7EB0/NTMbs33icKUAJXmgfNN4QWXsy
-	 UtQ22aGqxXj32LV7n+jwz/YxKKcswMSPVMyjOrufqZBz1v/79Z3IwrMEQhr5Svqkqxg==
+	bh=1vyrzgt9jdluTtGi189SSb0+NPPVpcn3p6ogO/sis+Y=;
+	b=T0DKdEHtscit+UOTtrl/thJaYduuN+DEnf3EEtmp8centFkO9SNXY77nWQFyBJPwNf51
+	 mZRzLN1vof22d2AFqHFj0+S5QtMVFDBjCtt914Jg+CSKTgJ3RTtwfri42MBcp2dVpuigX
+	 9yqK3vJzqy9qZrU6HInguni08sT8LRnMNp9TjOomTmZkPkJih44XzKwiJ5k+ylFo2UZ+W
+	 NerK1cGJNT35LzTo1H5t5R2XXYNdJ/Zw9L48VqI8KDWgLe9jPZwl6fTSqwfGD4SFJQrwD
+	 5sZGiXLSPOha9nWu3COuwI/6oCvsaAd74lhb8fIQ8tmbx/LzVBfyUjQ30cQlxuKBVjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ByNenYHn;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECvLuFd6;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8DD9606A31D
-	for <linux-unionfs@vger.kernel.org>; Wed,  9 Dec 2026 14:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8DD9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80076606A31D
+	for <linux-unionfs@vger.kernel.org>; Wed,  9 Dec 2026 14:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80076606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ByNenYHn
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385d8a00598so1282936eec.1
-        for <linux-unionfs@vger.kernel.org>; Wed, 09 Dec 2026 06:10:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECvLuFd6
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e47347279so572176f8f.1
+        for <linux-unionfs@vger.kernel.org>; Wed, 09 Dec 2026 06:40:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796825401; x=1797430201; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AFNb3qgiWCb9v2RBMM1vBr7WAFPglVsR57rN+uc5atg=;
-        b=ByNenYHnuygThJ/TF58+T+xWfBvrvK5xvku7Wl0d065NlHY3Xr2QlTlBHfhrcf27lp
-         fcIMHWAiUho2/AIiDE3qo1Z4uKvABE93vFerDX3O6HMXQ8w5Me0v4sOk7J5xlPLScLQ0
-         8kavF3RJb/VrI6yl9KjHkP/ion8uevdKDCXZ41cSrJiyFo2GTpWMWu0XkYCIEmE6lNsl
-         qJNY5IOWR3j7Iku16CSbsrlE+40vpVf2kUPTD8cK7Td0ziqWhsygXvP+MWIOuusEvAPC
-         yq6uzAAZ3gn9pfXdDfVH9YpOjls/yTlc4wJKFWdF8XqVXEDQKvnc2/9y0WDK9+hv2+BN
-         r/zg==
+        d=gmail.com; s=20260707; t=1796827203; x=1797432003; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1vyrzgt9jdluTtGi189SSb0+NPPVpcn3p6ogO/sis+Y=;
+        b=ECvLuFd63/yVSt06q2Olr8DTXqxVSdQQHXplAh4xNOBF2yaku2e3hHqUy7bLAWLGQF
+         ylmE1vssmuMwhbYb46y5NsY0fIgkw6+XtYj3nJ0ih1zk7vV7oRSYdXq73yYz7HBvr7qG
+         8hLpik+ra+wXl3qo3MdIbGjQ2MwMf6tD7dA4q0RmHK5UzMEgklbPlae5rD+NlRKud3yv
+         R1nzDmtGbq0nrmPPtQlCqN2c4yjZvwnRzkiEppCth6lZWLJzgglImmuztPQ42i3pwJDZ
+         jOIdozLO84+8UKEoB+cYMft2K+jfNDh1q5ucYrGqaYAc1QnEn06trjzBkP7k81HE4LEm
+         weUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825401; x=1797430201;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AFNb3qgiWCb9v2RBMM1vBr7WAFPglVsR57rN+uc5atg=;
-        b=GvjLc1MYvo/byFUpfua6OwDB2vCHa+dEyGnMLwxUDJ4eWLm+zlJQ+spZTJC2zuDg3Q
-         BqPwAHFHc4XC9Yms2wUOrX8Ow4+cyN8/QMui4/U+kcUGlokIPMYIM09wHR9bqWjRFMNi
-         N5zaXHVLJUZy96Y9FcPQDjKvC4AMKZ9jveBaJ529g1xwX1XIuNEwLc7hn78q4gfko3wm
-         NlNyWavqGbyRiTELAU491W7waA/vERyIyVfj3puzQun1jyKvvYN/YaZtdl6EatksXGyN
-         vlzYdg2G/WmHLP3TypAJudSngvpFuCPb8I+rpP7n36GOB98z6FWblIxIL+ob7jwAruWt
-         sTKg==
-X-Gm-Message-State: AB4q+uHIqIng18aoN90C8SnE7xfab4eQSvKi6GTC9nZiZswxtRM+EJQZ
-	71AUvZxzuUwzPT3QoWrDkP4pyWlf5wZjErS6bF1y8IIiGLrJQaOfKf7bSvWFwndgCdg=
-X-Gm-Gg: AZFdTZfJGE3SRSQLeBPJ6oQ+b8W6jAfW5VDhIXux9Nj3ISkBPHNdgD9/vqUA5pORoYU
-	i5xEDLi0VLrblYbCpBjOVRWAqim5AfxtaoiT723HavKX5X6Of0/diqNwTZ765B0CztuUfg56YzF
-	iXXyFGJ7QjuuPKmzNvYuK5cEk+9s7BL38Oya0q9Z7izN3eH8lcEYWqIboxir0b9rH/Ef7euoK6B
-	uL6/6+yarQPFk3q/CSvXuIgzyiA8crYTd3gNxQvK1fjF4WiDZfe0/0nzHtZwTkAXkeaY1pcvZ0J
-	16ZO59FVi3mVG/CfIAjbQuEnJSfXuA15rwmvV1Sf55dIpiIX/sgec8W4nrVcP2C9hPN9fLIu2nM
-	wnlBJTDrCO81Zxx6AEYhWrFfQG0bhNgOqRM0bQmtdwmuvLjcHHvRvaegg3/qMVnBtGuoRzuG8LR
-	LkwiziCxnKTN4VxrIZAwvy1CqEiojsV+Pw9SWxjAwgBAZdkjcfYgATUn6pyRTahRxYqR97fni2N
-	3fFDFMIaketEUGEAWNOk3uF3JD+DuLTUCfQUSg6QT0Ad+AGJOaLfr813n4LO+ePGwLiMdi4ECpD
-	7b1FHcAfRB0sanPjynNXXGoqPA+V81E37qJPg9o4kVQvCzksOT0/ZZQfKYwccX1u3i7nDE3uts/
-	YVhkXStbHT5k8ZGVyqssG8I39XUU3M8Vt
-X-Received: by 2002:a05:693c:8202:b0:386:b08e:4b7b with SMTP id 5a478bee46e88-389bc393a52mr2851083eec.29.1796825400773;
-        Wed, 09 Dec 2026 06:10:00 -0800 (PST)
-Received: from LAPTOP-NTHRMJ1N (p13602176-ipxg46401marunouchi.tokyo.ocn.ne.jp. [153.189.178.176])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98e94sm8282723eec.20.2026.12.09.06.09.58
+        d=1e100.net; s=20260707; t=1796827203; x=1797432003;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1vyrzgt9jdluTtGi189SSb0+NPPVpcn3p6ogO/sis+Y=;
+        b=BQhBAwpVVMfKJgk/Ye/luBdIVLCe5qrk43k+IZAFu5cA5vqijV3LfJHJkNsf0cw6RO
+         pNNnVVk9TzADV3CaZuTMSiROPKOU685bCTCYGsWnEyTv87PKOOIJxbnPznsLptoeOwfa
+         aaMt7K0uXQb7U1MFwhfzMpauabFZqo9QoQaqwVOpC6/PxhZAWlD7xfeJTm0LffP8vMJw
+         ekY1TR5wZ/llhy2t86rxgG+gPjVhZZli8f+bGt4TkpNmxcX8fn7sNJk5RT6ogwWa2Nqm
+         SK0nnjE4ee97/h/hDvdPrG+2PmLMqBSMGaNPz9+fNnX5/A68PWDfA3HF7qE2YXDPHr5S
+         nF6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFBFNhYV5Zg+6zpkfOHPJzE1ltbv4nFTbOT491DGn8sSKU70WlXWpYjtPAtjBwskUD0P4KGv/FvhkqRzx8W@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2waIC02IIqqYkUci12+ZENnsHu3FxyecUXRadnWdDoK+oWTcV
+	W9B2gNDU2qhqWvW5VJDU0p7mRJwfCSKfpv1DOeXjLbtgprFVFoU0DA/M
+X-Gm-Gg: AZFdTZegPE4WUfH33WnjoJp888c6SLTB4KVfnUsWD9cieOSebFlSM5B0UpmcGdAcbAf
+	MVvOwELzLzaXhbRceM44qTCfEh6+8Y1aafPWf+8j75/HBz39m8XDJwuTRb6XnL9naqecUJcpGTL
+	A7G2yMTd+BkcKwqaIJBwPqUnh951g4GFUDoKWwgO8A9wSryZx2DjX+UMVzMvzogr8AjAxjkoz/Z
+	7Q4NguS+TwZqklt2R8m2f/mQvi722O8D2tbrRcUsG+8F8hHVerFeMOsShNB7yMVgLaAKt60vEc+
+	28dTXMp89ZwOorCkV0aK4H3yvN61rVixlxKCMBXS0LIx5AnJjv7IOBtzdMZ8v5Fz17RlP0nYdUC
+	481wlpgA6GQZExVfzgDB0e1SsPTcT7+YKzhFGCpORDR6lbrV75Props+2tVEkdNp7ePAo5J+9y4
+	qPxsZcIQxslTL2+dGHo1am77yeA7DvT8xOCF6iiq6v1lywZhooOxp/z1TWBaRIbSiTIxedoWzBV
+	0yB3BbTQtMAYytCRVJiSabetIjrxLFt3mz6rZh0UzNkBgFALRUodZoTFF5pPHyeIqoDrxh+Uslm
+	WIow27mDsBG0GBVoDhOnAODR
+X-Received: by 2002:a5d:5589:0:b0:4a7:e4c7:2775 with SMTP id ffacd0b85a97d-4e04912d27fmr4251511f8f.45.1796827202617;
+        Wed, 09 Dec 2026 06:40:02 -0800 (PST)
+Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm6256065f8f.20.2026.12.09.06.40.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:10:00 -0800 (PST)
-From: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
-To: linux-unionfs@vger.kernel.org
-Cc: miklos@szeredi.hu,
-	amir73il@gmail.com,
-	"JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
-Subject: [PATCH v2] ovl: rehash inode on copy up when its lookup key changes
-Date: Wed,  9 Dec 2026 23:09:52 +0900
-Message-ID: <20261209140952.883-1-rinkairinne2.28@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <CAOQ4uxjbRWEhnbuhpQ40piyidzq5TFqv=LUzqJw5=ud3RFjHrQ@mail.gmail.com>
-References: <CAOQ4uxjbRWEhnbuhpQ40piyidzq5TFqv=LUzqJw5=ud3RFjHrQ@mail.gmail.com>
+        Wed, 09 Dec 2026 06:40:02 -0800 (PST)
+From: koraynilay <koray.fra@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	"Theodore Y . Ts'o" <tytso@mit.edu>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
+	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Dave Chinner <dgc@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	ntfs@lists.linux.dev,
+	linux-nfs@vger.kernel.org,
+	linux-api@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	koraynilay <koray.fra@gmail.com>
+Subject: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
+Date: Wed,  9 Dec 2026 15:39:39 +0100
+Message-ID: <20261209143951.211723-1-koray.fra@gmail.com>
+X-Mailer: git-send-email 2.56.1.dirty
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -100,289 +127,256 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
+This is a follow up patch series stemmed from [1] and [2], splitting the
+_mask change for the fileattr API into its own separate patch series.
 
-Since commit 764baba80168 ("ovl: hash non-dir by lower inode for
-fsnotify"), a lower non-dir that is not a hardlink is hashed by its lower
-inode at lookup time, before copy up.  ovl_inode_update() inserts the
-inode into the inode hash only if it is still unhashed, so after copy up
-the inode stays hashed by the lower inode.
+The series extends the fileattr API with xflags masks by introducing:
+- fa_xflags_{rw,ro}_mask fields to struct file_attr
+- fsx_xflags_{rw,ro}_mask fields and has_masks / use_masks / get_only_masks
+  selectors to struct file_kattr
+- AT_FILEATTR_MASKS at_flag for file_[gs]etattr()
 
-Unless the file is a metacopy file, a later lookup of the upper dentry
-finds the lower again only by decoding the origin file handle.  When the
-lower fs cannot decode file handles and index is off, copy up stores a
-null origin fh.  When the lower fs has a null or duplicate uuid, copy up
-stores the origin fh, but ovl_check_origin_fh() does not decode it.  In
-both cases the lookup has only the upper inode as the key.  It does not
-find the cached overlay inode and creates a second one for the same
-upper inode.  This happens on every new hardlink, because
-ovl_instantiate() drops the new dentry to force a lookup, and on the
-same name after its dentry is evicted while the inode is pinned, e.g. by
-an inotify watch.  The two overlay inodes differ in st_ino and test -ef,
-and flock(), POSIX locks, inotify watches and the ETXTBSY check treat
-them as two files.
+These masks have the following semantics:
+- rw_mask:
+  * for filesystems: advertise which xflags they support changing
+  * for userspace: specify which xflags it wants to modify
+- ro_mask:
+  * for filesystems: advertise which xflags they support only reading
+  * for userspace: ignored
 
-A null origin fh is stored in a mount made from a user namespace, where
-ovl_can_decode_fh() checks CAP_DAC_READ_SEARCH against the initial user
-namespace, and with a lower fs without export operations.
+This allows userspace to not have to do a RMW cycle when using the
+file_[gs]etattr() syscalls, avoiding possible race conditions and
+simplifying their usage.
 
-Factor the key selection out of ovl_get_inode() into ovl_hash_key() and
-make ovl_inode_update() rehash the inode if the key that a lookup of the
-upper dentry would use differs from the current one.  Copy up passes
-c->indexed and the lower that such a lookup would find: the lower of a
-directory or a metacopy file, which lookup finds by name or redirect,
-and the lower of another non-dir only if its origin fh is not null and
-its lower fs has a usable uuid.
+The series also introduces the missing FS_XFLAG_PROJID flag so that
+programs like chattr can leverage the new mask API. FS_XFLAG_PROJID is
+kept out of the legacy FSX_FSXATTR_MASK and defined as part of the new
+FSX_FILEATTR_MASK group of xflags that will be used moving forward for
+any new xflag (like the one proposed in [2]).
 
-The key does not change for directories, metacopy files, indexed files
-and files with a decodable origin.  A lower hardlink that is broken on
-copy up is not hashed at lookup and is hashed by its upper inode as
-before.
+In addition, FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT are added (as
+FS_COMPR_FL and FS_ENCRYPT_FL counterparts) for fs/ntfs, which is
+converted to the new mask API as an example. Old programs will also get
+these new flags, which should be fine since xflags were made to be
+expandable.
 
-Reproducer, from an unprivileged account:
+Documentation/filesystems/fileattr.rst explains how this API can be used
+by both userspace and filesystems along with the various semantics (it
+doesn't go into *too much* detail though, since that would mean writing
+the code itself). The rendered page can be found at [4].
 
-  unshare --user --map-root-user --mount sh -c '
-    d=$(mktemp -d)
-    mount -t tmpfs none "$d"
-    mkdir "$d"/l "$d"/u "$d"/w "$d"/m
-    echo AAAA > "$d"/l/f
-    mount -t overlay overlay \
-          -o lowerdir="$d"/l,upperdir="$d"/u,workdir="$d"/w,userxattr "$d"/m
-    ln "$d"/m/f "$d"/m/h
-    stat -c "%n ino=%i" "$d"/m/f "$d"/m/h
-    test "$d"/m/f -ef "$d"/m/h; echo "test -ef rc=$?"
-  '
+The series has been tested with custom xfstests [3] (generic/816-835,
+xfs/611, xfs/673) across NTFS, ext4 (project quotas), XFS (project
+quotas and extent size hints), Btrfs, and F2FS. The tests have now been
+manually reviewed, rewritten where needed, and verified to pass.
 
-Before, the two names report different inode numbers and test -ef
-returns 1.  After, they report the same inode number and test -ef
-returns 0.
+To help me develop this patch series I used Gemini 4 (all models) in
+antigravity-cli to audit the code, find edge-cases, propose possible
+fixes, help draft and run the tests above and help with comments /
+language / style.
 
-Fixes: 764baba80168 ("ovl: hash non-dir by lower inode for fsnotify")
-Signed-off-by: JUCK (Kohei Shimo) <rinkairinne2.28@gmail.com>
----
-v2:
-- Drop the separate rehash condition.  Factor the key selection out of
-  ovl_get_inode() into ovl_hash_key() and rehash in ovl_inode_update()
-  only when the key changes, as suggested by Amir.
-- v1 also rehashed directories and metacopy files with a null origin fh
-  by their upper inode, although a later lookup still finds them by
-  their lower inode.  This version keeps the lower key for them.
-- One difference from the suggestion: a non-dir with a non-null origin
-  fh is also rehashed by its upper inode if its lower fs has a null or
-  duplicate uuid, because ovl_check_origin_fh() skips such layers and
-  the lookup then has only the upper inode.  Without this, a lower on a
-  separate ext2 fs with a null uuid still gives two inodes for a
-  hardlink in the test below.
-- Tests: added a merge directory and a metacopy file that are watched
-  with inotify, copied up, evicted from the dentry cache and watched
-  again.  The index=on case now runs on a mount made in the initial user
-  namespace, because index cannot be enabled in a userns mount.
+Thanks,
+koraynilay
 
-v1 was sent to Amir off-list, as a reply to the report:
-https://lore.kernel.org/linux-unionfs/CAOQ4uxjbRWEhnbuhpQ40piyidzq5TFqv=LUzqJw5=ud3RFjHrQ@mail.gmail.com/T/#t
+(NOTE: the v8 and v7 changes are just copy-pasted from the individual
+patches, so please read them there)
+
+v8 changes:
+- use ~mask instead of ~FSX_FILEATTR_MASK in file_attr_to_fileattr() to
+  so it's masked against 64 bits intead of 32.
+- flag table: 
+  - improve legend, add RO/M which will be used for the future MAYSHARE
+    xflag;
+  - make legend normal text instead of a note;
+  - add note that any xflag may be writable when using masks, according
+    to filesystem capabilities;
+  - improve language and clarity of flag descriptions;
+  - re-order *INHERIT flags to be right above their normal counterparts,
+    mirroring PROJID;
+- improve language of [#rw0] note;
+- add nested bullet point list for what to do when adding xflag counterparts
+  of flags and mention also updating the fill_* helpers;
+- change "host namespace" to "initial user namespace" in -EINVAL cases;
+- punctuation fixes.
+
+v7 changes (fix sashiko reported issues [10]):
+- fix ecryptfs in the same way as overlayfs to avoid returning -EINVAL
+  on RMW no-ops. See v7 changes of the filesystem contract in the docs
+  commit for details.
+- allow VER0 < VER1 usizes, to match older behaviour that allowed VER0 <
+  PAGE_SIZE usizes (and VER1 < PAGE_SIZE);
+- fail on 0 rw_mask from userspace in file_attr_to_fileattr() instead of
+  later to avoid taking useless locks.
+- fix regression from v5 that would make masks filesystems clear PROJID
+  on converted RMW operations.
+- add FS_XFLAG_COMPR to cifs_fileattr_get();
+- correct commit message for fa->flags ntfs fix.
+- correct FILESTREAM description (it's settable also on files);
+- correct FS_EXTENT_FL ro/rw status for SETFLAGS;
+- improve PROJID note to also include fsx_projid, since that's the name
+  of the field for fsxattr;
+- add get_only_masks note on file_getattr() description;
+- improve wording and add flag table reference in description of how
+  filesystems can handle flags (the sentence under the fill_* helper
+  signatures);
+- improve locking description;
+- add detail of how file_[gs]etattr behave on missing ->fileattr_[gs]et();
+- add note to specify rw_mask == 0 behaviour in file_setattr() summary;
+- update filesystem contract to explain that ->fileattr_set() can
+  receive rw_mask == 0 because of RMW no-op, i.e. setting the flags
+  exactly as they are already set on the inode. (this is the change
+  related to the ecryptfs fix, because ecryptfs' vfs_fileattr_get returns
+  masks when running on masks filesystems, but a chattr -d on a file
+  without d (no-op) makes vfs set rw_mask == 0 during conversion, which
+  gets passed to ecryptfs' fileattr_set and then rejected by the inner
+  vfs_fileattr_set);
+- drop RVBs because of the changes.
+
+v6 changes (some also reported in each relevant patch for review
+convenience):
+- drop ",overlayfs" / ",ntfs" prefixes from patch subjects and change
+  "initial" to "VFS" in the vfs implementation patch subject;
+- move size macros move to the UAPI patch instead of the set_preserve()
+  patch;
+- put set_prepare() patch before set_preserve();
+- add set_preserve() explanatory comment;
+- move FSX_FSXATTR_SET_MASK addition from the projid patch to the vfs
+  implementation patch;
+- clean set_convert()'s first if;
+- restore fscrypt flags usage and add TODO to switch it to xflags;
+- move xflags_to_flags addition from the set_prepare() patch to the vfs
+  implementation patch;
+- move file_attr_to_fileattr call back to before path lookup in
+  file_setattr;
+- change `fa->fsx_projid > 0` to `fa->fsx_projid` in the projid patch;
+- clear masks in ovl_fileattr_get() in the vfs implementation patch,
+  reword get_only_masks commit message (as per [5]) and make the
+  get_only_masks comment clearer;
+- use fileattr_fsx_ok() in fileattr_has_fsx();
+- add comment to fileattr_has_fsx() on who should use it;
+- add value field column in flags table in docs and rename the attribute
+  column name from "Flag" to "Attribute";
+- improve some more doc language;
+- add Amir's Reviewed-by tags after the requested changes (thanks again!);
+- remove overlayfs bug report from cover letter (*should* be stale now);
+- review the xfstests.
+
+v5 changes:
+- split the v4 masks patch (3/7) into smaller patches, and separate
+  get_only_masks into the overlayfs fix patch;
+- move FSX_COMMON / FSX_RDONLY_MASK comments into the rename patch;
+- add FSX_EXTSIZE_MASK to the rename patch to avoid having to always OR
+  the two extsize macros in the later patches;
+- simplify file_attr_to_fileattr() with an early return when !use_masks;
+- fix mid-series ntfs regression by guarding the COMPR/ENCRYPT check
+  with fa->flags_valid (kept in xflags conversion patch, removed in the
+  masks conversion patch);
+- move NTFS_{RO,RW}_XFLAGS macros into the xflags conversion patch;
+- replace open-coded extsize/projid/cowextsize check with
+  fileattr_fsx_ok(), rename fileattr_has_invalid_fsx_masks() to
+  fileattr_fsx_masks_ok(), and build it on top of fileattr_fsx_ok() in the
+  masks conversion patch;
+- docs: merge the two flag tables (ordered BOTH, XFLAGS-only,
+  FLAGS-only, drop RESERVED/EOFBLOCKS, add single-fs notes and
+  descriptions);
+- docs: clarify {flags,fsx}_valid for get vs set;
+- docs: document get_only_masks's writable-counterpart requirement;
+- docs: add the Filesystem Contract for Masks section;
+- add patch comments for 2/12, 8/12, 9/12 and 10/12.
+
+v4 changes:
+- add patch 2/7 to shorten internal xflag macro names (FSX_*) and document
+  FSX_COMMON / FSX_RDONLY_MASK;
+- split ntfs conversion into flags->xflags (5/7) and masks support (6/7);
+- add use_masks and get_only_masks selectors to struct file_kattr, and clamp
+  FS_IOC_SETFLAGS in fileattr_set_convert() (as discussed in [9]);
+- rename fileattr_set_{rmw_to_mask,mask_to_rmw}() to
+  fileattr_set_{to,from}_masks();
+- reject rw_mask == 0 and clearing value attributes with non-zero values
+  with -EINVAL;
+- add FSX_FSXATTR_SET_MASK and clamp unmasked new_xflags in
+  fileattr_set_from_masks();
+- add fileattr_has_invalid_fsx_masks() and use it in ntfs_fileattr_set();
+- update docs per v3 review (focus on internals, reference man-pages,
+  VER0/VER1 phrasing);
+- dropped all Assisted-by tags and add LLM-usage explanation above.
+
+v3 changes:
+- refactor the big if/else in vfs_fileattr_set() to a
+  fileattr_set_convert() helper and simplify (hopefully?) its code;
+- drop fscrypt flags -> xflags patch and just use xflags_to_flags() in
+  vfs;
+- add FS_XFLAG_COMPR/ENCRYPT in a separate patch instead of in the ntfs
+  one ([6]);
+- move FILE_ATTR_SIZE_VER* variables from the uapi header to the
+  internal header ([7]);
+- rename AT_FILE_ATTR_MASKS to AT_FILEATTR_MASKS ([8]);
+- change "legacy" references to "rmw" references in both comments and
+  helper names ([8]);
+- add docs.
+
+v2 changes:
+- make fa_xflags_{rw,ro}_mask in struct file_attr __u64;
+- add AT_FILE_ATTR_MASKS to opt in to mask semantics instead of needing
+  unreliable heuristics on usize and mask values;
+- reject intermediate sizes between VER0 and VER1;
+- reject non-zero masks on SET without AT_FILE_ATTR_MASKS;
+- add patch 2/4 for fscrypt_prepare_setflags;
+- add xflags_to_flags() / flags_to_xflags() and
+  fileattr_set_{legacy_to_mask,mask_to_legacy}() to translate between
+  legacy RMW callers/filesystems and _mask callers/filesystems;
+- clamp fa->fsx_xflags to rw_user_mask in file_attr_to_fileattr();
+- update fileattr_set_prepare() to validate capabilities and projid
+  changes against rw_user_mask / xflags;
+- move the rw_mask == 0 early-return no-op from file_setattr() into
+  vfs_fileattr_set();
+- put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
+  in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
+- update ntfs_fileattr_set() to apply only bits selected in
+  fsx_xflags_rw_mask;
+
+[1]: https://lore.kernel.org/CAOQ4uxg8aVcWyNiFDk8djdn-M3xJcu_7-kRxVq9jjFsbcGp1ew@mail.gmail.com/
+[2]: https://lore.kernel.org/CAOQ4uxjVQ9cjV=_jBjQtNg9zCuWUEJT9KNYMKV+1jwBkHen5OA@mail.gmail.com/
+[3]: https://github.com/koraynilay/xfstests/tree/patches-in-queue
+[4]: https://koraynilay.neocities.org/vfs-masks/fileattr
+[5]: https://lore.kernel.org/CAOQ4uxhyGgr_vwT=QaZ7-1r_PLuCQm9538dzO1yHpEoEkz9W_A@mail.gmail.com/
+[6]: https://lore.kernel.org/CAOQ4uxgJjy3TaORBkMOdef-JvzX2uA5K2sbMDEcLqmpkedsESw@mail.gmail.com/
+[7]: https://lore.kernel.org/CAOQ4uxi6oyFj_A9nPbgGeSufGo11L2N=QxLi2DW=ZKy25YQ5Tw@mail.gmail.com/
+[8]: https://lore.kernel.org/CAOQ4uxhA+93bo5WseLxe7cAvJHJ8eQodoQHLwh=iToyEVkeXEA@mail.gmail.com/
+[9]: https://lore.kernel.org/DN8RMUP6F5CI.2KSDF5TMCRO1X@gmail.com/
+[10]: https://sashiko.dev/#/patchset/20261207235205.2180813-1-koray.fra%40gmail.com
+
+koraynilay (12):
+  fs: use goto out on error in vfs_fileattr_set()
+  fs: rename FS_XFLAGS_MASK and shorten other internal macro names
+  fs: switch fileattr_set_prepare() to xflags and refactor projid check
+  fs: factor out fileattr_set_preserve()
+  fs: add VFS implementation of xflags masks to fileattr API
+  fs: add UAPI implementation of xflags masks to fileattr API
+  fs: add missing FS_XFLAG_PROJID xflag
+  fs: let filesystems report fileattr masks on get only
+  fs: advertise COMPR/ENCRYPT xflags in file_getattr()
+  ntfs: switch from flags to xflags in ntfs_fileattr_get/set()
+  ntfs: support the fileattr API masks in ntfs_fileattr_get/set()
+  docs: add fileattr API documentation
+
+ Documentation/filesystems/fileattr.rst | 496 +++++++++++++++++++++++++
+ Documentation/filesystems/index.rst    |   1 +
+ Documentation/filesystems/vfs.rst      |  20 +-
+ fs/ecryptfs/inode.c                    |  13 +-
+ fs/file_attr.c                         | 392 ++++++++++++++++---
+ fs/ntfs/file.c                         |  98 ++---
+ fs/overlayfs/copy_up.c                 |   2 +-
+ fs/overlayfs/inode.c                   |   7 +-
+ fs/smb/client/cifsfs.c                 |   4 +-
+ include/linux/fileattr.h               | 136 ++++++-
+ include/uapi/linux/fcntl.h             |   6 +
+ include/uapi/linux/fs.h                |  38 +-
+ 12 files changed, 1090 insertions(+), 123 deletions(-)
+ create mode 100644 Documentation/filesystems/fileattr.rst
 
 
-Testing: v7.4-rc6 under QEMU (x86_64), with lockdep, KASAN, DEBUG_LIST
-and DEBUG_OBJECTS enabled; no kernel warnings.  A static test program
-runs as init.  Part A runs in the initial user namespace (index=on on
-tmpfs; a ramfs lower, which has no export operations, with and without
-metacopy=on; an ext2 lower with a null uuid; a userxattr mount made by
-root).  Part B runs in a user namespace like the reproducer, which was
-also run as is with busybox as uid 1000.  Checks that report two inodes
-for one file:
+base-commit: d8d9179592a52044a52591b31b914cfc0edbf36d
+-- 
+2.56.1.dirty
 
-                                         v7.4-rc6   v1   v2
-  hardlink of copied up file (userns)        split   ok   ok
-  hardlink of copied up file (ramfs lower)   split   ok   ok
-  hardlink of copied up file (null uuid)     split split  ok
-  same name after dentry eviction            split   ok   ok
-  symlink copy up + hardlink                 split   ok   ok
-  merge dir after dentry eviction            ok   split   ok
-  metacopy file after dentry eviction        ok   split   ok
-  index=on, indexed and decodable origin     ok     ok    ok
-  userxattr mount made by root               ok     ok    ok
-  pure upper hardlink (control)              ok     ok    ok
-
-Question: with metacopy=on and a lower without export operations, a
-metacopy file whose data is copied up later still splits after its
-dentry is evicted.  ovl_copy_up_meta_inode_data() removes the metacopy
-xattr, so a lookup no longer finds the lower by name, but the inode stays
-hashed by the lower inode.  Unpatched kernels behave the same, so I left
-it out of this patch.  Should it be fixed here or separately?
-
-Tool use: the code changes, the commit message draft and the test
-programs in this version were written with an AI coding assistant
-(Claude), based on Amir's review.  The test results above come from runs
-that the assistant made in its own sandbox, not on my machine.
-
- fs/overlayfs/copy_up.c   | 24 ++++++++++++++++++++++--
- fs/overlayfs/inode.c     | 23 ++++++++++++++++++-----
- fs/overlayfs/overlayfs.h |  5 ++++-
- fs/overlayfs/util.c      | 26 +++++++++++++++++++++-----
- 4 files changed, 65 insertions(+), 13 deletions(-)
-
-diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-index c147ad1..b5b810a 100644
---- a/fs/overlayfs/copy_up.c
-+++ b/fs/overlayfs/copy_up.c
-@@ -753,6 +753,25 @@ DEFINE_CLASS(copy_up_creds, const struct cred *,
- 	     if (!IS_ERR_OR_NULL(_T)) ovl_revert_copy_up_creds(_T),
- 	     ovl_prepare_copy_up_creds(dentry), struct dentry *dentry)
- 
-+/*
-+ * The lower dentry that a lookup of the copied up dentry will find: a dir or
-+ * a metacopy file finds its lower by name or by redirect, and another non-dir
-+ * finds it only by decoding the origin file handle, so not with a null one,
-+ * nor on a lower fs with a null or duplicate uuid, see ovl_check_origin_fh().
-+ */
-+static struct dentry *ovl_copy_up_lookup_lower(struct ovl_copy_up_ctx *c)
-+{
-+	const struct ovl_layer *layer = ovl_layer_lower(c->dentry);
-+
-+	if (S_ISDIR(c->stat.mode) || c->metacopy)
-+		return c->lowerpath.dentry;
-+
-+	if (c->origin_fh && !(layer->fsid && layer->fs->bad_uuid))
-+		return c->lowerpath.dentry;
-+
-+	return NULL;
-+}
-+
- /*
-  * Copyup using workdir to prepare temp file.  Used when copying up directories,
-  * special files or when upper fs doesn't support O_TMPFILE.
-@@ -839,7 +858,7 @@ static int ovl_copy_up_workdir(struct ovl_copy_up_ctx *c)
- 		ovl_set_upperdata(inode);
- 	if (S_ISDIR(inode->i_mode))
- 		ovl_set_flag(OVL_WHITEOUTS, inode);
--	ovl_inode_update(inode, temp);
-+	ovl_inode_update(inode, temp, ovl_copy_up_lookup_lower(c), c->indexed);
- out:
- 	ovl_end_write(c->dentry);
- 
-@@ -914,7 +933,8 @@ static int ovl_copy_up_tmpfile(struct ovl_copy_up_ctx *c)
- 
- 	if (!c->metacopy)
- 		ovl_set_upperdata(d_inode(c->dentry));
--	ovl_inode_update(d_inode(c->dentry), newdentry);
-+	ovl_inode_update(d_inode(c->dentry), newdentry,
-+			 ovl_copy_up_lookup_lower(c), c->indexed);
- 
- out:
- 	ovl_end_write(c->dentry);
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index f1c6df3..9881ef0 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -1212,6 +1212,20 @@ static bool ovl_hash_bylower(struct super_block *sb, struct dentry *upper,
- 	return true;
- }
- 
-+/*
-+ * Return the inode that an overlay inode with these real dentries is hashed
-+ * by, or NULL if it is not hashed (a lower hardlink that will be broken on
-+ * copy up).
-+ */
-+struct inode *ovl_hash_key(struct super_block *sb, struct dentry *upper,
-+			   struct dentry *lower, bool index)
-+{
-+	if (ovl_hash_bylower(sb, upper, lower, index))
-+		return d_inode(lower);
-+
-+	return upper ? d_inode(upper) : NULL;
-+}
-+
- static struct inode *ovl_iget5(struct super_block *sb, struct inode *newinode,
- 			       struct inode *key)
- {
-@@ -1234,8 +1248,9 @@ struct inode *ovl_get_inode(struct super_block *sb,
- 		.dentry = upperdentry ?: lowerdentry,
- 		.mnt = upperdentry ? ovl_upper_mnt(ofs) : lowerpath->layer->mnt,
- 	};
--	bool bylower = ovl_hash_bylower(sb, upperdentry, lowerdentry,
--					oip->index);
-+	struct inode *key = ovl_hash_key(sb, upperdentry, lowerdentry,
-+					 oip->index);
-+	bool bylower = lowerdentry && key == d_inode(lowerdentry);
- 	int fsid = bylower ? lowerpath->layer->fsid : 0;
- 	bool is_dir;
- 	unsigned long ino = 0;
-@@ -1249,9 +1264,7 @@ struct inode *ovl_get_inode(struct super_block *sb,
- 	 * not use lower as hash key if this is a broken hardlink.
- 	 */
- 	is_dir = S_ISDIR(realinode->i_mode);
--	if (upperdentry || bylower) {
--		struct inode *key = d_inode(bylower ? lowerdentry :
--						      upperdentry);
-+	if (key) {
- 		unsigned int nlink = is_dir ? 1 : realinode->i_nlink;
- 
- 		inode = ovl_iget5(sb, oip->newinode, key);
-diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-index 646f8ff..ddddc84 100644
---- a/fs/overlayfs/overlayfs.h
-+++ b/fs/overlayfs/overlayfs.h
-@@ -532,7 +532,8 @@ bool ovl_has_upperdata(struct inode *inode);
- void ovl_set_upperdata(struct inode *inode);
- const char *ovl_dentry_get_redirect(struct dentry *dentry);
- void ovl_dentry_set_redirect(struct dentry *dentry, const char *redirect);
--void ovl_inode_update(struct inode *inode, struct dentry *upperdentry);
-+void ovl_inode_update(struct inode *inode, struct dentry *upperdentry,
-+		      struct dentry *lowerdentry, bool index);
- void ovl_dir_modified(struct dentry *dentry, bool impurity);
- u64 ovl_inode_version_get(struct inode *inode);
- bool ovl_is_whiteout(struct dentry *dentry);
-@@ -878,6 +879,8 @@ struct inode *ovl_new_inode(struct super_block *sb, umode_t mode, dev_t rdev);
- struct inode *ovl_lookup_inode(struct super_block *sb, struct dentry *real,
- 			       bool is_upper);
- bool ovl_lookup_trap_inode(struct super_block *sb, struct dentry *dir);
-+struct inode *ovl_hash_key(struct super_block *sb, struct dentry *upper,
-+			   struct dentry *lower, bool index);
- struct inode *ovl_get_trap_inode(struct super_block *sb, struct dentry *dir);
- struct inode *ovl_get_inode(struct super_block *sb,
- 			    struct ovl_inode_params *oip);
-diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-index fd4b1fc..43988a7 100644
---- a/fs/overlayfs/util.c
-+++ b/fs/overlayfs/util.c
-@@ -589,9 +589,14 @@ void ovl_dentry_set_redirect(struct dentry *dentry, const char *redirect)
- 	oi->redirect = redirect;
- }
- 
--void ovl_inode_update(struct inode *inode, struct dentry *upperdentry)
-+/*
-+ * @lowerdentry is the lower dentry that a lookup of @upperdentry would find,
-+ * if any.
-+ */
-+void ovl_inode_update(struct inode *inode, struct dentry *upperdentry,
-+		      struct dentry *lowerdentry, bool index)
- {
--	struct inode *upperinode = d_inode(upperdentry);
-+	struct inode *key;
- 
- 	WARN_ON(OVL_I(inode)->__upperdentry);
- 
-@@ -600,9 +605,20 @@ void ovl_inode_update(struct inode *inode, struct dentry *upperdentry)
- 	 */
- 	smp_wmb();
- 	OVL_I(inode)->__upperdentry = upperdentry;
--	if (inode_unhashed(inode)) {
--		inode->i_private = upperinode;
--		__insert_inode_hash(inode, (unsigned long) upperinode);
-+
-+	/*
-+	 * The inode was hashed at lookup time, before copy up.  Rehash it if
-+	 * a lookup of the upper dentry would now use another key, so that the
-+	 * lookup finds this inode instead of creating a second one for the
-+	 * same upper inode.  This hashes a lower hardlink that was broken on
-+	 * copy up and was not hashed at all, and rehashes a non-dir with a null
-+	 * origin file handle, which a lookup finds only by its upper inode.
-+	 */
-+	key = ovl_hash_key(inode->i_sb, upperdentry, lowerdentry, index);
-+	if (inode->i_private != key) {
-+		remove_inode_hash(inode);
-+		inode->i_private = key;
-+		__insert_inode_hash(inode, (unsigned long) key);
- 	}
- }
- 
