@@ -1,100 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892771;
-	b=vncGt1+4jzLQJcZqIGeJG1dxYarLuFhVDcdbb7QKXkcqrApeLjFtOWYVwTfrKonP4+0s
-	 cBXzmIlveh67uR3A+85l0O2cWAuEj8UsHEvDbvpIW/vnXrSPSqMeM0rB2d7Tszy1U+qH1
-	 fVX9zlDAZwYjIMRIC+ETeuNT5d3THy1ZsD6w+JVF/Xk7kL9Csd8vxNw4CxjlRbNKPwBvJ
-	 ulYigxqjdHAHPQO3eclSyJt8Xvw/CBbiFxgWtF+t1K909xB4Tv4H/zTRM3rrlmtta3MLE
-	 2WyqnhGtCN3uZzNx1OgK9mQQr/3SdbYmgN1MmN+fyVili4RGhIMa3VZCDH5YVw77/4g==
+	t=1796994685;
+	b=ZXKxawm5QzrKIz71AryHjDqynwvwuU64g5mW8Js1tSiJpeKPLstNIUDlrC5I+0xI9hah
+	 8/EPNoA1XV9EpISHpSKlB11xJZyLK+cjiPbNZFBGf+sO8Qaj0lLF9PACT8taomYvHa3Q7
+	 WVHiosco8TvLoRzPcV+sYB+AN8K7MEimG0xHKqJ4yDITSomjMuJ7TG+6pzWCmR5Y8iU3S
+	 l0THqwkXn6vLVXUNFNLkn4vo6I7gVE3en+CNHCgkUcHV1eF6iS7FhQbiJj67+wkslDhMj
+	 IMxCQSzJcSAORPSJ2VmrPvR1fggfPw0yvqy7AnEOWbjB3wyudDLwzaGbeItsCotkV6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	b=vpOfWupwk0biJCW2ebr7oOQZH328QeW1gV3NVXUrm956hfkKoqu8CnBdHD4clUqia/m5
-	 7wuV5xiEpuiiqPN2JA2jJRpOcDofqdOV2QRiZG+APKo30uboLaTt/PKcSwG7rIpk41Bnr
-	 FP8H3/meUbQwwR7TZVJ+NjzMTg6OgO9/bGbQFcD5riiPYXG9zADIdHByX8idl1NN8K61X
-	 4+vw5H4yfR4zQ5Ea2rKEoegcl/e8d1+X73TBTQpTQl3yp039G2bOhT1xNikOGfNBMWrpm
-	 8nmFdzxqAdcbXCXakpazI4bkwoBmMp/S9RdGKh9I3siqzWY+PbwMe3M7IWfmvEtZB4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994685;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=TtMd6EvpW69OHlEBbK0EUYZF6tP3x8iqM8kartBhklY=;
+	b=r92gwelzrcr1laayZxJfJFM8sYt//9GRr60QF/kvG4FDK/zXqbmmb4AC5tCVK9mdD3CI
+	 CgbZxX+cGG+A6BoiDHpYgvq3rahJC4aIy4XM8VpPcprulyWb7f3Z+aVIxOKq4VFhNW7if
+	 fwXRGQ1xHvHmlUGnZOUJSArtIcwHYXhCi1T81JyC1xPE+JmUBQRSByaQ0YaapOCwBMGDM
+	 QQ8AMaQjNS0m7rJ20xJ7Xfcq2pQLa73jk0IcR8HhBfUQqQA7rpEEdBa/y5IyqlIWrRNu8
+	 +4nWibltukW29vMddVNSjgBIYweXnpTgCCkspoZpslhVl1mcygSNC04eieCsdQCeLsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/PSWmbF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEE8606A325;
-	Thu, 10 Dec 2026 08:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1C1606A31D;
+	Fri, 11 Dec 2026 13:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh0jCjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19F8D1F00A06;
-	Thu, 10 Dec 2026 08:52:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/PSWmbF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6461F0093B;
+	Fri, 11 Dec 2026 13:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892771;
-	bh=E91g7L+rsmqsM3abvkVzSoqMdc/G3guG6D8TJukretE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hh0jCjY8dNPk7AfofON2VGj3qc+PlDvbf1SVG1wi+ZukEHueNkkmNma77ACZ2TatJ
-	 zb25GXWThT3fPkmu1mqh24f0lWz7Vhf11xgw+Gd6oo7L6latDbAvq7EHh57QrK+7dE
-	 0ojgf07VIie3GJvtVvOhIt2CR9pBPo2dsgWxCoxWRWlXxNSDB9sOzvDqfno+1sGg0L
-	 U/IXp9oeS5dV5+8JG3HjkPFXFY9o6OR7eDrDbXSh1iYbNaFlqA4A33yj2lGC7ktObE
-	 hW7kZQPqoToi8XypzdVUlVucvxGJbvPo8Rlt6EZ/H06K5MmRlVZY20nBKpDhi6Yq5e
-	 AJEk0Gp0vtb9A==
-Date: Thu, 10 Dec 2026 09:52:27 +0100
+	s=k20260515; t=1796994685;
+	bh=TtMd6EvpW69OHlEBbK0EUYZF6tP3x8iqM8kartBhklY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=T/PSWmbFImTnvLOwBetCv9kbyvc2MbFok+xyO+PIITDLHdit8Hx58XLK5Yea+/XXR
+	 uqOJ2BQqsSZLmZ32Kw0Qa02Cw0IkZWJaH+MehXRBZfGNRTfiwpOrkKvYMruwjSKqDj
+	 gmXxhpj2xA3gq7zDuruxeZOB9e5g5pbOcTBjk+a+Iq6JAuWe1U0J6/RiijTHChGiCM
+	 iRa4eX7lnU20ZDBoFglBpyK9wNRAiD/xmLQPyQW7pJuGFpnxmH5IL7NGf2PBnsnqT2
+	 MrQfEe1SOLqBFhK20+t3Z1r54BBJqw79Hdm7wOsCTKAp6NAZOUxXd/dzZ+dYogJ84w
+	 1vWjs3AjMckOQ==
 From: Christian Brauner <brauner@kernel.org>
-To: Jan Kara <jack@suse.cz>, Konstantin Adzer <info@massivetech.ru>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Dan Williams <djbw@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Alison Schofield <alison.schofield@intel.com>, Eric Van Hensbergen <ericvh@kernel.org>, 
-	Latchesar Ionkov <lucho@ionkov.net>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Christian Schoenebeck <linux_oss@crudebyte.com>, David Sterba <dsterba@suse.com>, 
-	David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
-	Luis de Bethencourt <luisbg@kernel.org>, Salah Triki <salah.triki@gmail.com>, 
-	Chris Mason <mason@kernel.org>, Ilya Dryomov <idryomov@gmail.com>, 
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Nicolas Pitre <nico@fluxnic.net>, Tyler Hicks <code@tyhicks.com>, Gao Xiang <xiang@kernel.org>, 
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>, 
-	Sandeep Dhavale <dhavale@google.com>, Hongbo Li <hongbohbli@tencent.com>, 
-	Chunhai Guo <guochunhai@vivo.com>, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>, 
-	David Woodhouse <dwmw2@infradead.org>, Dave Kleikamp <shaggy@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>, Trond Myklebust <trondmy@kernel.org>, 
-	Anna Schumaker <anna@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, 
-	Joseph Qi <joseph.qi@linux.alibaba.com>, Heming Zhao <heming.zhao@suse.com>, 
-	Mike Marshall <hubcap@omnibond.com>, Martin Brandenburg <martin@omnibond.com>, 
-	Amir Goldstein <amir73il@gmail.com>, Anders Larsen <al@alarsen.net>, 
-	Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
-	Zhihao Cheng <chengzhihao1@huawei.com>, Jori Koolstra <jkoolstra@xs4all.nl>, 
-	Damien Le Moal <dlemoal@kernel.org>, Naohiro Aota <naohiro.aota@wdc.com>, 
-	Johannes Thumshirn <jth@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, linux-doc@vger.kernel.org, nvdimm@lists.linux.dev, 
-	linux-cxl@vger.kernel.org, v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, linux-btrfs@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, codalist@coda.cs.cmu.edu, ecryptfs@vger.kernel.org, 
-	linux-erofs@lists.ozlabs.org, linux-ext4@vger.kernel.org, 
-	linux-f2fs-devel@lists.sourceforge.net, fuse-devel@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-um@lists.infradead.org, linux-mtd@lists.infradead.org, 
-	jfs-discussion@lists.sourceforge.net, driver-core@lists.linux.dev, linux-nfs@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, ntfs@lists.linux.dev, ntfs3@lists.linux.dev, 
-	ocfs2-devel@lists.linux.dev, devel@lists.orangefs.org, linux-unionfs@vger.kernel.org, 
-	linux-cifs@vger.kernel.org, samba-technical@lists.samba.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH 3/3] fs: return ERR_PTR() from iget_locked() and friends
-Message-ID: <20261210-kehrt-robust-unsummen-cc9d9d47c3b2@brauner>
-References: <cover.1796132090.git.info@massivetech.ru>
- <367d7105e3efbc364ff4feb2facd723ad5ab0cc3.1796132090.git.info@massivetech.ru>
- <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Cc: Giuseppe Scrivano <giuseppe@scrivano.org>, 
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
+ Shuah Khan <shuah@kernel.org>, Chris Down <chris@chrisdown.name>, 
+ Alexander Mikhalitsyn <alex@amutable.com>, linux-unionfs@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-fsdevel@vger.kernel.org
+In-Reply-To: <20261208134131.381639-1-bxrrosbusiness@gmail.com>
+References: <20261208134131.381639-1-bxrrosbusiness@gmail.com>
+Subject: Re: [PATCH] selftests/filesystems: expect EIO for missing
+ overlayfs lowerdata
+Message-Id: <20261211-ermitteln-verruf-anwohner-44ca9a84f350@brauner>
+Date: Fri, 11 Dec 2026 14:11:21 +0100
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -104,25 +62,37 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <lsd3en6lubxzyaflppzwrtbvauggsvtt4735hxkqle6dfvu23v@inmq34ff5a73>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On Wed, Dec 02, 2026 at 12:29:04PM +0100, Jan Kara wrote:
-> Thanks for the patch! How did you generate it? I'm just slightly worried
-> that merging this is error prone - if this patch races with anybody adding
-> new user of these converted functions, we'll get mostly silent breakage.
-> More robust would be to add a newly named function like iget5_locked_err()
-> and iget_locked_err(), convert everybody and remove old functions, and then
-> in the next release rename iget5_locked_err() and iget_locked_err() back.
-> But I'm not sure if it's really worth the hassle - we don't get that many
-> new iget users. I guess up to Christian how he feels about merging this.
+On Tue, 08 Dec 2026 13:41:31 +0000, Guilherme Pinto Barros wrote:
+> fuse_passthrough_overlayfs_metacopy_file sets up an overlayfs metacopy
+> file whose data in the data-only layer is missing, and expects the
+> lookup of the data to fail with ENOENT.
+> 
+> Since commit 0d5e729c515f ("ovl: return EIO if the lowerdata is
+> missing"), overlayfs returns EIO in this case, so that the file does
+> not look like it does not exist. Both fuse_backing_path() and open()
+> now fail with EIO, and the test fails on next-20261207:
+> 
+> [...]
 
-That is an insane Cc/To list...
+Applied to the vfs-7.5.lookup branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.lookup branch should appear in linux-next soon.
 
-Whenever feasible we won't do incremental conversions anymore. Part is
-LLMs now and the other part is that the actual conversion never happens
-and we sit around with gazillion helpers. Let's just convert everyone in
-one go. We don't get many new iget users. A new caller that still checks
-for NULL is easy enough to catch in -next. I'd rather not carry *_err()
-variants and then have the pinky-promise to fix it later.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.lookup
+
+[1/1] selftests/filesystems: expect EIO for missing overlayfs lowerdata
+      https://git.kernel.org/vfs/vfs/c/56f89b10b15e
+
