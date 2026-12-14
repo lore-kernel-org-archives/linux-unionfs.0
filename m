@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797250554;
-	b=Ya1PCNGrIt8C+ZfsYGOjEOVyiJMFgkTJlh4IdjHNA50DK/pdCcZjlaOBI13bYuwRd3hk
-	 7xx429T0YbEcs6g+2gnsL7EAqBUzyf3irpC68C9xwhBMGnKGu/Ffu6TNs1T/nZnv02A0Y
-	 IeifkNRqwoDtvcIRe7Coh57dzsSFODv5YtTrhOTz/lhWmJ5IrhIZ+VtKE1o/uW/37W2FZ
-	 RIaMcdh47MQNWwrpu7R7Sggh40oX1WOWODPyfX7qeGq1TcRA/xAHr7CGGUwGLzN1y47rV
-	 7nVjjMx+ml5BED+CbKv5P+Y0fnuyS1rlVYUmuQwk4lLTrUlQ63/5tfu8bRzpLg1qqZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250554;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797252813;
+	b=ZUluC1xMSF2J4zM19IN/qv0pcEprVZ7P0U+W5dNq79LekbxH/PZXqF5oi3C0KVi3oBMa
+	 95BrIFs1aPBCIKn4kdVomaAs49FMMCuxpDs4N5sheT5vyxNTxJ1amnyTT5D1nTQ7nllLp
+	 hLvsREQxd4yDsjxhhrIwbRHzYIjZeNPAmpFxNIPxbXFrvcUwKTfE/3UlEjNCokZLE5heV
+	 iVgPVWyzEhxjIdiSY82dREQYVrR65nsRWHqCbepqC2FD6+ft3x0uXVI+/z7vElMZlSgAR
+	 vIsDkRfcVEIHMjGqWON/nM5A9FxOM73Gxp1F6rNjJrnR0d46vhiZuIclqeUn3SlFsCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797252813;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
-	b=CR96FUWSymgEdDy8ySObVopbNvDNiW4hTty0pztSPgncqKlVL9ZJbt4pmCFL6WP91Hif
-	 YKRf+ypFuc8SW3FKw+cp7S3aTzUS0xRLDtYUqoM543vcVjeHQ7FSYeFcPoS2WgvdmrJpl
-	 X0KTXnRdsprO6hLpeJaC4+7mJ/Zw+RUsg1o09ZKubELB5JnwsAct1zGVqY48XEzNg43tt
-	 uBQcqqeWUFN8JHA5RdLtw63uhv8O7dIoJVG1H94o7O5ukNJrH2hfJIvJDa6dO/7VtwQU7
-	 6L3kj1qllHfdtOqTyvOxxCsdr94agzSGllmZBxoWnf4smwu2KyT1QOagcb7SsfASbbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1NgeqQI;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=G1At+ypWQiwQHJ2l0etsK/wJZefubhhL5k/1fGv/HI8=;
+	b=KGmNIOfKTSd4F92GcJmAMmO0DAern7rwNIoVBEs7UgvLP1CfWmKJTbk8LlcQfVvVvGfN
+	 5PoltH9y5eESs8+RKK7hYNffAbDmsCxz9wz/xAHv2P5CY1ZqNlcm1/zn8dfQkZRQ9jXeZ
+	 MptdvOKUzADipU3Nq3/RiC7IlE+BdBlioabPVaU1OuGeVnZis6BNK10bMKSWWVUJ4Q4eS
+	 nQ9YC8u/kpqH9UuASFTNQoc7a23oK+W/9bknQPEpZ9CqUw5K2mf+k34tpiS2+oFdQCE2J
+	 4+hbhxX8d/CFWQruhCpDUNBgnAGH/El46ciUD67v+oEcu6xWzI/dC0vgYWaavEPBYsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=modal.com;
+	spf=pass smtp.mailfrom=modal.com;
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b="f08H/1Qk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EBF606A31D
-	for <linux-unionfs@vger.kernel.org>; Mon, 14 Dec 2026 12:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53358606A329
+	for <linux-unionfs@vger.kernel.org>; Mon, 14 Dec 2026 12:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53358606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1NgeqQI
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1357891eec.1
-        for <linux-unionfs@vger.kernel.org>; Mon, 14 Dec 2026 04:15:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=f08H/1Qk
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8629fc8ad64so1963821a34.1
+        for <linux-unionfs@vger.kernel.org>; Mon, 14 Dec 2026 04:53:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797252811; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bRhMdD2sSYefD1JUJrE3b/Y2/4d+93IzUPNiKPuMrkfhoJmn9tXDfe2Su+qI3/7aOK
+         L3uM3NPZykvHTR7BfaG81WxScqCu4OnQB9fBGp+5B5/kF1Ki3XKBeNyFwaP1Ve7DNFeJ
+         Yh0+1US/uYwWnMEPyvmb12mbIGHWK7fmCjEag4L/vcdL+EH2VI3iPvn24mXrofShr0HI
+         QBW9DjBO5y7qHLWBXEiIaU9VA7Yl/h7eUrNPr8X8OVZYQBhJmVfpKQT8vrveZ9TShc7i
+         fmc2lCCTzcrPXAhtHr6eGVZH/4NuRXo8rBgPzlF0U6hmE0McZ78pAG9F+JfwqV3roi+b
+         Ob2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=G1At+ypWQiwQHJ2l0etsK/wJZefubhhL5k/1fGv/HI8=;
+        fh=09Btj/o0Eger6/ksKWJdDdV5i1tOs/ZkiA6VOTs6DL8=;
+        b=sd9dL3Qh0FaE+DFqb6BCUvJNiQkYdD2KqVh3K+iZgX1dgIGh9Unf4CTMSwWT1JAccE
+         Tx8tDy5JYfmTeV2JpM9xSy21W+r9z2V+Pj03XP6ddHaUIX1KzteTitIQgfVI698HUhe+
+         Mw0dvKahEWzzxybGWZhKmM5yar4BUZUwoeYbRv167KlkQX4QKWzwaJ7UIwSnpzck7l1j
+         wd3cW1+zGbEH+HD8k34cOkwoN5XPAcoVUMvcZxQb+nQgQQwiiS3oyWW+MlaeZrjHS5LF
+         ijT8f0IJ/unrLMbDvTxkLIhR6Tba5/K2mFKhyc2qV56iNyY1KWZb5eifCcFc8U+9T5EA
+         XGUg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797250552; x=1797855352; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
-        b=m1NgeqQI83eHmnnFSLBqdLp+9eTI5eM2aN6p4vwtaj60e7k4WFhcmnJHoCiSXToEBr
-         Yfbvy/NEchJfLtLD7ol4lTLH6MBLH8yttVYuTi3uV5iLWol/nsLZLglHk3tx7KMVhbDT
-         RwTFBoX3Wps2UuXmXi5Kbv6N5RtfPeesM9urgmqQ5GvQsSXvDjSLDAwhPdj7Ix8Svt+X
-         aAsllD1o9EE1YtHf45XOi2+3WNkkSo9ZTSZ6IwnaWCOWljXpU5uxCgk4DTctgZk4NR/7
-         z6pFBs/CnyexRaGGoWpEPIwpVjens4FLcptcZeFB5pU4Qd30O1yZSm/vO/aD4Ix+evUZ
-         bgKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797250552; x=1797855352;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=modal.com; s=google; t=1797252811; x=1797857611; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0oa+4Jphcwfk/N8QPjYL8c2JBhtDzxc138HWvE3/7io=;
-        b=WTK+bG7t8bUCvOSWuHQ5tSlQF2iapun4wVtjBgzCfNGgszO9JrD+GdNqGjq5yISzSR
-         eETh6EaqYLdHUVxG6trq8len6mCAh7ylwYAjlaM/cTA0fo/h7XaJ4VVw0YTDueWBJ3V4
-         aXrvHDXNqs7XjDfV4L32i6icGxCg1XiJKTOqNONBqzEggLJeM0ntzh4D0w3xq0ivqEee
-         BtwX4udA9SDwRG1LORRjqUj9G7uoQZQLthea4AIkDn4dh8RxQDFsrjofDPtezx3dC/4E
-         MToWp+z/HE+PknFhCHkmH0o/Fvm8BoZv22Om8Oh5yARWBdVZwDZH0H/7go0jTgD7r3mk
-         qEfw==
-X-Gm-Message-State: APuU4Z/CuAkcugvySqeyWoG/Z6Yl2MgRhN0x8o9PwEUrNuqiZWk7FMh5
-	nzBKi7p8ZCH5+OONITyIFWL8Guaa2Tb4sk9Jter3kgujlXZwjc8+ZpVNB+k3zOacjFE=
-X-Gm-Gg: AZFdTZeaLvJX1k9ZgyD6mdpqWzAAUPDzFhl5/+gQxipRqeeJdgRa1EdTtwo8UsbHXWw
-	Z7NG/QkwdJ294scgIvTZ3yEQ/mgD0fhCluaDOGQiE/n4krJaTVFl2IfglwTjejPaNZgVNvnRCcF
-	0tGH/f+62Wt2o1t3vOlXfoy3HzTOopKITmw5JISkiEXeh5fVxKXmFhCyu2KkWSPAPvr1T62YbU2
-	ZqtA+bpCFDHG6uAyoouVgfL2hRVvgRwmw+ftS0AMPpAytDXSlYLMJLt27LQKWtm1uZqCiBw/oZG
-	sHwE6v6QGa+JFqYjJqXL9hNqe7Amhr68UeOlL2rE/u4KWYeqbMqRmmUbqarp9ec/G+/hF//XF3e
-	/j60lSYjtHbcR+1W/4eMgKX5lH4JXBM93igvEiVy56IDFoC5fxFmmmhW/rLHnhNt+O7twhxGGGO
-	ROA/pchlad24dXTl6klnXTCd2khMYPbLXHVRbHa6bbbF693eyB62vn89XciuQ0oGTRl6DtSSaYb
-	iuw8jRwz0vgvY+jvo7bIZnpsGCoqIGYVbVtFeyZi+vpThlKJTYr+JIzho51pNRoiA90IewbeIlB
-	L9u3srwcs+ZY+mtY5T2sjWlkCnXntgXoa8OpK8ge4g+SUdR9LIQqZzDr2l3zTOTOPSfXubgzC1p
-	T4nGPlX6fZinHMNBlpe86C0IBBX1+s/a7
-X-Received: by 2002:a05:7300:6da1:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-389fc9655d0mr7610516eec.22.1797250552216;
-        Mon, 14 Dec 2026 04:15:52 -0800 (PST)
-Received: from LAPTOP-NTHRMJ1N (p13602176-ipxg46401marunouchi.tokyo.ocn.ne.jp. [153.189.178.176])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ab3f0sm24734570eec.11.2026.12.14.04.15.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:15:51 -0800 (PST)
-From: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
-To: linux-unionfs@vger.kernel.org
-Cc: miklos@szeredi.hu,
-	amir73il@gmail.com,
-	shuah@kernel.org,
-	vgoyal@redhat.com,
-	linux-kselftest@vger.kernel.org,
-	"JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
-Subject: [PATCH v3 3/3] selftests: add overlayfs copy up inode identity test
-Date: Mon, 14 Dec 2026 21:15:29 +0900
-Message-ID: <20261214121529.1640-4-rinkairinne2.28@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
-References: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+        bh=G1At+ypWQiwQHJ2l0etsK/wJZefubhhL5k/1fGv/HI8=;
+        b=f08H/1QkXj2Kly1vInU5GxjKYk9rYcoJb/dqXXFoPgm1G9x+CZuHI+XL0MS+vDwaj+
+         nEqW6+YWO6EhkmjP6IlWAZrtLgx/j2IW7QjiQDb6jLD9q4RW2M79k9WuAYEEXIl5mHqm
+         5zyDzXz+mEfUATHKbbI7yuMunmAPPBORv+TQcR3bfeuVanhR7pOMgxGHDuUH6ZepRIkP
+         g7Q91kTUpWSu89B0lQ46hOhFynHeNnnQqJyQVItNWjzCc09t7wa/iahxKO/3m5PdVkCl
+         jNMVx29fPgwdrh05vMJkLEdI/r3jjRKSWoDX1Hx0RrFlI3Ms39pcl9zEDHRl+afnhaNR
+         b1qA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797252811; x=1797857611;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G1At+ypWQiwQHJ2l0etsK/wJZefubhhL5k/1fGv/HI8=;
+        b=uLYoF93IiRzocSo8Y6dhiFEHwr7HQqsILflOkH9G1mV9Pl1smPYEHLWjLh06Fg1x5x
+         0FtwWbUZYVmLJpDURngWHpko6oKOj5R1PT1vEwSpOksW7CnVYDee89P74ZpN8VtJ26vZ
+         zasjrLEHdvrBXN5CpcwryigUlZ6uXmp90w/IOMJkMC5WrK1Z7VMce7l+Fl2Vl6kA5eGy
+         yH0VvTMBbKHC/JQA07tM2XFzTMUmbwJgkIXVptiub5WFSIN+9Ce6Iu8xpTINXXuAuAKF
+         G74h/2G2ybUd6BMai1KVGqVR/RY7ySfE5LfgXGIUlANsLAV4uVPyzQs9e9KEK2aJ8LHU
+         MIQw==
+X-Forwarded-Encrypted: i=1; AL+hErHUPQNrL5UAHfpYa4zqjskzJs8/VtOdHSgEvE+Wg3gt8wF6kjuEEDRhiGqGiDEJtpQyT9npkcPSV+H32HOp@vger.kernel.org
+X-Gm-Message-State: APuU4Z98Vsb6L3f/IHCPISTgol+DvG1USaSZGDQ0LP9cr/YRL+yGTwmO
+	/Om5Eag5mumavsa73/15MTmmVZhFMJmgonGNaPZtHE9wG0Ztw1BlLo8o4Kz0u07RGrGty5l6tsC
+	fFvrjt2hnAjsYSODo1CfD1BCK81gkPzNnST4x0rOaH7G1SmGC7u4vvcTg0A==
+X-Gm-Gg: AZFdTZfalefq6j6cNqyQZ/3w35HRMfAVkgqWTr4wZYjqHZY6kVGJki3TeAQDnKoIaK5
+	jR+Guzzbn7S6QxglOtLLKn+EyxvdnYXssH+dugFK5cnEm+3DIrJdbYbzu6faHCK0vVQaB2+Joqk
+	z+ZQJfri/apuZw3qlZHZLTX+ZsSVH1MLZ28sCE7Z1O8usA4C94yCCd//Gre4HLWR/HZUV8/tlKi
+	zwQxnf+WkEjM4MjtPKsjd7hhFjbT55TPahkKG6Yk4R3QBoL8NcIjwhqSmtTaW5tSsH+mpU0FSaj
+	dPF38b+sEuEhj2/1lF2Oi+G0kK7cKYdyaHT3Hv/oCjOMCT4cP8KfQNYg9zdPqpl0263bCHBYs7j
+	9w8loHak9kriidCRzHA1FEe6Ng+8h98vLDC2mJ93h9gtAl8z6SpQvRRVkFSkdvku/+al5fgVpEz
+	2J/nNhcGOLaWjD+vY=
+X-Received: by 2002:a05:6830:4422:b0:862:cae6:db61 with SMTP id
+ 46e09a7af769-86474fd0ba4mr7139891a34.20.1797252811086; Mon, 14 Dec 2026
+ 04:53:31 -0800 (PST)
+Received: from 28045428014 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 06:53:29 -0600
+From: Daniel Norberg <dano@modal.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -101,442 +106,244 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 06:53:29 -0600
+X-Gm-Features: Aa3M54oNTvSn79MQs9oT-SV5jqt9WqJYHkYZelWOPcvw1gmMplNNbuYrF_4SHGU
+Message-ID: <CAEh-714PKm5K4SRxn2eV=bNY2++-8-A4kTrKMz2+AHefDHadiA@mail.gmail.com>
+Subject: [RFC PATCH] splice: avoid blocking filesystem freeze on an empty pipe
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org, 
+	Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev, 
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, ntfs3@lists.linux.dev, 
+	linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
+A pipe-to-file splice can sleep in pipe_wait_readable() with a
+superblock write reference. FIFREEZE waits for that reference. If
+the pipe producer needs to write to the same filesystem, neither
+can make progress.
 
-Add a test that a file which was copied up is still one overlay inode,
-both through a new hardlink and through the same name after its dentry
-is evicted while the inode is pinned by an inotify watch.  The test
-compares st_ino, flock() locks and inotify watch descriptors.
+For regular files using iter_file_splice_write() directly, let the
+iterator drop the reference before waiting for input. Do this for
+both do_splice() and backing_file_splice_write() since OverlayFS and
+FUSE passthrough take a separate reference on the backing file.
 
-It covers the two cases in which copy up stores a null origin file
-handle: a mount made in a user namespace, and a ramfs lower, which has
-no export operations, in the initial user namespace.  It also checks
-that a merge directory, a metacopy file and a metacopy file whose data
-is copied up later keep their overlay inode after their dentry is
-evicted.
+Probe the pipe with SPLICE_F_NONBLOCK. Only retry an empty-pipe
+-EAGAIN on a blocking splice. Return EOF or an error without waiting
+for thaw. If data arrives, release the pipe mutex before reacquiring
+write access and recheck the pipe in case another reader drained it.
 
-The user namespace tests also run without root.  The ramfs tests need
-root and write /proc/sys/vm/drop_caches.
-Signed-off-by: JUCK (Kohei Shimo) <rinkairinne2.28@gmail.com>
+Keep the locking contract of the exported iterator unchanged.
+
+OpenAI Codex analyzed the hang, wrote the patch and changelog, and
+wrote and ran the tests.
+
+Fixes: 14da9200140f ("fs: Protect write paths by sb_start_write - sb_end_write")
+Signed-off-by: Daniel Norberg <dano@modal.com>
 ---
- .../selftests/filesystems/overlayfs/.gitignore     |   1 +
- .../selftests/filesystems/overlayfs/Makefile       |   1 +
- .../filesystems/overlayfs/copy_up_inode.c          | 387 +++++++++++++++++++++
- 3 files changed, 389 insertions(+)
+Could GFS2 and NTFS3 use iter_file_splice_write() directly? GFS2
+would keep only the per-write allocation hint. NTFS3 would defer
+its restriction check until ->write_iter(). How should remaining
+wrappers recognize callers such as copy_file_range() that already
+hold freeze protection?
 
-diff --git a/tools/testing/selftests/filesystems/overlayfs/.gitignore b/tools/testing/selftests/filesystems/overlayfs/.gitignore
-index b343cc4300..4b081ffc7b 100644
---- a/tools/testing/selftests/filesystems/overlayfs/.gitignore
-+++ b/tools/testing/selftests/filesystems/overlayfs/.gitignore
-@@ -3,3 +3,4 @@ dev_in_maps
- set_layers_via_fds
- idmapped_mounts
- automount_in_layer
-+copy_up_inode
-diff --git a/tools/testing/selftests/filesystems/overlayfs/Makefile b/tools/testing/selftests/filesystems/overlayfs/Makefile
-index 382a59bda5..0d2827b162 100644
---- a/tools/testing/selftests/filesystems/overlayfs/Makefile
-+++ b/tools/testing/selftests/filesystems/overlayfs/Makefile
-@@ -10,6 +10,7 @@ TEST_GEN_PROGS := dev_in_maps
- TEST_GEN_PROGS += set_layers_via_fds
- TEST_GEN_PROGS += idmapped_mounts
- TEST_GEN_PROGS += automount_in_layer
-+TEST_GEN_PROGS += copy_up_inode
- 
- include ../../lib.mk
- 
-diff --git a/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
-new file mode 100644
-index 0000000000..4736509786
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
-@@ -0,0 +1,387 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A file that was copied up must still be one overlay inode, whatever name
-+ * it is reached by: a new hardlink, or the same name after its dentry was
-+ * evicted while the inode stays pinned (here by an inotify watch).  Two
-+ * overlay inodes for one upper inode give the names different st_ino and
-+ * separate flock() locks and inotify watches.
-+ *
-+ * This is easy to get wrong when the origin of the copy up cannot be
-+ * decoded, so that a lookup of the upper only knows the upper inode: in a
-+ * mount made in a user namespace, and with a lower fs that has no export
-+ * operations (ramfs).  A merge directory and a metacopy file are still found
-+ * by their lower inode after copy up, so they must keep their overlay inode
-+ * too, and so must a metacopy file whose data is copied up later.
-+ *
-+ * The tests that evict dentries write /proc/sys/vm/drop_caches.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/file.h>
-+#include <sys/inotify.h>
-+#include <sys/mount.h>
-+#include <sys/stat.h>
-+#include <sys/xattr.h>
-+
-+#include "../../kselftest_harness.h"
-+
-+#define BASE_LEN	64
-+#define DIR_LEN		80
-+#define PATH_LEN	192
-+
-+static bool have_fs(const char *name)
-+{
-+	char line[128];
-+	bool found = false;
-+	FILE *f;
-+
-+	f = fopen("/proc/filesystems", "re");
-+	if (!f)
-+		return false;
-+	while (fgets(line, sizeof(line), f)) {
-+		char *nl = strchr(line, '\n');
-+		char *tab = strchr(line, '\t');
-+
-+		if (nl)
-+			*nl = 0;
-+		if (tab && !strcmp(tab + 1, name))
-+			found = true;
+Checking the pipe in do_splice() races with other readers. Retrying
+every -EAGAIN could spin. FUSE returned -EAGAIN from a write with
+data still in the pipe.
+
+On v7.4-rc6 with CONFIG_PROVE_LOCKING, FIFREEZE ran while splice
+waited on an empty pipe. Stalls fell from 10/10 to 0/10 per path on
+ext2, ext4, XFS, Btrfs, F2FS, OverlayFS over ext4/XFS/Btrfs and FUSE
+passthrough to ext4. Closing the last writer let the pending splice
+return EOF before thaw. New calls on frozen ext4 still waited.
+
+On both kernels, GFS2 (lock_nolock) stalled FIFREEZE 10/10 times.
+NTFS3 and fuseblk reject FIFREEZE but stalled device-mapper suspend
+10/10 times each, including fuseblk with passthrough enabled.
+No lockdep warnings. A reproducer is available privately.
+
+ fs/backing-file.c |  7 ++--
+ fs/internal.h     |  2 ++
+ fs/splice.c       | 86 ++++++++++++++++++++++++++++++++++++-----------
+ 3 files changed, 70 insertions(+), 25 deletions(-)
+
+diff --git a/fs/backing-file.c b/fs/backing-file.c
+index c601b27f0..3a720408b 100644
+--- a/fs/backing-file.c
++++ b/fs/backing-file.c
+@@ -356,11 +356,8 @@ ssize_t backing_file_splice_write(struct
+pipe_inode_info *pipe,
+ 	if (ret)
+ 		return ret;
+
+-	scoped_with_creds(ctx->cred) {
+-		file_start_write(out);
+-		ret = out->f_op->splice_write(pipe, out, &iocb->ki_pos, len, flags);
+-		file_end_write(out);
+-	}
++	scoped_with_creds(ctx->cred)
++		ret = splice_pipe_to_file(pipe, out, &iocb->ki_pos, len, flags);
+
+ 	if (ctx->end_write)
+ 		ctx->end_write(iocb, ret);
+diff --git a/fs/internal.h b/fs/internal.h
+index 3f2fbac40..f58b6c191 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -269,6 +269,8 @@ ssize_t splice_file_to_pipe(struct file *in,
+ 			    struct pipe_inode_info *opipe,
+ 			    loff_t *offset,
+ 			    size_t len, unsigned int flags);
++ssize_t splice_pipe_to_file(struct pipe_inode_info *pipe, struct file *out,
++			    loff_t *ppos, size_t len, unsigned int flags);
+
+ /*
+  * fs/xattr.c:
+diff --git a/fs/splice.c b/fs/splice.c
+index 5397ded64..df9d800c8 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -568,23 +568,10 @@ ssize_t splice_from_pipe(struct pipe_inode_info
+*pipe, struct file *out,
+ 	return ret;
+ }
+
+-/**
+- * iter_file_splice_write - splice data from a pipe to a file
+- * @pipe:	pipe info
+- * @out:	file to write to
+- * @ppos:	position in @out
+- * @len:	number of bytes to splice
+- * @flags:	splice modifier flags
+- *
+- * Description:
+- *    Will either move or copy pages (determined by @flags options) from
+- *    the given pipe inode to the given file.
+- *    This one is ->write_iter-based.
+- *
+- */
+-ssize_t
+-iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+-			  loff_t *ppos, size_t len, unsigned int flags)
++static ssize_t do_iter_file_splice_write(struct pipe_inode_info *pipe,
++					 struct file *out, loff_t *ppos,
++					 size_t len, unsigned int flags,
++					 bool manage_freeze)
+ {
+ 	struct splice_desc sd = {
+ 		.total_len = len,
+@@ -603,6 +590,11 @@ iter_file_splice_write(struct pipe_inode_info
+*pipe, struct file *out,
+ 	if (unlikely(!array))
+ 		return -ENOMEM;
+
++retry:
++	if (manage_freeze) {
++		sd.flags |= SPLICE_F_NONBLOCK;
++		file_start_write(out);
 +	}
-+	fclose(f);
-+	return found;
-+}
-+
-+static int write_file(const char *path, const char *buf)
-+{
-+	ssize_t len = strlen(buf);
-+	int fd;
-+
-+	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
-+	if (fd < 0)
-+		return -1;
-+	if (write(fd, buf, len) != len) {
-+		close(fd);
-+		return -1;
-+	}
-+	return close(fd);
-+}
-+
-+/*
-+ * One pass of drop_caches only clears DCACHE_REFERENCED on a dentry that was
-+ * used recently, so do three passes to evict it.
-+ */
-+static int drop_dentries(void)
-+{
-+	int fd, i;
-+
-+	sync();
-+	fd = open("/proc/sys/vm/drop_caches", O_WRONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	for (i = 0; i < 3; i++) {
-+		if (pwrite(fd, "2", 1, 0) != 1) {
-+			close(fd);
-+			return -1;
+ 	pipe_lock(pipe);
+
+ 	splice_from_pipe_begin(&sd);
+@@ -614,6 +606,23 @@ iter_file_splice_write(struct pipe_inode_info
+*pipe, struct file *out,
+ 		int n;
+
+ 		ret = splice_from_pipe_next(pipe, &sd);
++		if (ret == -EAGAIN && manage_freeze &&
++		    !(flags & SPLICE_F_NONBLOCK)) {
++			/*
++			 * The producer may need to write to this filesystem.
++			 * Wait without freeze protection and return EOF or an
++			 * error directly.  If data arrived, take the locks in
++			 * order and recheck in case another reader drained it.
++			 */
++			file_end_write(out);
++			sd.flags = flags;
++			ret = splice_from_pipe_next(pipe, &sd);
++			pipe_unlock(pipe);
++			if (ret > 0)
++				goto retry;
++			kfree(array);
++			return ret;
 +		}
-+	}
-+	return close(fd);
-+}
-+
-+/* An exclusive flock() through one name must block one through the other */
-+static bool flock_conflicts(const char *a, const char *b)
-+{
-+	bool blocked = false;
-+	int fa, fb;
-+
-+	fa = open(a, O_RDONLY | O_CLOEXEC);
-+	fb = open(b, O_RDONLY | O_CLOEXEC);
-+	if (fa >= 0 && fb >= 0 && !flock(fa, LOCK_EX | LOCK_NB))
-+		blocked = flock(fb, LOCK_EX | LOCK_NB) == -1 &&
-+			  errno == EWOULDBLOCK;
-+	if (fa >= 0)
-+		close(fa);
-+	if (fb >= 0)
-+		close(fb);
-+	return blocked;
-+}
-+
-+static int write_id_map(const char *file, unsigned int id)
-+{
-+	char path[64], map[64];
-+
-+	snprintf(path, sizeof(path), "/proc/self/%s", file);
-+	snprintf(map, sizeof(map), "0 %u 1", id);
-+	return write_file(path, map);
-+}
-+
-+/* Overlay mounted in a user namespace, so the origin fh is null */
-+FIXTURE(userns) {
-+	char base[BASE_LEN];
-+	char m[DIR_LEN];
-+	int in;
-+};
-+
-+FIXTURE_SETUP(userns)
-+{
-+	char p[PATH_LEN], opts[4 * PATH_LEN];
-+	uid_t uid = getuid();
-+	gid_t gid = getgid();
-+
-+	self->in = -1;
-+	if (!have_fs("overlay"))
-+		SKIP(return, "test requires overlayfs");
-+
-+	snprintf(self->base, sizeof(self->base), "/tmp/ovl_copy_up.XXXXXX");
-+	ASSERT_NE(mkdtemp(self->base), NULL);
-+	if (unshare(CLONE_NEWUSER | CLONE_NEWNS))
-+		SKIP(return, "cannot create a user namespace: %s", strerror(errno));
-+	ASSERT_EQ(write_file("/proc/self/setgroups", "deny"), 0);
-+	ASSERT_EQ(write_id_map("uid_map", uid), 0);
-+	ASSERT_EQ(write_id_map("gid_map", gid), 0);
-+
-+	ASSERT_EQ(mount("tmpfs", self->base, "tmpfs", 0, "mode=0755"), 0);
-+	snprintf(p, sizeof(p), "%s/l", self->base);
-+	ASSERT_EQ(mkdir(p, 0755), 0);
-+	snprintf(p, sizeof(p), "%s/u", self->base);
-+	ASSERT_EQ(mkdir(p, 0755), 0);
-+	snprintf(p, sizeof(p), "%s/w", self->base);
-+	ASSERT_EQ(mkdir(p, 0755), 0);
-+	snprintf(self->m, sizeof(self->m), "%s/m", self->base);
-+	ASSERT_EQ(mkdir(self->m, 0755), 0);
-+	snprintf(p, sizeof(p), "%s/l/f", self->base);
-+	ASSERT_EQ(write_file(p, "lower"), 0);
-+	snprintf(p, sizeof(p), "%s/l/s", self->base);
-+	ASSERT_EQ(symlink("target", p), 0);
-+
-+	snprintf(opts, sizeof(opts),
-+		 "lowerdir=%s/l,upperdir=%s/u,workdir=%s/w,userxattr",
-+		 self->base, self->base, self->base);
-+	if (mount("overlay", self->m, "overlay", 0, opts))
-+		SKIP(return, "cannot mount overlayfs in a user namespace: %s",
-+		     strerror(errno));
-+
-+	self->in = inotify_init1(IN_CLOEXEC);
-+	ASSERT_GE(self->in, 0);
-+}
-+
-+FIXTURE_TEARDOWN(userns)
-+{
-+	if (self->in >= 0)
-+		close(self->in);
-+	umount2(self->base, MNT_DETACH);
-+	rmdir(self->base);
-+}
-+
-+TEST_F(userns, hardlink_of_copied_up_file)
-+{
-+	char f[PATH_LEN], h[PATH_LEN];
-+	struct stat sf, sh;
-+	int wd_f, wd_h;
-+
-+	snprintf(f, sizeof(f), "%s/f", self->m);
-+	snprintf(h, sizeof(h), "%s/h", self->m);
-+	/* link() copies up f */
-+	ASSERT_EQ(link(f, h), 0);
-+
-+	ASSERT_EQ(lstat(f, &sf), 0);
-+	ASSERT_EQ(lstat(h, &sh), 0);
-+	EXPECT_EQ(sf.st_dev, sh.st_dev);
-+	EXPECT_EQ(sf.st_ino, sh.st_ino);
-+	EXPECT_TRUE(flock_conflicts(f, h));
-+	wd_f = inotify_add_watch(self->in, f, IN_ATTRIB);
-+	wd_h = inotify_add_watch(self->in, h, IN_ATTRIB);
-+	ASSERT_GE(wd_f, 0);
-+	EXPECT_EQ(wd_f, wd_h);
-+}
-+
-+TEST_F(userns, hardlink_of_copied_up_symlink)
-+{
-+	struct timespec ts[2] = { { 0, 0 }, { 0, 0 } };
-+	char s[PATH_LEN], s2[PATH_LEN];
-+	struct stat ss, ss2;
-+
-+	snprintf(s, sizeof(s), "%s/s", self->m);
-+	snprintf(s2, sizeof(s2), "%s/s2", self->m);
-+	/* a symlink is copied up through the workdir, not with O_TMPFILE */
-+	ASSERT_EQ(utimensat(AT_FDCWD, s, ts, AT_SYMLINK_NOFOLLOW), 0);
-+	ASSERT_EQ(link(s, s2), 0);
-+
-+	ASSERT_EQ(lstat(s, &ss), 0);
-+	ASSERT_EQ(lstat(s2, &ss2), 0);
-+	EXPECT_EQ(ss.st_dev, ss2.st_dev);
-+	EXPECT_EQ(ss.st_ino, ss2.st_ino);
-+}
-+
-+/*
-+ * Overlay mounted in the initial user namespace on a ramfs lower, which has
-+ * no export operations, so the origin fh is null here too.  The second mount
-+ * has metacopy=on.
+ 		if (ret <= 0)
+ 			break;
+
+@@ -696,6 +705,8 @@ iter_file_splice_write(struct pipe_inode_info
+*pipe, struct file *out,
+ 	splice_from_pipe_end(pipe, &sd);
+
+ 	pipe_unlock(pipe);
++	if (manage_freeze)
++		file_end_write(out);
+
+ 	if (sd.num_spliced)
+ 		ret = sd.num_spliced;
+@@ -703,6 +714,26 @@ iter_file_splice_write(struct pipe_inode_info
+*pipe, struct file *out,
+ 	return ret;
+ }
+
++/**
++ * iter_file_splice_write - splice data from a pipe to a file
++ * @pipe:	pipe info
++ * @out:	file to write to
++ * @ppos:	position in @out
++ * @len:	number of bytes to splice
++ * @flags:	splice modifier flags
++ *
++ * Description:
++ *    Will either move or copy pages (determined by @flags options) from
++ *    the given pipe inode to the given file.
++ *    This one is ->write_iter-based.
++ *
 + */
-+FIXTURE(nofh) {
-+	char base[BASE_LEN];
-+	char m[DIR_LEN];
-+	char mm[DIR_LEN];
-+	bool metacopy;
-+	int in;
-+};
-+
-+FIXTURE_SETUP(nofh)
++ssize_t
++iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
++		       loff_t *ppos, size_t len, unsigned int flags)
 +{
-+	char p[PATH_LEN], opts[4 * PATH_LEN];
-+	static const char * const dirs[] = { "l", "u", "w", "m", "u2", "w2", "mm" };
-+	unsigned int i;
++	return do_iter_file_splice_write(pipe, out, ppos, len, flags, false);
++}
+ EXPORT_SYMBOL(iter_file_splice_write);
+
+ #ifdef CONFIG_NET
+@@ -863,6 +894,23 @@ static ssize_t do_splice_from(struct
+pipe_inode_info *pipe, struct file *out,
+ 	return out->f_op->splice_write(pipe, out, ppos, len, flags);
+ }
+
++/* The caller does not hold a write reference on this file. */
++ssize_t splice_pipe_to_file(struct pipe_inode_info *pipe, struct file *out,
++			    loff_t *ppos, size_t len, unsigned int flags)
++{
++	ssize_t ret;
 +
-+	self->in = -1;
-+	if (geteuid())
-+		SKIP(return, "test requires root");
-+	if (!have_fs("overlay") || !have_fs("ramfs"))
-+		SKIP(return, "test requires overlayfs and ramfs");
++	if (out->f_op->splice_write == iter_file_splice_write &&
++	    S_ISREG(file_inode(out)->i_mode))
++		return do_iter_file_splice_write(pipe, out, ppos, len, flags,
++						 true);
 +
-+	snprintf(self->base, sizeof(self->base), "/tmp/ovl_copy_up.XXXXXX");
-+	ASSERT_NE(mkdtemp(self->base), NULL);
-+	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
-+	ASSERT_EQ(mount("", "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
-+	ASSERT_EQ(mount("tmpfs", self->base, "tmpfs", 0, "mode=0755"), 0);
-+	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
-+		snprintf(p, sizeof(p), "%s/%s", self->base, dirs[i]);
-+		ASSERT_EQ(mkdir(p, 0755), 0);
-+	}
-+	snprintf(p, sizeof(p), "%s/l", self->base);
-+	ASSERT_EQ(mount("ramfs", p, "ramfs", 0, "mode=0755"), 0);
-+	snprintf(p, sizeof(p), "%s/l/f", self->base);
-+	ASSERT_EQ(write_file(p, "lower"), 0);
-+	snprintf(p, sizeof(p), "%s/l/g", self->base);
-+	ASSERT_EQ(write_file(p, "lower"), 0);
-+	snprintf(p, sizeof(p), "%s/l/d", self->base);
-+	ASSERT_EQ(mkdir(p, 0755), 0);
-+	snprintf(p, sizeof(p), "%s/l/d/inner", self->base);
-+	ASSERT_EQ(write_file(p, "lower"), 0);
-+
-+	snprintf(self->m, sizeof(self->m), "%s/m", self->base);
-+	snprintf(opts, sizeof(opts), "lowerdir=%s/l,upperdir=%s/u,workdir=%s/w",
-+		 self->base, self->base, self->base);
-+	ASSERT_EQ(mount("overlay", self->m, "overlay", 0, opts), 0);
-+
-+	snprintf(self->mm, sizeof(self->mm), "%s/mm", self->base);
-+	snprintf(opts, sizeof(opts),
-+		 "lowerdir=%s/l,upperdir=%s/u2,workdir=%s/w2,metacopy=on,redirect_dir=on",
-+		 self->base, self->base, self->base);
-+	self->metacopy = !mount("overlay", self->mm, "overlay", 0, opts);
-+
-+	self->in = inotify_init1(IN_CLOEXEC);
-+	ASSERT_GE(self->in, 0);
++	file_start_write(out);
++	ret = do_splice_from(pipe, out, ppos, len, flags);
++	file_end_write(out);
++	return ret;
 +}
 +
-+FIXTURE_TEARDOWN(nofh)
-+{
-+	if (self->in >= 0)
-+		close(self->in);
-+	umount2(self->base, MNT_DETACH);
-+	rmdir(self->base);
-+}
-+
-+TEST_F(nofh, hardlink_of_copied_up_file)
-+{
-+	char f[PATH_LEN], h[PATH_LEN];
-+	struct stat sf, sh;
-+	int wd_f, wd_h;
-+
-+	snprintf(f, sizeof(f), "%s/f", self->m);
-+	snprintf(h, sizeof(h), "%s/h", self->m);
-+	wd_f = inotify_add_watch(self->in, f, IN_ATTRIB);
-+	ASSERT_GE(wd_f, 0);
-+	/* link() copies up f */
-+	ASSERT_EQ(link(f, h), 0);
-+
-+	ASSERT_EQ(lstat(f, &sf), 0);
-+	ASSERT_EQ(lstat(h, &sh), 0);
-+	EXPECT_EQ(sf.st_dev, sh.st_dev);
-+	EXPECT_EQ(sf.st_ino, sh.st_ino);
-+	EXPECT_TRUE(flock_conflicts(f, h));
-+	wd_h = inotify_add_watch(self->in, h, IN_ATTRIB);
-+	EXPECT_EQ(wd_f, wd_h);
-+}
-+
-+TEST_F(nofh, copied_up_file_after_dentry_eviction)
-+{
-+	char g[PATH_LEN];
-+	int wd1, wd2;
-+
-+	snprintf(g, sizeof(g), "%s/g", self->m);
-+	wd1 = inotify_add_watch(self->in, g, IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	ASSERT_EQ(chmod(g, 0600), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, g, IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+TEST_F(nofh, copied_up_dir_after_dentry_eviction)
-+{
-+	char d[PATH_LEN];
-+	int wd1, wd2;
-+
-+	snprintf(d, sizeof(d), "%s/d", self->m);
-+	wd1 = inotify_add_watch(self->in, d, IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	ASSERT_EQ(chmod(d, 0700), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, d, IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+TEST_F(nofh, metacopy_after_dentry_eviction)
-+{
-+	char f[PATH_LEN], uf[PATH_LEN];
-+	int wd1, wd2;
-+
-+	if (!self->metacopy)
-+		SKIP(return, "cannot mount overlayfs with metacopy=on");
-+
-+	snprintf(f, sizeof(f), "%s/f", self->mm);
-+	snprintf(uf, sizeof(uf), "%s/u2/f", self->base);
-+	wd1 = inotify_add_watch(self->in, f, IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	/* chmod() copies up only the metadata */
-+	ASSERT_EQ(chmod(f, 0600), 0);
-+	ASSERT_GE(getxattr(uf, "trusted.overlay.metacopy", NULL, 0), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, f, IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+TEST_F(nofh, metacopy_data_copy_up_after_dentry_eviction)
-+{
-+	char g[PATH_LEN], ug[PATH_LEN];
-+	int fd, wd1, wd2;
-+
-+	if (!self->metacopy)
-+		SKIP(return, "cannot mount overlayfs with metacopy=on");
-+
-+	snprintf(g, sizeof(g), "%s/g", self->mm);
-+	snprintf(ug, sizeof(ug), "%s/u2/g", self->base);
-+	wd1 = inotify_add_watch(self->in, g, IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	/* chmod() copies up only the metadata, open for write the data */
-+	ASSERT_EQ(chmod(g, 0600), 0);
-+	ASSERT_GE(getxattr(ug, "trusted.overlay.metacopy", NULL, 0), 0);
-+	fd = open(g, O_WRONLY | O_CLOEXEC);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(close(fd), 0);
-+	ASSERT_EQ(getxattr(ug, "trusted.overlay.metacopy", NULL, 0), -1);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, g, IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+TEST_HARNESS_MAIN
+ /*
+  * Indicate to the caller that there was a premature EOF when reading from the
+  * source and the caller didn't indicate they would be sending more data after
+@@ -1300,9 +1348,7 @@ ssize_t do_splice(struct file *in, loff_t
+*off_in, struct file *out,
+ 		if (in->f_flags & O_NONBLOCK)
+ 			flags |= SPLICE_F_NONBLOCK;
+
+-		file_start_write(out);
+-		ret = do_splice_from(ipipe, out, &offset, len, flags);
+-		file_end_write(out);
++		ret = splice_pipe_to_file(ipipe, out, &offset, len, flags);
+
+ 		if (off_out)
+ 			*off_out = offset;
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
