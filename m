@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447678;
-	b=w1mRVU3Muvd/+e1HfK/NZ7zE5X66zHhn90ibrDRmxZe7Apv/RYib9VrMj3BVxG/+gYZm
-	 i+CmYsznbtY5vHqW0xTlua3tUeDLoClWF6M8IWUBf1K4Eu0C0jhACFfACjrfWy7Nac/sf
-	 khod6vGzHIJikZ6gXhiNoedGKPbZpooeB65RDkxGATtf3NaLAU0jp6cUNqMI7wwK2y33t
-	 5PmbFzDqyM7LhaUsOsDaB6fnijiSkxkKRyDvaNyn38+ZvGVf7LideYB6KtTBZzSUUWJNp
-	 BrUbnGW+3bHwoLYOBaB/TAjWT5i7b8pkzVTrDwx8/axONUt6OXH1VOzuqF7HyrDT9LQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447678;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	b=P0ayZQSYRDFq3DSRn3Gx+7Qji3ZW5121wXWRRw02uN3mb1J52qD2K6DCCItnjanDe5Jf
-	 7l4n7VtixDLKYsiqfTEywk0lV34L668Yr5FQhU7uOobsjGIDuGJE9awnNDaqdiV7c+wD4
-	 0Aowvo2PVcQZ5Oj4hQWldFI7vKQNR+fxcC4RKVVnWUk96KhYANEP06qfX4BVGQqxp31jg
-	 5OSDzNYmJ2tCXG8DdUG/VpuUVzYx94+aP7ARhpDtoEATyAIcAaOPg5pGJzttG9v12S8xy
-	 HYrfNIRvt/679WJD8bLLwv3jQ1oGAjLdRFOOznYA1MsX29t0rny4v6wPkon6e5uHFoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797500070;
+	b=AZ/t7D3dWQ8qKuUuKsTyQ5m3knUbZAQfyocsoyXashoFs9T9nbOKAFEhUlZAPDqdZwsz
+	 NlQ+099FMxbR6cZn7AU9nVDn2jhnVNCoejJwiqc83DwdMYizG4ldua4lBC0mR5KxqOeb9
+	 kyz5UWNXOQYfPCUve9N3d3RMqmcGGufTrl+8JF9hI5Hv2u0MN5Haq7VORxx/2tjqH/wiI
+	 iVBwkzOBQME3tUwW6cyyyDCRRZpAFAIEOGonFgaEi/2bBWMx3sMtV3fKzMDQn1XHEy2nI
+	 WxmshYazK+csBja6X5EU/b1egBWlZqJiuUnBq2w57FgsCaD2cLaP3SCgaruR93WVvxQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+	b=eFTey0KDDbFLHjc7fy7oLs6OabW6rGZwPtQXdZcdQQlrPS5VvemjsTTtRb3d/GBDD51U
+	 pP4WlTQvKmtEoXtE/ZvloJUxmFY64lLz78bBE4sqhzNa6r8GsdNtyVr4iB0WZtWYZN0G8
+	 sFOBr6otq4YZWFL+e942MtKcCN7dIFv4PEacvY18nEv8K2CUv0MkA3JnqoFqQoLGWe9CC
+	 tQPHpzYsLJAEtYNe5rvTOcKxXAWswmJ6ELh/261U98bYA68l2mykbZ53xHafmhoif0SrJ
+	 3aA+Ma0sCVTcRNVetO5ZyMTRwnTsMajeyOp0NrUuNE1bCiGI3iYP5BpOwiYr49Q4ovA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzph7riD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2188606A322
-	for <linux-unionfs@vger.kernel.org>; Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE73606A33E
+	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 09:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE73606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtbbgxqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31BFE1F01565;
-	Wed, 16 Dec 2026 19:01:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447678;
-	bh=bRgLK04RGfNz0P2YZsAQa0/IGiH/H588kL8HFwgo82s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jtbbgxqMI8uy3SK6YquHnb4tLyGqWLd1bSdTJfqL1SO0vxADB3DwjcyyW6vm+btlJ
-	 xyJylGb+q0oPyLrMnHSir6BYvV66r+zCh2eEngfxCLSU54zNA9EmJdOZJwQQcou2Nf
-	 EdeLpBcN3mq3Fd/Dwtt1pga/8R1WaZ2oXWbHZH2+JvabKnElDQDPbatUouZLL1XHEL
-	 aXNUCFVMl9YFdNQ5e1B84g7WhbJMohlaRHdITSBfMjT/XtLsDyPsWhv9rZZ3BxqY1K
-	 K8dImF7lEzv0yuJoL30g/SQcc/i1WtQpPgwO6z8KP04b4YbVJjhwnZyCwbMlHqmCov
-	 N0vUJK5P6i52g==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 8E68A780043;
-	Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 14:01:17 -0500
-X-ME-Sender: <xms:_d8ia5p8L2ZASIIDSrmy0ieMm5LLzQVTc2YVn99AQrE38u3OIi564g>
-    <xme:_d8ia2c9sXEBz9DwmK0-prCKTGpmClElWACFYLwUPWbfgK7gvuvnKRxqB6zy7IClP
-    wEP_5VjoEY-uInNShRABrzfAVXTI3r281TG0LwasIq5JJbMA5HhdJE>
-X-ME-Proxy-Cause: dmFkZTGiyi0EmpGi6FGvh9RrepZEAkJloRbxoGHv+9NDjgQ+22Jc48loFLwuFo2jnPJZiZ
-    1heRua/Zf8GadBkSDrZba9UVv/2oHvO2WL6I1dtsf+0rmJ9HlEV/kpeOBgNroy6exhMz1i
-    187mcEv1370pYZ8WLtk3zNjgb5qic9zB0Qmp2/5RuDrzMfIKq3rMKemMUwG7OGucg7iLWy
-    J+tjoiPuy3pvQb1LoIjRqDN8/53fYunXmJzbL16nXW3LJ2xeB3cNKm+EclaYErwsNjlpRK
-    esYXt4why6ChdaMn7KvdrYMeXSDfqrV5DkWa2nPpZjJE4UXCaZmC7vaKroUj8GHJypC3ew
-    vBPb1u0QZBgUpt++J6GrkJ8KJ9KOh54ur+6IFugGmOx9jFTOoaHueSTxRtCawmTEnnfGN8
-    ZiozUjIDPViNLHfby3uoHAsTAVqS5ncPB/dFm7zvOSHjxO2/8zZmnep0lf25AtoOY4C5Yb
-    0vp09tlNl2JlPRIC7UZND2pDLorJMoeG0b4lsGPg3Da76Dqe1fIWQ3FbVWjMkbRLLTen/V
-    b/JAYFYgFJkunnaypC456o49T/ReeU8HaaOZ4FNBYzhRLvXl6NGFezpbgDIR7Cdv7Yx8XA
-    toXXkP7GxwfmZGQ5RDOfm3/Re19BBha8D7cKldI62TIXmAHuosDT0cF3izFQ
-X-ME-Proxy: <xmx:_d8ia4PwcKYckDqX-IayTwvRJcFmOtxJssbzHX5gYsNT8M5C3uNqSg>
-    <xmx:_d8iawhXnttxyEj9Cz-VI-nsro8dPm3koUPDUbbUpujSi5nd_a3S1w>
-    <xmx:_d8ia-jUhjaR1mihkYi6ryO_2Ebg9Y3JJWYNv_BfNGRWlaayl76fwA>
-    <xmx:_d8ia3Loj_v5wRoiUVign-gZfugC-lU1vdrgVckQ-BAzRTU1VkKWrg>
-    <xmx:_d8ia1lyzVVlL294AmvMWbevB8SmO33j6f08NwMvDehpLm_0vNWOiYOv>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 53E79F6008E; Wed, 16 Dec 2026 14:01:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kzph7riD
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso509424a12.3
+        for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 01:34:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797500068; cv=none;
+        d=google.com; s=arc-20260327;
+        b=POpzwuhUg8SYSrhLG07i3U6M30w20bOza/mXNhW333gYSk7uQNs0M8xzCVwBUwyUa8
+         ivtbmThqxS5yoejK9cuDbi6LIHwHyXc7aTp1XfP7QABtjpdX1kWd3pA7D6lDQbiavPx2
+         bJhoYFnykMVdNxVqwCgqa2xJo84r0zfPwbbiMJgWG1GJuGvCOIS5IEJUcp920SgSeEwh
+         ahP8y9xb6/pEf7FLpgb/vLF5U2uXoPxp4LDoaUptKGHs9gXg9XMSvkB4Lk6zV+2LEKcY
+         DelEMfdrSKiKZjHwxL7tl+BwQulQEZSds84fp809fsNVEOdqRyf3X3C8WoPKdjDLAJ6x
+         5P/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        fh=AoXIvE47+IeOMfEWF6P3lvjwchFFMyvSnH6oWEQSYbo=;
+        b=KzAw2C8WsESlDg2nq3BMx3+oCre+4cRg1U/s76hRQLRz4eUOfR+GS+pWrFVrI0blWl
+         xSNFv7BtRaA7c+csRd/qhhE96R6wmjv1tq6c/gcPMamrLfyU9BuqfQLlAwJutljy69MH
+         6HotcYMkjdqhcDNCO8AZe+pnhvMok+QFnlfj7Y4Iv6l6Fz87e2/fw4fNOhh5wdW8TBVe
+         oTdLQXmRzsovyGW2fuvqsAx5COvpmdKDQm+ggPYwDi5UeIrT2yFgAJSYV0XD0xKVceQK
+         9bpwtlgoYKm8cyd9u4gkQ9xVoGtC2YlKASTDdK5MbhVCAvMEmN2XTZ4opDcjQ8AYySM0
+         F0Yg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797500068; x=1798104868; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        b=kzph7riDrQhvdajJawSmWCI8e2+H96SvFu7c4a+xCpiD8hDZJKPjZPnofKprC8nWk9
+         DdRRkv3/A8bt/Vf/FrR+A+oF7Ht8sCiSflk2u4UoeHXesmNlEFi9fJod77LyPCD9qT7D
+         AdO9yWu/97OelwKIA6TpwuqfqrH8ydwZBNZIAZrxYxeddpd2BUWtNdgjryh8RYYecHBL
+         Nl9xsLGoPqp5GDAH5cdZ0Fj2ykaZR1VQFRx8pASzKknZEqKXRk6QyeSRhfW5saDexEPn
+         Z2tjwrIi9ttnFJ74+MRzeG578ySOBGDvn+l10gaVnM4elYriwho1NbJBAsUISkCYaWeh
+         yioQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500068; x=1798104868;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CbhkekR/Mf3LWXtW07DhV09Nhm+hteWfsurR9yUbecc=;
+        b=Z7ELIH/A1aYZ+dCZwzgJVRO2iWJoFvP+CgWsyz2gcYQGgShIDfFVeME3OYVD/jCp9M
+         H/b3aQPUusY9zwx9U8oJX3ydgAutZN0l0KmmuTRJ9DlVAonWmM/kWPG7r0rjqBVTI+PA
+         O11ZvYtmW4QLSP/3l37eJZmamrmAvHAGtmyVLDUpzViNAIwQSGUgdwp2WnJafp9s7QEi
+         IwMWrWGvxMi0zN4ONXMD0s411P/m0+PEPAw1hb9JIzqUN7w61kg//UtNwHQv4G0QLicg
+         5Ys+Vi/6xFFwVyBquyLLBcsRnKYWC9x69+p0VrFii94TuUw5yfmD3v6nTU7NypokcaFn
+         cjTA==
+X-Gm-Message-State: AB4q+uG4ZHDa2rIET7ZKgdEOVEoMVTSFXsAoXRGPQFEhJi9Ch5AZn9wC
+	t5gGxcjjJicczjk3B+eTrame9ZELolAvSO8NedswYCIwOpE7pd2PLGiZDxt9onpxq9egyboMBhq
+	TJqm7jh3dc7Co0RHP34++JvhtxQyCtFw=
+X-Gm-Gg: AZFdTZdy5fJx1aa64vh++xx2TM0Euc7c7jq6oFxg+GX7Hp2/L0xs3ZuPuwXkqGrENp1
+	cM49/w1zTkzeyJ7vg28gU8KiBNQuvfMqFQalss87N9NklK9tPI6MhDPrrpsms7T4/coEoHN4ao6
+	gEY0yuAuJ0qc7IVRIisKk3cpRgv6eUhz6yJhTm7umLbRJhh7tkhDbnL5vDLyzg8IL3wdwiyMbN0
+	Ggca/Ua9bKjnlIGxD/QGJXGhEekBAKsyKcIVoqbQ+kflA1zC1KASAKPeZGb7212QIsPMrJxxZJC
+	OdjRjaLC3H5S1mro7iPNUBI5gx2kW3xz8vh318xdXRS34ggqwpjaXeYLVq++UitpPX3MNEM6sLm
+	ENp/8uzLbAwtj4oTmZdO9zAJTi0xGv6lzywF8zfrnaNNLvf1RBKc0z1F2UolnEh64z9Q6IBZTZE
+	WrpLfMmOXzXLrXbXL6FBctZmuMtVik9DCGV5XX
+X-Received: by 2002:a05:6402:2551:b0:6bc:6dae:9b6f with SMTP id
+ 4fb4d7f45d1cf-6cb3633f40emr723229a12.42.1797500068031; Thu, 17 Dec 2026
+ 01:34:28 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -77,45 +104,93 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A2SaBTqpr617
-Date: Wed, 16 Dec 2026 14:00:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: syzbot <syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com>
-Cc: amir73il@gmail.com, asmadeus@codewreck.org, dennylin0707@gmail.com,
- ericvh@kernel.org, linux-kernel@vger.kernel.org,
- linux-unionfs@vger.kernel.org, lucho@ionkov.net, miklos@szeredi.hu,
- syzkaller-bugs@googlegroups.com, v9fs@lists.linux.dev
-Message-Id: <1797428446.1.2.0@kernel.org>
-In-Reply-To: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-References: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
-Subject: Re: [syzbot] [v9fs?] [overlayfs?] WARNING in ovl_create_real (5)
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+In-Reply-To: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 17 Dec 2026 10:34:16 +0100
+X-Gm-Features: Aa3M54o_FRUHGE_Ek8C2G3BAXubhFJ_9pZMyDW809hkw0ROiOfWBfwob-Ai_0pU
+Message-ID: <CAOQ4uxjo8PWXongNAE+PZA7rD0+OHNVQeeXskA0AZTq8UZ6qKQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] ovl: keep one overlay inode per upper inode after
+ copy up
+To: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
+Cc: linux-unionfs@vger.kernel.org, miklos@szeredi.hu, shuah@kernel.org, 
+	vgoyal@redhat.com, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026, at 8:15 AM, syzbot wrote:
-> The issue was bisected by AI to:
+On Mon, Dec 14, 2026 at 1:15=E2=80=AFPM JUCK-Kurohasu <rinkairinne2.28@gmai=
+l.com> wrote:
 >
-> commit e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4
-> Author: Chris Mason <mason@kernel.org>
-> Date:   Fri Oct 16 21:17:21 2026 +0000
+> From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
 >
->     ovl: fix whiteout creation in casefolded directories
+> Hi,
+>
+> After copy up, overlayfs can end up with two overlay inodes for one upper
+> inode, when a lookup of the upper cannot decode the origin of the copy
+> up: in a mount made from a user namespace, with a lower fs without export
+> operations, or with a lower fs with a null or duplicate uuid.  The names
+> then differ in st_ino and do not share flock() locks, POSIX locks,
+> inotify watches or the ETXTBSY check.
 
-My commit is why unlink hits this warning now, but it looks like the bug
-is in 9p.  With my commit reverted, a plain ln on the overlay hits the
-same warning.
+Hi JUCK,
 
-Removing a lower file was already broken with a 9p2000.u upper.  Without
-my commit, rm returns 0 and leaves the file there.  With it, rm fails
-with EXDEV, because 9p2000.u can't rename across directories.
+Thanks for the patches.
+Sorry I didn't have time to review them yet.
+I did actually but didn't have time to author a proper reply.
 
-[ ... ]
+Basically I could take the first patch but I don't like the 2nd.
 
-> AI patch candidate, your feedback is welcome:
-> 9p: instantiate target dentry in v9fs_vfs_link()
-> https://lore.kernel.org/all/51afa3ac-24c3-43a0-9ed4-1993635fe9c6@mail.kernel.org/T/
+You did not mention if you came across this in production and whether
+this is urgent to some users that you know about.
 
-The bots tested this one, and it gets rid of the warning for both ln
-and rm.
+This could impact my decision whether to apply only patch 1 or wait for pat=
+ch 2.
 
--chris
+>
+> Patch 1 rehashes the overlay inode on copy up when the key that a lookup
+> would use changes.  Patch 2 does the same when the data of a metacopy
+> file is copied up.  Patch 3 adds a selftest.
+>
+> v3:
+> - Factor the uuid check of ovl_check_origin_fh() out into
+>   ovl_layer_bad_uuid() and use it in ovl_copy_up_lookup_lower() too
+>   (Amir).  ovl_copy_up_lookup_lower() now takes a has_origin_fh
+>   argument, so that patch 2 can use it as well.
+> - Comment why the window between remove_inode_hash() and
+>   __insert_inode_hash() is harmless on copy up (Amir).
+> - New patch 2 for the metacopy data copy up case, with its own Fixes
+>   (Amir).
+> - New patch 3 with a selftest (Amir).
+>
+> v2: https://lore.kernel.org/r/20261209140952.883-1-rinkairinne2.28@gmail.=
+com
+> Report: https://lore.kernel.org/r/CALKwNC8aXi+piJnC_FKdUcF+j_N24Ujq5V=3DJ=
+nsOGmxYFUjtEYA@mail.gmail.com
+>
+> Question on patch 2: if a metacopy file has a hardlink on the overlay,
+> and the dentry of the other name is not cached, a lookup of that name
+> that runs between the removal of the metacopy xattr and the rehash can
+> still create a second inode.  That lookup no longer follows the redirect
+> to the lower, and the inode is not yet hashed by its upper inode.
+> Rehashing before the xattr is removed only moves the window the other
+> way.  Patch 2 reads the origin xattr before the data copy up, so the
+> window is only the few instructions between the removal and the rehash.
+> This comes from reading the code; I could not trigger it.  Is that
+> acceptable, or would you prefer another approach?
+
+I would prefer to try this approach:
+
+- always set redirect xattr for metacopy copy up in the no origin case
+on data copy up:
+- remove metacopy xattr
+- rehash inode
+- remove redirect xattr
+as long as redirect xattr exist lookup will follow it to origin
+regardless of metacopy
+in the case of no origin
+
+Can you try to see if that works and does not add much complication to
+ovl_lookup?
+
+Thanks,
+Amir.
