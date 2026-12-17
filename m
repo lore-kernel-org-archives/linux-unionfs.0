@@ -1,111 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536814;
-	b=UYUcrj6CVTYLfSv8WgaEG3jmnrSnNHo5lInxjup+1Sor0PzUJBCEr2mdH55c6EQ9u/an
-	 FzEDaQAWZlVOvdIGx+Pj2Q5gxBy+ugqlasTemtAMAxPIqtxmESzV846H7aHF1cHTWOM8M
-	 QYBXF4cEyMiG5Ed4zaeoWakWpPd9mdFrufwsUckK2DwEbxX6TMpYZJfRpn74yVtrZnyVU
-	 8dI0Nu3blneX3lXBfPnSWMZ4I/0ZJUdGOaDGnStAEI6Mnc+sXT1hrUcp3J0+vw2jmv58P
-	 eRDH5HLoF/6OlcWle4tXXAlYp8mllmcoUYLp7vjXNJbQz1joRS++AONH9yj1ne+k3Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536814;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Bm5CjEHUvZ6Hw4lRR6oe+Rrr64vZIy1y/kWFX6QlPWg=;
-	b=tpVacTZH4LKKsyLUNu3z07n9+Ti9kIkCKTcQaJATKr24iFi37yNmqJsgUvl6RBu/dkV2
-	 MF/tNZpShNJmBWYPfyu6t9xhWiBH2lvCF8oKTGpE+bfRazpouN1t5Pl3cX+7+6mn4Pw7j
-	 XI0eK43rtBNouX4Rg1k/V6wlAEtxn0NEFIuik5FsK0vmx3mLodDJu2Sx8QTm9EF4JDm9M
-	 xeVpCDxdsmpbezvL43utWRyaXycvm4Few32+mD0KsdSHdkbl6zS+KDtxaQ0SQdvHc4jiX
-	 F1z9l3SFE5LkNfDdKrc0vdGermtiO/G8sMGZiUvXfmO25FOQ7HsZN9BqWGI8Ybds4dQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PETO+9wh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zyzU6FUC;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797540782;
+	b=XDF4XVwVumxfy9VqcLEJDD/HkciGTKZQl5vv5mbQZ8nVLzcqCJQEx4AnwvXwako38Mkb
+	 K9TsazgxIyZx0WdS7lVm8PedBw+6WyRE2GP7IytrTFrkQ3gqJBjdW5tu3t+u+WoIN03OV
+	 m5tm0K2PeSDU/OoyunUJXGsdVixmOjZfqJR5wojjQNK9ykiHsHIZVGoAqdKQibInTsIXV
+	 peE+WMTCydLVvSQ5Znl9+K6yrlLuNyt36e0MP2qZsGDWOJnIUrW/wxqa/sdAlLjSylBcY
+	 aNYs51+F53cILaLfslSfcsgf0GTJ0MfjEP4i8THXVs3NI8u0lIxYXLjc+eQw6EUhAcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
+	b=cqL8lpopKBVarllfXdJNPLKNDv0GBc5MNZg2JQXO0crEOOYWHUHHpR97+x0If4I/dOkM
+	 ElT0J1gtIwkjINo8M7I9PDNAlwfEMorvMX387ClUAOEKviRokvEQEdT60+OUQ/indEawI
+	 A4ELEmB56Gpwpl40jAVJWyjubfevjIs62Ruz7EMQOgW9bs5QdxUo3pJuY1jzQ16XPIT9j
+	 IpG7A8DbzhfMW2LkhERlp6S4A4uolnHUJ1R1apP8iqTNAxmcZHpUEYo28ONtLx0wrCRIe
+	 JyRXJeesdu83r2bDpCCW22dlYDsfOXjt+zKt5XVAxEcO9WAlTlKZcOVMejBUtQtng6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A551A606A32D
-	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 19:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A551A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F5606A31D
+	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 20:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=PETO+9wh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zyzU6FUC
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 303691300549
-	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 14:46:53 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:46:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797536812;
-	 x=1797540412; bh=Bm5CjEHUvZ6Hw4lRR6oe+Rrr64vZIy1y/kWFX6QlPWg=; b=
-	PETO+9whYU4Ijupw5W4k9eNYhD66QjdS2GkntvZmT+SRmsqu1r26pjKvD4uRCNwy
-	38QgOj6nYI+hrAAfiRubtQgI6bOOUrQVXryqQiHWavuMY8522U+99YH9EsM2v2Zg
-	fm5zBDPN+pNqVW7A3hrcl3pe5h+hjz/u/4mtxrxoAh+VPMqo7SOrO07QoC7Y35J4
-	o3NljkZg2af/iV2x9sGbLbe77igvnzn+ExC+DXcJLcabUdi3k7Vg1fQxFqwEPfGq
-	Gxeme5wU65DlgADVy6VndNzdo+J0efcwjMoTP/LBoL9Hq5dEkZRcwrFt22+L+xmi
-	CaZF1Zfbg8HhZDSLwP5frw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797536812; x=
-	1797540412; bh=Bm5CjEHUvZ6Hw4lRR6oe+Rrr64vZIy1y/kWFX6QlPWg=; b=z
-	yzU6FUCI/VbTAPbabfwG8dDb5EmLe1rw9rWlr8WUESuWv1DQUXt0w29MBtl7EAhb
-	epyToWrwxJPK6EE0JBbfqv7EOWWxsaK0z2Qhh0XFSPtFhHAhBbmm36VGOVqVzdIF
-	av6bVQwvfSLeMVVWLTu6F7qrWwscBch4epDf9OAYluOyrZfVMgYChzqp82TZ2BEY
-	Qs4ve50x6XXsUuI484CLmF11Ne49v8AX3ioaazGXHXjLP085J7+7QcCyZW+7gxuh
-	Bmczg2EPKnZ7BZKXxulJUaZAoEW51XJBTtmI4PjpzSjpd1C7L84JtMqO4tOYfGCt
-	oOzSbtMTJeV+2RPvKwPWQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797536812; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LXVuaW9uZnNAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:GS2ocyLRyS9d1aZ9mDp68ZN/ZseKQMxB9BV6eYd8k8YFCrN
-	VlWkG/5ARgzJqnrqiMezBwHntfOaO6SPlR2E2TD83peXgor0f5hX5S5/Pz3k11jn
-	yGj2zVU7louOZQ3ngQCHLObFUj1fj7C0QevcLvsSYHlTx2v8ywdPywjkcICiUp6N
-	Tn1RmsxQ2z7oWQGwtEQf6Drd0NvWVzh0XtHJ8YMBKfhNkagKXbCHapcnrOINjdOB
-	WsHxQwL6XeMCD4RRwQq1CrDYhc5m3ffDSsiZ9YjusTXoWLQltjAiulN3+SHkJ1VZ
-	YJm6NH9VPKpGkeZs8L/NmykQAAkRhxZiCaOTyFg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eQSH0aynCKxmCpM8dqzwOR45GgEKFqXHMoPiMfWkOPY=:cGVtmxnirKxI2JAY7Hqgh6evrpChqAwG0+LOgd49FIE=;
-X-ME-Sender: <xms:LDwka0PHHcHDERNxOhJBiNaxurFaYtgRrzIzNbNpAV9zOHCl9rW4zA>
-    <xme:LDwka1zdBqKcur4V-UrBCxRf2rX0Tg96Q4ZUbO3R6ou_Ct98tRkT97ymge1CWjVpr
-    bAOwkRkS2_tNezFLmkAyikABAcS3Zn09jnOqIUzorzwrnU2Z9NRfYnx>
-X-ME-Proxy-Cause: dmFkZTGO7IooigHMWEqf4Ug146byo7PEY3AFfJLgsVzvbwW9vMinS1NjgtCmgPN+KaMij0
-    MwfZpTuCuNuLw2AsZicNTsWtRczt7mONj6/I4kzWwtsm2cjCQ2QMkXk/esbqMjdWpmQoEi
-    5Ks/pEA/l4hr1qsde0YXKjCyDuocz3nnO/2kx4RmilNrXH/tUtB83FAHIQWg01CFVtqr+G
-    Mn8qjmCI7myt3MHTEh5fMtg29G2ikTgjwEaAbFJAwYO1EtgHiPykwKxS/JZcIg6PfpP6x3
-    Zqj9yAdN2XFdGqLSjJ4QnDs1FZrE/7z6eW8TDmGry+S5CmhueOYwMj8/h7vFM+vatITILW
-    jUW4Ax0gloX7NhzRpyIa5ZKeQf8Mxt2UYw+8osvfkaA0XrUN+qmBcu6ZulAtiu+ygXPqdo
-    SJtAqpMaTtdu6qSdMo/yC1r7WzSpcDlbfX7rBeEToGEGEWf7uVlsA8AQsmwiobzdSTqHNS
-    sb6EQodBa7TVDgUee2DnUipI4JWiQolgl7ZYKcORA+bH4NKwMjim67JIx92hA2fj73r32Z
-    fRf1GVcpjT2svwlV0QMg3f9/wCU74reIJYxvQbYykJYe7J+lRc0Gyh6C1rUkO+pR81Yj9n
-    XXrE54HH9TmtGBge47z+Cg4BWQmyiFqxzc2rfo9oFkRQVea9N1lEP0JnlyvA
-X-ME-Proxy: <xmx:LDwka2avVNUHfRxq0aV40pdfekUSiOSP41m_JPjQhIL7yqsN2esenw>
-    <xmx:LDwkayWsqBTg0sobCFYXqPbdmN8czofsCUUFgwF-cneykgHn4aKThw>
-    <xmx:LDwka8jRz3RlcgoyILAp7v-WMSCx_tJNTH9A3Vw00StvHfrbak1uqQ>
-    <xmx:LDwka4tDxz45W5ExzU6Li5dXADxAqGX8cBfBBXizEWYHYaHfZOKReg>
-    <xmx:LDwka1SchNbff8wGXzxPzixVBuWXqDACsbJr9r5Kh4RVY5c8BckilJMR>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1BD7CB6006E; Thu, 17 Dec 2026 14:46:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so1674891a12.3
+        for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 12:53:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797540780; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gae6mPOJR//Un7JHsIGvtiSgTSM/SFYEFcx8moR2DxeSH5mGKedXb3/xgMYM+Y2+2g
+         3odwxaVjvmJsXpgQ6b43ALWn45xsquZUzy70by7EzJdW8D5qj03GK1JRTjK3/d8XKRbo
+         IeTFTSjRnRyoMf0Uz+tNf5MVK4t8OFPdTpKUeBb0o7AVFSDerbYAYI0yZICTkX7tHSQq
+         vMpZLKOnoM47/wt+ojL0/C8L6tbGlY3bmSLpp15yo1O0p1TtVF9b0xF9HnaunxxQqQjg
+         Clh95wz2qdWqozxCoc5+JWGWpRBEZgoY+r7OgXBEm+vJNw2zhS1XsGe+XsbcJM4Funt9
+         5OxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
+        fh=LcrndTMr2cj+4ddTeru+8qKnFyoFPNca8dPRaORsMEg=;
+        b=qhtd1YCbhmTzPyPqFBMKJvkJN9n7ydvY5v0AMOnSMpddEPgg4Pm5KBNoyBqkr7dWe8
+         dX1ZIO1xZa4iSWFUlcHRG1GVKJNffMewbnmyuC4xjbnHtMBGC37Pc8CfQRewqzjXv7sL
+         GriFYJ4VV4xsYBnm3GKaah0PyKw9yUzmCQJvBg/Fa7H0TrA6Rp/FPXzQCOEXtvCySVJF
+         YfKc0USPM8gg+gSrx8P+BS0e/4GmyUNVZpGczNgtWGk+P5/9DZlldneojZtFmTVww24/
+         JAUjY/KOkmUcHc5ZuwRfTjPUvV4hCniVc4O4p25xwi+Z2EZjPTeMQ47DTJ4PQNYXGrAg
+         8pjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797540780; x=1798145580; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
+        b=xl3KgAY2p+5oFHXV8IK0yu0qEspkWdAslX5qJxzeN9Pp9LAncwETdUxDLHAMlOm6uk
+         2WhjNpra0WWWOVEG7GzRD8VXAs6HPj6RSfs3NTEBcR6fYPTtaGEpuDVRLWyPGzSevaeH
+         Y2zqRUvQHtN3kc6tmdoQMg0dUhypNpvKCvohJVfOYnxSXIQ3bbNY6ioJiJ9eC/FmTuTx
+         SDybbGLWEN4H/1VqhVkVrec/WuMO/5EFQO2n1gwDJu6H11fbdcTFlJGjYt+3BwcVRRkf
+         SxZKni2xSf9/EoA88U8P8OuqUAn+HL5RzgO6kBLp54XbnpOB7iZq9ugLaL+DNh6szSrq
+         TSnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797540780; x=1798145580;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
+        b=H/B5S0cKbhp3W4WGWrI0mULRNvkfqS4VIygtawsQlgP9ms7oFQ053SiDmkgpxUYLHK
+         JZu/EGM2AxFhBULmRX3QH8d5Fhb1kvEonnqMlDg2KRcRxKSh/VpfXZVvnYeZ3iB+kePx
+         h3v31+eR1FpAghfWZ/deBcD/j40TtocmUdK4/sTIWNF2NtqWovx/PwCuD3VkElusTo1o
+         fCBo+TUOGCGvQN+vJnHyJ+ffZeq8kCKGSIovi44XZt6uqd+SCjUoQt+lHrZw2pZc0iaS
+         59CkUhpvB92pOxX9Uiku6o2XAQs0YzQrAiwgDf3i9PrLlvQjNgVksQNLdNct2f5aTNaa
+         CGLg==
+X-Forwarded-Encrypted: i=1; AL+hErGvyfM5++0MJo0i+Bug1+v36zGeKdSvuMR3v0lXBjZf7LpoD5L8PqHyOrJEWaR4TWpbaCHZkvyR3/4H7oqs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGTGUNX2S+5Fh6V0jJJEy87NdTtUxX/wPCy8bzPoutLMg+sRA9
+	zKU6/PYE/iGyP5NsVKNVQH4IpoMKSfOn1Io3rvcb/ieUJY92ThU67Zoak05vEdoVyJzB/GAtQDy
+	tJ9dS4WM8i6eNNg83/GLPdVsDzPlrS1w=
+X-Gm-Gg: AZFdTZeKoiJ4i9e1YU2aiyTHmp+oku6+yRmJ74GcH7uatqfu7zbc0WTO68wA/rBQukw
+	k5uasWj7QqV0z83m5mFNBDRtl9ovaRs7ZCHjEfpcZFdHhXhcc1q+rQ0z8RVpRPxL0YgN5oChisM
+	yPbrFaMIJU3N84n/7O2zUPkgQ96i1PR/873uUQe/yYeqBjIUvLolnPgvcfLV375nOTioqn5F8Sg
+	8Vsev+yFTL5EjNAt1N4azpxiupKY8CtDuC85nG5ZDesFIsPOAQLksQgop4dyFSekLXzGdG1Sk6g
+	EbA/CbqE5RLVm2OXPCOnamAEy2SbTFYreDOEYeZ4kzYFr1XZZP4ouQBQUxjw8DHEAnSwDldKYQQ
+	99ILJB5v7osFoKolok3ncBw/YigNwP86FQFdOaQYBzEmd8+IKwK4dGno63GmdLGmA6wnxbn9N2A
+	a6s7xX60VgDXhLdHVV
+X-Received: by 2002:a05:6402:13cd:b0:6b6:efc4:9eb2 with SMTP id
+ 4fb4d7f45d1cf-6cb2eb5c49dmr1933964a12.0.1797540779973; Thu, 17 Dec 2026
+ 12:52:59 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -115,108 +105,105 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AChj1XitQUDN
-Date: Thu, 17 Dec 2026 14:46:31 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Miklos Szeredi" <miklos@szeredi.hu>,
- "Amir Goldstein" <amir73il@gmail.com>
-Cc: "Christian Brauner" <brauner@kernel.org>, linux-unionfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261217-b4-ovl-fixes-v1-5-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io>
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io>
-Subject: [PATCH 5/5] ovl: don't hide an entry because its lookup failed
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
+In-Reply-To: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Thu, 17 Dec 2026 21:52:47 +0100
+X-Gm-Features: Aa3M54p63ktcUDh8S7NtxL3CnZetz-aYDpLbq133JjFn-P-Kbns_jbVusGiOMDQ
+Message-ID: <CAOQ4uxha5xCseMBzWMq5x5Cjt4cja5iV=J7-qaF1FezSycMQKA@mail.gmail.com>
+Subject: Re: [PATCH] common/rc: catch inodes that overlayfs fails to track
+To: Josef Bacik <josef@bacik.io>
+Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-If the lookup of a file fails, a listing of a merged directory can leave
-the file out and still succeed.  For example, if the inode of a copied up
-file is damaged on ext4, cp -r copies all the other files, prints nothing
-and exits with 0, unless that file comes first in the listing.  On ext4
-itself it says "Structure needs cleaning" and exits with 1.  With this it
-does that on overlayfs too.
+On Thu, Dec 17, 2026 at 7:11=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> A test can pass although overlayfs has missed a modification, so that a
+> crash after syncfs(2) or unmount would lose it.  With fsync=3Drelaxed,
+> overlayfs only syncs the upper inodes that it has tracked as modified,
+> and few tests shut the filesystem down to check what is on disk.
+>
+> overlayfs prints a warning when it evicts an untracked inode whose upper
+> inode is dirty:
+>
+>     overlayfs: upper inode is dirty and not tracked (ovl-upper/file)
+>
+> That is a pr_warn_once() instead of a WARN_ON(), because a direct write t=
+o
+> the upper filesystem can cause it as well, so _check_dmesg() does not
+> match it.  Since check writes to clear_warn_once before each test, every
+> test can print it again.
+>
+> No test of the overlay group or generic's quick group prints it.
+>
+> Fix by adding the warning to the patterns in _check_dmesg().
+>
+> Suggested-by: Amir Goldstein <amir73il@gmail.com>
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+> The warning is new in v8 of "ovl: only sync what was written through the
+> overlay".
+>
+>  common/rc | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/common/rc b/common/rc
+> index 750a8d836ccd7..036520105d0c5 100644
+> --- a/common/rc
+> +++ b/common/rc
+> @@ -4992,6 +4992,7 @@ _check_dmesg()
+>              -e "BUG .* remaining" \
+>              -e "oom-kill" \
+>              -e "UBSAN:" \
+> +            -e "overlayfs: .*is dirty and not tracked" \
 
-ovl_cache_update() looks up files to get their inode numbers.  With all
-layers on one file system, those are the files in the upper layer if
-something in the directory was copied up.  With xino it's all files.  If a
-lookup fails it returns the error, but it also hides the entry for good.
-getdents() drops the error if it already has other entries for the caller,
-and the next call skips the hidden one.  Everybody else who has the
-directory open misses the file too, because they share the readdir cache.
+Hmm, this feels way too specific.
 
-Fix by only hiding the entry if the lookup says that it isn't there, or if
-getdents() would refuse its name anyway, like one with a slash.  The call
-that gets the error still fails if it has no other entries yet, but the
-next one lists the name.  The inode number is the one from the layer then,
-which can differ from st_ino.
+At first I thought we should just do something like:
 
-Deleted files are still hidden, because their lookup doesn't fail, it just
-finds nothing.  But if the lookup does fail, even with -ESTALE, a deleted
-file can be listed now, and opening it fails.  That's still better than
-leaving out files that are there.
+/*
+   * A condition that tests must catch, but that is not a kernel bug, e.g. =
+it
+   * can be caused by changes to underlying layers.  fstests and bots match
+   * "WARNING:", but this has no stack trace and does not trip panic_on_war=
+n.
+   */
+  #define ovl_warn_test(fmt, ...) \
+          pr_warn_once("WARNING: " fmt, ##__VA_ARGS__)
 
-Each entry is only looked up once now, and not again for each reader in a
-directory with xattr whiteouts.  So a file that gets deleted there is still
-listed for those who are already reading the directory, like in any other
-merged directory.
+and be done with it, but Claude warned me that we may be getting spammed
+from syzbot if we do that, because this evil bot is doing nothing but chang=
+ing
+underlying layer on mounted overlayfs.
 
-This needs "ovl: don't check permission for readdir's own lookup" and "ovl:
-don't cache an interrupted readdir lookup".  Without those a lookup can
-also fail although nothing is wrong with the file, and a listing could then
-show a deleted file or a wrong inode number.
+My second idea is
 
-Fixes: 9011c2791e63 ("ovl: skip stale entries in merge dir cache iteration")
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- fs/overlayfs/readdir.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+#define ovl_warn_tampered(fmt, ...) \
+          pr_warn_once("possible changes to underlying layers: " fmt,
+##__VA_ARGS__)
 
-diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
-index 8f68a6d28f9d7..b0925c2e3d25b 100644
---- a/fs/overlayfs/readdir.c
-+++ b/fs/overlayfs/readdir.c
-@@ -29,6 +29,7 @@ struct ovl_cache_entry {
- 	bool is_upper;
- 	bool is_whiteout;
- 	bool check_xwhiteout;
-+	bool looked_up;
- 	const char *c_name;
- 	int c_len;
- 	char name[];
-@@ -200,6 +201,7 @@ static struct ovl_cache_entry *ovl_cache_entry_new(struct ovl_readdir_data *rdd,
- 	p->is_whiteout = false;
- 	/* Defer check for overlay.whiteout to ovl_iterate() */
- 	p->check_xwhiteout = rdd->in_xwhiteouts_dir && d_type == DT_REG;
-+	p->looked_up = false;
- 
- 	if (c_name && c_name != name) {
- 		p->c_name = c_name;
-@@ -611,11 +613,15 @@ static int ovl_cache_update(const struct path *path, struct ovl_cache_entry *p,
- 	this = lookup_noperm(&QSTR_LEN(p->name, p->len), dir);
- 	if (IS_ERR(this) && ovl_lookup_cut_short(PTR_ERR(this)))
- 		return PTR_ERR(this);
-+	/* Look up only once, so that a lasting error can't stall a listing */
-+	p->looked_up = true;
- 	if (IS_ERR_OR_NULL(this) || !this->d_inode) {
--		/* Mark a stale entry */
--		p->is_whiteout = true;
--		if (IS_ERR(this)) {
--			err = PTR_ERR(this);
-+		err = PTR_ERR_OR_ZERO(this);
-+		/* Hide a name only if absent or getdents() would reject it */
-+		if (!err || err == -ENOENT || !p->len ||
-+		    p->len >= PATH_MAX || memchr(p->name, '/', p->len))
-+			p->is_whiteout = true;
-+		if (err) {
- 			this = NULL;
- 			goto fail;
- 		}
-@@ -908,7 +914,7 @@ static int ovl_iterate_merged(struct file *file, struct dir_context *ctx)
- 	while (od->cursor != &od->cache->entries) {
- 		p = list_entry(od->cursor, struct ovl_cache_entry, l_node);
- 		if (!p->is_whiteout) {
--			if (!p->ino || p->check_xwhiteout) {
-+			if (!p->looked_up && (!p->ino || p->check_xwhiteout)) {
- 				err = ovl_cache_update(&file->f_path, p, !p->ino);
- 				if (err)
- 					return err;
+So that the _check_dmesg() trigger would be as generic as
+"possible recursive locking detected"
+
+[ Hmm.. strange - the lockdep print already contains WARNING: anyway:
+  pr_warn("WARNING: possible recursive locking detected\n"); ]
+
+Anyway, then we can document an example of this special warning in the
+Changes to underlying filesystems section in overlayfs.rst.
+
+There might be other places in overlayfs code that we currently issue a
+WARN_ON or no warning at all that could use this pattern.
+For example, the existing case in ovl_drop_nlink():
+"Changes to underlying layers may cause i_nlink to lose sync with reality."
+which is also touched by your patch set.
+
+Thanks,
+Amir.
+
+
+
+
+
+Changes to underlying filesystems
