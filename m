@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540782;
-	b=XDF4XVwVumxfy9VqcLEJDD/HkciGTKZQl5vv5mbQZ8nVLzcqCJQEx4AnwvXwako38Mkb
-	 K9TsazgxIyZx0WdS7lVm8PedBw+6WyRE2GP7IytrTFrkQ3gqJBjdW5tu3t+u+WoIN03OV
-	 m5tm0K2PeSDU/OoyunUJXGsdVixmOjZfqJR5wojjQNK9ykiHsHIZVGoAqdKQibInTsIXV
-	 peE+WMTCydLVvSQ5Znl9+K6yrlLuNyt36e0MP2qZsGDWOJnIUrW/wxqa/sdAlLjSylBcY
-	 aNYs51+F53cILaLfslSfcsgf0GTJ0MfjEP4i8THXVs3NI8u0lIxYXLjc+eQw6EUhAcQ==
+	t=1797541903;
+	b=ssfD8eMZt+/YU2xI3LTVlRXnsuNENm0WN5WNMEG4oDka0AERzC2z5WJmr+vH1VdRwGXt
+	 0BFwRN+n7MJ312/yytE+5eMoCRLkI0eqYaOFzLHVI7eyXqj+KJWQfLszfyk57NFNEgpf+
+	 QLKV+4hem4Y/X3vKSWTlXhPDnYDu+7KLIeg+Zc73W97y3cXaSteZH9038d1hQLp4uKYYw
+	 sdx2SKL5BwRxYGRKXbE59k4+1gcWKH7kto9UK0dKJ/ZERF0GF/zZVDKZhCV6zqddL1c4c
+	 NaEcVnbj13OiugcLs30MwywLu7k/dBvgboe0e13Q4fjZ4xfRb41pq4JTU5HkAgDtQmA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541903;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-	b=cqL8lpopKBVarllfXdJNPLKNDv0GBc5MNZg2JQXO0crEOOYWHUHHpR97+x0If4I/dOkM
-	 ElT0J1gtIwkjINo8M7I9PDNAlwfEMorvMX387ClUAOEKviRokvEQEdT60+OUQ/indEawI
-	 A4ELEmB56Gpwpl40jAVJWyjubfevjIs62Ruz7EMQOgW9bs5QdxUo3pJuY1jzQ16XPIT9j
-	 IpG7A8DbzhfMW2LkhERlp6S4A4uolnHUJ1R1apP8iqTNAxmcZHpUEYo28ONtLx0wrCRIe
-	 JyRXJeesdu83r2bDpCCW22dlYDsfOXjt+zKt5XVAxEcO9WAlTlKZcOVMejBUtQtng6g==
+	bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
+	b=K7h1qlMImBqqKSPk6f6n0yiH5vJGCe793Vtqk7zE8NtPmn+WfJv2XqNVHmwfzka2rFqG
+	 E5cpGlVqRj42a7Yhvr8nFsufEp6UpYRNfdO4EZqrk+Te/BpobOft4GnqMFu+SNprUZtgx
+	 jUzFFawuTa3y5EqEf11yW01jPlpBkE+cdRUgOCVZvYZuEX9I91ZwDCJ1hC2HWcdKnUsVH
+	 wqcsJwf1dA+e7aomyFvxPQ3fyvratIlgvxVkvgY644DfzYMLU00q9WgPvjXPaFu3svuTn
+	 8Xnn4BPKPmwAA0VUlMXgm714RHwIc20lKRm7V9eIoJy7vJqZyk8in9nJlhPvcYoTKzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071F5606A31D
-	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 20:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071F5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DC7606A323
+	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 21:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DC7606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3KgAY2
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so1674891a12.3
-        for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 12:53:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540780; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1574655a12.1
+        for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 13:11:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797541902; cv=none;
         d=google.com; s=arc-20260327;
-        b=Gae6mPOJR//Un7JHsIGvtiSgTSM/SFYEFcx8moR2DxeSH5mGKedXb3/xgMYM+Y2+2g
-         3odwxaVjvmJsXpgQ6b43ALWn45xsquZUzy70by7EzJdW8D5qj03GK1JRTjK3/d8XKRbo
-         IeTFTSjRnRyoMf0Uz+tNf5MVK4t8OFPdTpKUeBb0o7AVFSDerbYAYI0yZICTkX7tHSQq
-         vMpZLKOnoM47/wt+ojL0/C8L6tbGlY3bmSLpp15yo1O0p1TtVF9b0xF9HnaunxxQqQjg
-         Clh95wz2qdWqozxCoc5+JWGWpRBEZgoY+r7OgXBEm+vJNw2zhS1XsGe+XsbcJM4Funt9
-         5OxQ==
+        b=cFBz9FH281oFrTrYBk2Ke9qAKXl33PZOC3HfDPLciA5quDmDfRB7gPZbvnOUVCeUPb
+         lgNVoPIFkwr7jEZuW6m1RUubHkwYOV5PPQcChA8dNuIc3VWpkmnG4Ab6qgMOuuvZhDvz
+         td89lhUap0qZ3/IRU0qlxjfHf9bGPE2OOPvpAvQHhIRK+xxDaOeaI/UN53zV+7y2Tktt
+         T81y/OyeiX2+XQmZWqKfeyZufyuMXkXgP1D+MBJ8YNTbUdCIdWnW+asMjv3OMgCaozhX
+         KLi9jmpD/3EdBo9ZCqUl6/miv6JQ3QqcbVzGuPb0W7vFHES7p3Vo2yPSA+g2uGmJzXzZ
+         xxfA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        fh=LcrndTMr2cj+4ddTeru+8qKnFyoFPNca8dPRaORsMEg=;
-        b=qhtd1YCbhmTzPyPqFBMKJvkJN9n7ydvY5v0AMOnSMpddEPgg4Pm5KBNoyBqkr7dWe8
-         dX1ZIO1xZa4iSWFUlcHRG1GVKJNffMewbnmyuC4xjbnHtMBGC37Pc8CfQRewqzjXv7sL
-         GriFYJ4VV4xsYBnm3GKaah0PyKw9yUzmCQJvBg/Fa7H0TrA6Rp/FPXzQCOEXtvCySVJF
-         YfKc0USPM8gg+gSrx8P+BS0e/4GmyUNVZpGczNgtWGk+P5/9DZlldneojZtFmTVww24/
-         JAUjY/KOkmUcHc5ZuwRfTjPUvV4hCniVc4O4p25xwi+Z2EZjPTeMQ47DTJ4PQNYXGrAg
-         8pjg==;
+        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
+        fh=WEFY6sj0qffooi2ZkDnDod75fCp7f6ahwKrBSDTv+Tg=;
+        b=R84oYmZfUQwEsKUXOXnfw9It5uODyUx2iK/5DxKH9AAytJUVbdJO44qMWKSHaJG9NT
+         sWRsJhWR1MK+zpzAUfFOGKIeLRZg0aoiFeDLj4B2OYGd46hsnBWqLbQ+BGF/FhVKrEZL
+         SIIVXRGPzBk+k7q25/FQ3f+8f+x610HJrmlct9dZn0puoXzJoHEBsmU2un2cegA8qfe7
+         fVvS2KDEjXzxUG4rW+IHdrpFtwb64C1H5zoK2elUahecpjQPIBByher/j58OGzXt/edY
+         Bto26v6sz6ApF13H07CwYqqgz4vHREMdQ6paF/ytNCxSp8To/4CCAHrWQDwfSACBUHyi
+         QJXA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540780; x=1798145580; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797541902; x=1798146702; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        b=xl3KgAY2p+5oFHXV8IK0yu0qEspkWdAslX5qJxzeN9Pp9LAncwETdUxDLHAMlOm6uk
-         2WhjNpra0WWWOVEG7GzRD8VXAs6HPj6RSfs3NTEBcR6fYPTtaGEpuDVRLWyPGzSevaeH
-         Y2zqRUvQHtN3kc6tmdoQMg0dUhypNpvKCvohJVfOYnxSXIQ3bbNY6ioJiJ9eC/FmTuTx
-         SDybbGLWEN4H/1VqhVkVrec/WuMO/5EFQO2n1gwDJu6H11fbdcTFlJGjYt+3BwcVRRkf
-         SxZKni2xSf9/EoA88U8P8OuqUAn+HL5RzgO6kBLp54XbnpOB7iZq9ugLaL+DNh6szSrq
-         TSnw==
+        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
+        b=pn97U5dieSP6SyvgpIiPsRYBHbvW16oLo4IPhnIVic19aWh9JpZ9HO2z2wpHpI4T5g
+         TnpD/gaI1+QUiLXAG1hOI8u1mZpnEFwA0ZKITnsiaK8ECp3I+oqDNrlkogCrsmxCO8gw
+         O/d394rVdw3obpwCH3V7TfvObNYQ2xutchm5BQSegHuavFq3IL6IvlROarzVuK7SGQLF
+         c6BIwEGp9CbuMKJE6sdPrhmcPTlOlJLyaDvsoJ6Ft3RUws4EwpjIA63Oi4SpEfW9NM/7
+         sm+DzsptDJmK2HnHGhUxWiaKcWrN8DgQi4jLXg3BKpCDhsQiVy8SeXcSdUbl0odhGhMR
+         B5vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540780; x=1798145580;
+        d=1e100.net; s=20260707; t=1797541902; x=1798146702;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zSDTLwleBfa4/d8ycHPvTl1FJjc9qriaOVqYpFbkwTg=;
-        b=H/B5S0cKbhp3W4WGWrI0mULRNvkfqS4VIygtawsQlgP9ms7oFQ053SiDmkgpxUYLHK
-         JZu/EGM2AxFhBULmRX3QH8d5Fhb1kvEonnqMlDg2KRcRxKSh/VpfXZVvnYeZ3iB+kePx
-         h3v31+eR1FpAghfWZ/deBcD/j40TtocmUdK4/sTIWNF2NtqWovx/PwCuD3VkElusTo1o
-         fCBo+TUOGCGvQN+vJnHyJ+ffZeq8kCKGSIovi44XZt6uqd+SCjUoQt+lHrZw2pZc0iaS
-         59CkUhpvB92pOxX9Uiku6o2XAQs0YzQrAiwgDf3i9PrLlvQjNgVksQNLdNct2f5aTNaa
-         CGLg==
-X-Forwarded-Encrypted: i=1; AL+hErGvyfM5++0MJo0i+Bug1+v36zGeKdSvuMR3v0lXBjZf7LpoD5L8PqHyOrJEWaR4TWpbaCHZkvyR3/4H7oqs@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGTGUNX2S+5Fh6V0jJJEy87NdTtUxX/wPCy8bzPoutLMg+sRA9
-	zKU6/PYE/iGyP5NsVKNVQH4IpoMKSfOn1Io3rvcb/ieUJY92ThU67Zoak05vEdoVyJzB/GAtQDy
-	tJ9dS4WM8i6eNNg83/GLPdVsDzPlrS1w=
-X-Gm-Gg: AZFdTZeKoiJ4i9e1YU2aiyTHmp+oku6+yRmJ74GcH7uatqfu7zbc0WTO68wA/rBQukw
-	k5uasWj7QqV0z83m5mFNBDRtl9ovaRs7ZCHjEfpcZFdHhXhcc1q+rQ0z8RVpRPxL0YgN5oChisM
-	yPbrFaMIJU3N84n/7O2zUPkgQ96i1PR/873uUQe/yYeqBjIUvLolnPgvcfLV375nOTioqn5F8Sg
-	8Vsev+yFTL5EjNAt1N4azpxiupKY8CtDuC85nG5ZDesFIsPOAQLksQgop4dyFSekLXzGdG1Sk6g
-	EbA/CbqE5RLVm2OXPCOnamAEy2SbTFYreDOEYeZ4kzYFr1XZZP4ouQBQUxjw8DHEAnSwDldKYQQ
-	99ILJB5v7osFoKolok3ncBw/YigNwP86FQFdOaQYBzEmd8+IKwK4dGno63GmdLGmA6wnxbn9N2A
-	a6s7xX60VgDXhLdHVV
-X-Received: by 2002:a05:6402:13cd:b0:6b6:efc4:9eb2 with SMTP id
- 4fb4d7f45d1cf-6cb2eb5c49dmr1933964a12.0.1797540779973; Thu, 17 Dec 2026
- 12:52:59 -0800 (PST)
+        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
+        b=vuNJoGbwlM+TKOqQ0O2jrd3PV3uqFrRQGH9ajQEIeouTI0cPiltC9xKJiSBlzQCRL3
+         Sv+KlKRSPjgZtLc3Ihblx8dE6G4BqZxYEWEIOM3qz6TQUvhYdKNBPu/Gnk1kicVGE4MO
+         FWPSFc+xR313+C6UhryRxIsHf2MTlSP+EKC6/RFQbuXqYC+D299yqMGmEiOe+8Z1IJSa
+         qYwF0I1+R9beOQzFdgRdGImRaPWAuRIVSWUsqmGha+BQYaKM/HfhT6fa/TMdPaOe5XPP
+         Ko381Ub7O856KCBFGj52bkEBN3WfEurFabSV8ksnDqEbu92thabB6EDlnIqqBdntNxpL
+         e1kw==
+X-Forwarded-Encrypted: i=1; AL+hErEknktgnfax10NrCPz0I3zUCuiUuvFGSmgY4Ms4jMHvIjhDv+QEsjVH/6LaP4avHD2UgGNYVYOxtcKwUE3y@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlyACUH1E7adNPITGlZ83AnsYEHr2HupE2EnfelHNoZFAZk+s/
+	AXOuvsGoz7xiWda1cHK56YL/u2f18eLv7qErMU+IUKLRm5+D83fYRfDafccVSbFx2cLMzNk4yx2
+	GNKdFTFK/wf1zG4ectSirxPJ+h6ACtcM=
+X-Gm-Gg: AZFdTZfXJn9AwJ7+tMHX3UyjcB3vdozetQMWezZfipciIPoVVVdfBUAwOR0L6TzJi2n
+	DUc8j6WswM9UO4piPWXmh/4XlHTAvK8JpInjx95kca/IKZp2lbCLBuF3HpRTH3/9MpX/faUJAMn
+	MDjh7HdKvf0B6SCd5HjF9XqFc7DXYQbQ1hMFR+17OTf4yF3Dv4uOBMp3LOc2hNqH0KYoNZ9hQf8
+	Ldvj4HBByJgCzsGtq6eWQgH27fvVyfh4xkQgWIHrFz+7l5KOL0y7TRMQwPdQMvKFi5eMcjPMbTy
+	x0glIl5oqLTonUGY28VdhDOn5tCw3dvRGZv3+RiOCfdUhv/erw+P9TFfukScrrJGCvBcQFe6jsg
+	pc46vaE5l/qAsftwExOre1S+RYaekhDA2b9+YCeIlaS+5ZGKWwQRDBxnLw8+AoLosJG718AVCGi
+	ApKXq95Ru3WusXR8Y=
+X-Received: by 2002:a05:6402:c51f:20b0:6c7:721b:9d72 with SMTP id
+ 4fb4d7f45d1cf-6cb349b838amr1477549a12.19.1797541901485; Thu, 17 Dec 2026
+ 13:11:41 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,105 +105,116 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
-In-Reply-To: <20261210-b4-ovl-untracked-warning-v1-1-2a6b629b8576@bacik.io>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
 From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 21:52:47 +0100
-X-Gm-Features: Aa3M54p63ktcUDh8S7NtxL3CnZetz-aYDpLbq133JjFn-P-Kbns_jbVusGiOMDQ
-Message-ID: <CAOQ4uxha5xCseMBzWMq5x5Cjt4cja5iV=J7-qaF1FezSycMQKA@mail.gmail.com>
-Subject: Re: [PATCH] common/rc: catch inodes that overlayfs fails to track
+Date: Thu, 17 Dec 2026 22:11:28 +0100
+X-Gm-Features: Aa3M54owFACQq7OEZMQnXVzNWhTcKqoE5oh5t1H0WOc2vZ53Y74-a-dTqx-uT08
+Message-ID: <CAOQ4uxjOsu1PbvQO=Xn9fLNa8P0cJWjckxg6mV1i_DHio0hR7Q@mail.gmail.com>
+Subject: Re: [PATCH v8 6/9] ovl: keep i_nlink above zero while the file has a name
 To: Josef Bacik <josef@bacik.io>
-Cc: Zorro Lang <zlang@kernel.org>, fstests@vger.kernel.org, 
-	linux-unionfs@vger.kernel.org
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
+	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 7:11=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
 >
-> A test can pass although overlayfs has missed a modification, so that a
-> crash after syncfs(2) or unmount would lose it.  With fsync=3Drelaxed,
-> overlayfs only syncs the upper inodes that it has tracked as modified,
-> and few tests shut the filesystem down to check what is on disk.
+> An overlay inode can have a link count of zero while its upper inode stil=
+l
+> has a name.  Two ways were reproduced:
+
+How was #1 reproduced? changes to upper fs while overlayfs is mounted?
+In that case please see my suggestion about ovl_warn_tampered()
+
 >
-> overlayfs prints a warning when it evicts an untracked inode whose upper
-> inode is dirty:
+>  1. i_nlink is lower than that of the upper inode, and an unlink finds no
+>     other hashed alias, so ovl_drop_nlink() lets it reach zero.
+>  2. A fuse lower reports a link count of zero, and copy up keeps that.
 >
->     overlayfs: upper inode is dirty and not tracked (ovl-upper/file)
+> So far such an inode is evicted with its last dentry, but a modified inod=
+e
+> is about to stay in memory until a sync.  Until then a read-only remount
+> would fail with EBUSY, and link() with ENOENT.
 >
-> That is a pr_warn_once() instead of a WARN_ON(), because a direct write t=
-o
-> the upper filesystem can cause it as well, so _check_dmesg() does not
-> match it.  Since check writes to clear_warn_once before each test, every
-> test can print it again.
+> In the first case a watch gets IN_DELETE_SELF too early.  With the count
+> kept at one, it may not get that event at all.
 >
-> No test of the overlay group or generic's quick group prints it.
+> Fix by keeping the last link while a non-indexed upper inode has one, and
+> by setting a link count of zero to one at copy up.
 >
-> Fix by adding the warning to the patterns in _check_dmesg().
->
-> Suggested-by: Amir Goldstein <amir73il@gmail.com>
 > Signed-off-by: Josef Bacik <josef@bacik.io>
 > ---
-> The warning is new in v8 of "ovl: only sync what was written through the
-> overlay".
+>  fs/overlayfs/dir.c  | 9 +++++++--
+>  fs/overlayfs/util.c | 4 ++++
+>  2 files changed, 11 insertions(+), 2 deletions(-)
 >
->  common/rc | 1 +
->  1 file changed, 1 insertion(+)
+> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
+> index 8fec18dc5fc75..f1c23dda2f06d 100644
+> --- a/fs/overlayfs/dir.c
+> +++ b/fs/overlayfs/dir.c
+> @@ -926,7 +926,9 @@ static bool ovl_pure_upper(struct dentry *dentry)
+>  static void ovl_drop_nlink(struct dentry *dentry)
+>  {
+>         struct inode *inode =3D d_inode(dentry);
+> +       struct inode *upper =3D ovl_inode_upper(inode);
+>         struct dentry *alias;
+> +       bool linked;
 >
-> diff --git a/common/rc b/common/rc
-> index 750a8d836ccd7..036520105d0c5 100644
-> --- a/common/rc
-> +++ b/common/rc
-> @@ -4992,6 +4992,7 @@ _check_dmesg()
->              -e "BUG .* remaining" \
->              -e "oom-kill" \
->              -e "UBSAN:" \
-> +            -e "overlayfs: .*is dirty and not tracked" \
+>         /* Try to find another, hashed alias */
+>         spin_lock(&inode->i_lock);
+> @@ -939,9 +941,12 @@ static void ovl_drop_nlink(struct dentry *dentry)
+>         /*
+>          * Changes to underlying layers may cause i_nlink to lose sync wi=
+th
+>          * reality.  In this case prevent the link count from going to ze=
+ro
+> -        * prematurely.
+> +        * prematurely.  The remaining name may not be cached, so ask the=
+ upper
+> +        * inode as well, unless one of its links is the index.
+>          */
+> -       if (inode->i_nlink > !!alias)
+> +       linked =3D alias ||
+> +                (upper && upper->i_nlink && !ovl_test_flag(OVL_INDEX, in=
+ode));
+> +       if (inode->i_nlink > linked)
+>                 drop_nlink(inode);
+>  }
+>
+> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
+> index da704878293c6..735707768a65a 100644
+> --- a/fs/overlayfs/util.c
+> +++ b/fs/overlayfs/util.c
+> @@ -595,6 +595,10 @@ void ovl_inode_update(struct inode *inode, struct de=
+ntry *upperdentry)
+>
+>         WARN_ON(OVL_I(inode)->__upperdentry);
+>
+> +       /* A fuse lower can report no links, but the upper inode has one =
+*/
+> +       if (!inode->i_nlink)
+> +               set_nlink(inode, 1);
+> +
 
-Hmm, this feels way too specific.
+Not very happy about dealing gracefully with bas fs which
+vfs treats with WARN_ON(inode->i_nlink =3D=3D 0).
 
-At first I thought we should just do something like:
+I would feel much better if we could say this is out of scope, but in any
+case, fixing this in ovl_inode_update() covers only an inode that is
+already cached when it is copied up.  A fresh lookup still gets the zero fr=
+om
+the lower in ovl_get_inode(), and ovl_get_nlink() does not treat 0 like 1,
+so it looks for an nlink xattr that a non-indexed file does not have and
+warns on every lookup.
 
-/*
-   * A condition that tests must catch, but that is not a kernel bug, e.g. =
-it
-   * can be caused by changes to underlying layers.  fstests and bots match
-   * "WARNING:", but this has no stack trace and does not trip panic_on_war=
-n.
-   */
-  #define ovl_warn_test(fmt, ...) \
-          pr_warn_once("WARNING: " fmt, ##__VA_ARGS__)
-
-and be done with it, but Claude warned me that we may be getting spammed
-from syzbot if we do that, because this evil bot is doing nothing but chang=
-ing
-underlying layer on mounted overlayfs.
-
-My second idea is
-
-#define ovl_warn_tampered(fmt, ...) \
-          pr_warn_once("possible changes to underlying layers: " fmt,
-##__VA_ARGS__)
-
-So that the _check_dmesg() trigger would be as generic as
-"possible recursive locking detected"
-
-[ Hmm.. strange - the lockdep print already contains WARNING: anyway:
-  pr_warn("WARNING: possible recursive locking detected\n"); ]
-
-Anyway, then we can document an example of this special warning in the
-Changes to underlying filesystems section in overlayfs.rst.
-
-There might be other places in overlayfs code that we currently issue a
-WARN_ON or no warning at all that could use this pattern.
-For example, the existing case in ovl_drop_nlink():
-"Changes to underlying layers may cause i_nlink to lose sync with reality."
-which is also touched by your patch set.
+so if you feel that this must be fixed, how about:
+use max(realinode->i_nlink, 1) for a non-dir in ovl_get_inode(),
+and goto fail in ovl_get_nlink() for nlink <=3D 1?
 
 Thanks,
 Amir.
-
-
-
-
-
-Changes to underlying filesystems
