@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621658;
-	b=b8PT7byl/hy0EvX/1Qsws4I7604peA9pgHo37EmQAOJloDPlRu403Qv940yPNzRgmRCu
-	 Cne/5r84P9KrBIL2aWmw50onLH0t/lWjkFs/S1Ia9hyvvFmxRCoovClnh2MpsnXUsyuYs
-	 0VSHY6nr7WX6AOtyuH/yV7aA9npYIvp0FqqlNryVxtpMqyy84oyLV/NmWW33Wnj+xtsWX
-	 CuFWyhhO9FT4EPAb371tT2064/8jKZyuHaRGRyTyz1xok3RQc1HTYrXQ2tuqmznSfu7du
-	 sWiXekd+0l5Ezs4BoT4bJX43FAl10sMDpFtsUIbOA3JBUXF6XtH3O9h6MSMbfaS67Iw==
+	t=1797621662;
+	b=rkaVVkpCCp5Cowe18/6vOFThCz0snSJk5nNJkrotTwg3GObXAWgaziK94jWMcCk4HfgI
+	 Y7g5cljqTEhsZxSK/eqt2AKdh/+ue05c3i3wGeBBP9jm40Qb3C0/cXeypMC1vx8xyLt9h
+	 xPPqp5hRCdp27ge3pBLd5u9y8jmtmOLCmM+634Vx0TVf4eO6J9/d30+Fihitj25rwfg8g
+	 IREs2kTzMIcOMbW7Gy9ObqT4YA2doEloFjEaYz5J9kFq2EVBVuUKBt7gp3ufEn+z9qiHR
+	 agtfwtgBPw9mXdm+I7iRWcxsomGjRQJ7v/wr9ax+1sp7lbeGUIz3yRdN7Us7RUaM57g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621662;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vKyIfu85ve54nTZmbFGNckTkfuakZpgP2QtSiM2SaHc=;
-	b=oWEwT7w4XcNhsJA3+h1+Zfj4EtZiV3TTA9rJvDgH7LV2RD0aG9DuJHgX8UvOtyxL4VyV
-	 T5Z8+tLyQTl9tHIVQmZrd9mvrirwN/UgMrwLCVaJNkMz4CIyD3rAjfQHNQFcl1nbxwblU
-	 4AV2ibkfRyiZWRTrHMLoBu2cae895tOQ/sM5Q2QZcFh2lk50bWZnY8kr/XTt2jsxr+TXO
-	 9K/6UAiuFheLkdhqHAGLSQ0K/liehHU4rASf36WCFBnoKJz7pDvrhtP8VPTjo/QQ2SmnZ
-	 hhyfOdxW0/qDgmOIQQ/wwnJGAqZmG6KW2PiLbXkHwyBtzWahcMGaajEsYBxut8qn2UA==
+	bh=bniviSYXV2cL+8qs5UEovaYkilsweJoPctmYr+2NqP8=;
+	b=Q/aJAUHNooqxkkdFAnJ55pOQu8W6P/6rHnyPVHL1243ySh7tfoy8aT/VzwBuA3IydpE7
+	 w1mn6hYD31mYWvHV3i838j8fhx/uVPmMOfivI+Ug94fPLn1d4b+/cM8h88Fu/XLnSfoFb
+	 03xc8Rk8zdoVoubazpGaZ7RE37ZiBuJ9ubkyfhUxQz6Mcs8EzPn9XDowIz/jQiSZ2eDR+
+	 Jvk8DWRpUZIMA2Dp3IZkJPTQekAqV31ng7hfyOPdRrbSBxAhIq8GdGX2gh6atyvNSpX6O
+	 Oi2GoAMI80CI3ZLl53QfHq0+evtxtHsu935GUTbWw0m6oJX000oZHr6mPHylZDlUt1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JtCX9/O6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7V40viv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD6E606A33C;
-	Fri, 18 Dec 2026 19:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B370F606A6A6;
+	Fri, 18 Dec 2026 19:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtCX9/O6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7841F000DB;
-	Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7V40viv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513AF1F000DB;
+	Fri, 18 Dec 2026 19:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621657;
-	bh=vKyIfu85ve54nTZmbFGNckTkfuakZpgP2QtSiM2SaHc=;
+	s=k20260515; t=1797621662;
+	bh=bniviSYXV2cL+8qs5UEovaYkilsweJoPctmYr+2NqP8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JtCX9/O6kcwhLl5n6N4ZyJWr9OU3AOQLUiHiswYcTQzyozkx7Ey2s24/F7C9NYPaZ
-	 2cP+Ar297iTn0MGEoZ1ipiKgEJxaSqgyAFdmDPHYe8pDD9pq+Yr35TpZpuZjdu21E5
-	 6E8TrOPuotbysaiJboEgJ+sh2QdHdIAenlAcY2XkTbunb6PZLUwKozDKv5ebIS16VG
-	 g+3Z6IYyDKdznfzFIFpjyyJ7/Vcm1ngAe4Om3MF877TaNYIMha/AdeAHNpbUOD9O8S
-	 5vA3XXTnHhKsDvlM5hM48RCs2OdGa2lYfoGg/I6R9bYSXqCu3qrnWnL3ZBmZVwDC06
-	 ygnqFSB8duwuw==
+	b=m7V40vivusOeeAXlv+bfQmElzcWXdawftkOXK7Q64Y93PBmZwFGZ7k5Ffx1aYTtNx
+	 tY8oYZPpBUgrJ1Lp0KkkTanbh8DNNbV7W3J3fTE7U86WSGQqUXkGhKIhRbK1pmsVl5
+	 wtLEj1Bt6u9Wcs1NZJ94TJsQJSLbupbNzwXx6KuNp4iuEX1pmc5NVieYlpFEHaqcRI
+	 QnsPalmCombZSmhEdAA76zfkFn12nUvFzojBxYr54Ee2mO1TAGbQBH0FqOZtK8ihaS
+	 spZ38/aS27Oz3ipFMhZboew+ccAGjI+i0d5fz93vNCadmnlgljTjuo0HxneEjwtAGr
+	 T63kn5uH7bapA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:20 +0100
-Subject: [PATCH RFC 22/83] pipe: put pseudo_edgetrigger into pipe->flags
+Date: Fri, 18 Dec 2026 20:16:21 +0100
+Subject: [PATCH RFC 23/83] pipe: move the count of the page pool before its
+ pages
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-22-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-23-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,112 +71,55 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3531; i=brauner@kernel.org;
- h=from:subject:message-id; bh=CVy41F6rwalyHIQ5GSzJ2JGtxHAycNKHr57x6BJF8qM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbBR0eW9eRyj/1uo8OCaUD88WCNyBcnSqopz
- 7WV82AI/BeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGwQAKCRCOsFbVPuyx
- Lf8yEADgWQcD174WrMRGMvsH1Ipbnx/ygKGzSyjvBKCh0OY+izF6Me3O9GGtEGzqeoI8pK51alw
- 2WfFYg5u29OAjC4JRZZ/LhM/6pl043/cTN/jwVUU07eStPT4x7qXk9kIa4rljmrMcm+fdLvIZrl
- HU90a+OhkdxZD+Hw8Aa1yBYEM9VJO2a8tGy3NfcmGvUv46r6hHkMWVwRA39baB+HFFGHR5tFkQV
- RVDuEOctEZEo4nb5Xo8562iLz3kkoft2Nx8pQBUKj8Yfbm29FCf2pgCph/Dd/4UodCOwTmbS5td
- T27FuJKWfmt3ByDPhloewXGcSBawzi8DxMrdT3VxVlnbWeZ/e9wRhAoqgk3laHjCd1s0gLMKL0Q
- ejv2ayU55xWdqtxAlnqWOmAtScjMS9IxOoQ1iDLyIs+yoGVVJ/3ccKouiOvDpQzRjcrtLOMlOOp
- uKAbKjbbvbvk3CFhDymVxn73KNqRyHxx0X2wqRm7GnkkyfBHcHjktd4QDETHxFDGSZdrNuHp0u5
- klylQ2+IvKEh4x6wHJmBLRmqKFttIa5FC8zv9Z8hX8eVS7mSM9j/rqV87KPL/MGTkv8CDOa/TR0
- xeNSl8XBp7MbZthZTUvf67M6KPgFV3yG9Id3xKXwEv7r52+w9Vn0RFBM4WcvBs3MoYvobcbcm/P
- e4pdzeYsBobdo4Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1191; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=vaQ5pzu0urhy+M1PZI1zwpVRbuLCGBOz9Bg/XVKlSZM=;
+ b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhsOhwyi3Ogs9JycNJ+ZRHh+mNhRPrXFEaCHn+rT3xiDPd
+ YkCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYbDAAoJEI6wVtU+7LEtbwIP+gOx
+ WznoltuDs9OIk9mDOswsp4nuKLF98UheNy34loiIvt4ANe+F9EuI5AlvC+B7JBENrrGYVKFKtVr
+ OjYtfr6G4bZS4NQgmYhOcT1oVYazGprF8LBp3jju8q9Jy50P6TNN+ke4eBEsOQlEVrkEZ+KBmgw
+ ERfQmGIMv+MPn6jlKnM0zat1ux9AbYTc8TN4kFK+XYGrNOulDMbC+XYSRPv0/hSHmJIEU5xcKXd
+ jkXpV8zPQFYYN9O8KaqxZUYP10GJWfB32VsRInPJZY2EdGbnC7tFUG0ZZReKnTeGXB+BywEKROQ
+ N5sLKTLtRclpKOTSXwBkwL/J24+d8mvAnZUGXNK/eGXx4uOhrUNkysYYTkkOk6DSEvJKcBSg25l
+ VAlRSebzRXXsh6oKd7qSNZKhOq5lh2PKFfDmjbA84Qk6ee9vRoCguaVr/ZEAblMBzDJuPKD2izI
+ L4iePYdps9Qliq+g7lhBL/PFpsDA8IiO3RUOp6cGZ1sVo4t1qhnXee6x7FE9h/Sxk3Xz/uj9Z8E
+ jqTAT7H/3khy/tc12BWzm4E3isnVa1ogsX9YK1Wx0j/EdemsawhxCa1MJPTXJK9F7OqdBqWHcyw
+ NRhqxvYxL4IUiPLrnLTzDXc40JJNQpiDcXF36fiPP+hZq63GoYxW36gCpEce2q3LZDstTe6rVGi
+ j5WVS
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The following patches set a couple of marks on a pipe and some of them
-are set without the pipe lock, e.g., from poll(). That's what the
-socket layer does with SOCK_NOSPACE. So let's keep them as bits in
-pipe->flags that are only changed with atomic bitops.
+pipe->flags is an unsigned long where pseudo_edgetrigger was a bool.
+With CONFIG_WATCH_QUEUE that moves the page pool of the pipe by 8 bytes
+and pipe->prealloc.count ends up on the cacheline of pipe->bufs and the
+fasync pointers. Each read and write reads those and most of them take
+a page from the pool or put one back.
 
-Start with pseudo_edgetrigger. poll() sets it without the pipe lock and
-anon_pipe_write() looks at it after it dropped the pipe lock.
-
-No functional changes.
+So move pipe->prealloc.count before pipe->prealloc.pages. This keeps it
+off that cacheline even when the next patches add more members before
+the pool.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 10 +++++-----
- include/linux/pipe_fs_i.h | 14 ++++++++++++--
- 2 files changed, 17 insertions(+), 7 deletions(-)
+ include/linux/pipe_fs_i.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index b2fee64aecc2..7d15ce76c8be 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -646,9 +646,9 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 	 * how (for example) the GNU make jobserver uses small writes to
- 	 * wake up pending jobs
- 	 *
--	 * ->pseudo_edgetrigger enables per-write wakeups, see pipe_poll()
-+	 * PIPE_PSEUDO_EDGETRIGGER enables per-write wakeups, see pipe_poll()
- 	 */
--	if (was_empty || READ_ONCE(pipe->pseudo_edgetrigger))
-+	if (was_empty || test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags))
- 		wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
- 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
- 	if (wake_next_writer)
-@@ -721,14 +721,14 @@ pipe_poll(struct file *filp, poll_table *wait)
- 	/*
- 	 * Legacy epoll(EPOLLET) users depend on historical per-write wakeups,
- 	 * see 3a34b13a88ca ("pipe: make pipe writes always wake up readers")
--	 * and the ->pseudo_edgetrigger check in anon_pipe_write().
-+	 * and the PIPE_PSEUDO_EDGETRIGGER check in anon_pipe_write().
- 	 * Currently io_uring sets EPOLLET for multishot polls, so it gets the
- 	 * same behaviour.
- 	 */
- 	if ((filp->f_mode & FMODE_READ) &&
- 	    wait && (wait->_key & EPOLLET) &&
--	    unlikely(!READ_ONCE(pipe->pseudo_edgetrigger)))
--		WRITE_ONCE(pipe->pseudo_edgetrigger, true);
-+	    unlikely(!test_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags)))
-+		set_bit(PIPE_PSEUDO_EDGETRIGGER, &pipe->flags);
- 
- 	/*
- 	 * Reading pipe state only -- no need for acquiring the semaphore.
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 3619f650d1b9..8cb2fc9e8056 100644
+index 8cb2fc9e8056..a35d8564303a 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -74,6 +74,16 @@ struct anon_pipe_prealloc {
+@@ -69,9 +69,10 @@ union pipe_index {
+  * and trimmed down to PIPE_PREALLOC_KEEP after a write completes.
+  */
+ struct anon_pipe_prealloc {
+-	struct page *pages[PIPE_PREALLOC_MAX];
+-
++	/* Before @pages so it doesn't share a cacheline with pipe->bufs. */
  	unsigned int __data_racy count;
++
++	struct page *pages[PIPE_PREALLOC_MAX];
  };
  
-+/*
-+ * Bits in pipe->flags. Some of them are set without the pipe lock so they are
-+ * only changed with atomic bitops.
-+ *
-+ * PIPE_PSEUDO_EDGETRIGGER: has an EPOLLET consumer, enable per-write wakeups
-+ */
-+enum pipe_flags {
-+	PIPE_PSEUDO_EDGETRIGGER,
-+};
-+
- /**
-  *	struct pipe_inode_info - a linux kernel pipe
-  *	@mutex: mutex protecting the whole thing
-@@ -90,7 +100,7 @@ struct anon_pipe_prealloc {
-  *	@files: number of struct file referring this pipe (protected by ->i_lock)
-  *	@r_counter: reader counter
-  *	@w_counter: writer counter
-- *	@pseudo_edgetrigger: has an EPOLLET consumer, enable per-write wakeups
-+ *	@flags: PIPE_* bits, see enum pipe_flags
-  *	@fasync_readers: reader side fasync
-  *	@fasync_writers: writer side fasync
-  *	@bufs: the circular array of pipe buffers
-@@ -111,7 +121,7 @@ struct pipe_inode_info {
- 	unsigned int files;
- 	unsigned int r_counter;
- 	unsigned int w_counter;
--	bool pseudo_edgetrigger;
-+	unsigned long flags;
- #ifdef CONFIG_WATCH_QUEUE
- 	bool note_loss;
- #endif
+ /*
 
 -- 
 2.53.0
