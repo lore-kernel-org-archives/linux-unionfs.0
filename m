@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621686;
-	b=2Q1mSwFAXD6S7hQaMMo2IGbAd7yo9v8MA3pfqpQeQrWyAD5ac8WSSK2v3xwehsDFWIaA
-	 oUtf8zh3xL3mih7IdhUz2R0yrMLaiz6HPKNdsBayDa2Xq4JbAkjO4QkXZ8d0MHx8lyokI
-	 uLG/AVx+8Gd7pDxedma2FNbItUoFxCeuAFpgwbUkLjqPrzRr0JZyw50UGQUcUnbCyK7bR
-	 NZCxN79P1ykDJ5anDV6Luxr5k/LcfjYV0H1s5UCS4r/QO/8ro5S4BLUv1807LIFYeGJDo
-	 v/YQqufDFyL92LGEWNUsN40T73VOJHBBfbA5zXpKWR1lZ3YWMh5qFiKE6kadfPZGVow==
+	t=1797621691;
+	b=Ojkh7Ms3rUoYKmTevmxli+PBnptIRjMGm9eP42ubGLRbcZ+Nfc828bqHbJ0lqiGrd60f
+	 wMC8vVVr52y/UXzQ7LNNia6MHj4QiDaR8IbWZQxgkpIzh+r+xOzJl8RT6IYuZ4v+hRuKo
+	 SRxVR+1yPREobuzK+DAk9iE0Gcs0HB6CuX8mHBGRF0xq5L0jKjwWErTzMbk+aFpl3Ijff
+	 4FLYXbPdR85NF0681f7vqKI9W7JzffUXabqUFfHIVNH2V5HoNVRtum1MRqCOs2ZXXX4nu
+	 vMimrxn5Rr6CYm7J/ows7LCT1fpyuDGHPAmwa7NvrWiefnuoGaPFedU09ln6T/WpaIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621691;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=V4YGDiERRG8Y2ElX2PeWrzvR0zk+Y91cDyGZF5lSuaM=;
-	b=O+No6oAI1vt4T/kTp2DZeIKX3xeA5DK09KObTiBIxLwPtHoPipyQsd144OEVXNtGgSgH
-	 hbP3ta0MDRhpNe4wUHur4dj0/VD5sZcRltgUkWucQAUwUpRvnS8ME2/PfBJXzSc6aWJDR
-	 fpdl8LbVNhIcPM3S/Ajcwx7RcBslnEz9iH9BCr4mArbbJHrhr2vpQ7Qaf96LSZ9t9O6hc
-	 tq3L86GXRnAj8tgYGOMYH0hgS+ycxba12iKUDl6bILoUeBhOpQ62duz07RvWdr9SE2S2k
-	 F37GbPBzAaiZscbmfbqLP0xPahLDbvKnAQu6VPltmnKIFWi1z0e/u59uwyNDMxyFn1w==
+	bh=duHtMOc4WXiDxmH2MdFZbEpZbskHzfyGHV82xPIPTnE=;
+	b=DxkhEeuYNAgm7RuIhfnMhMmruCZEUBn5+9XGV11Rqo3Y25RLwX5KDZQpF13ct0r3oMtg
+	 F641Z9/5YtZN2XEoyAvZgBybIAfUgrr8GZYPS6fdSMvEGPQPVn1gagVb8ilh9YIMI4BQA
+	 f2Ghzkm6Dl6DSMqhyPA547JP1NBywAwcOWufQ5A7xpVywqQ7mPU+InR3+qsyZpJyS+nUu
+	 dOisIBmoTgI37+sltGweInr5qQPN+oiBdp25nlMIVazAcwvgbw6sZc204v3WqD3oERl+k
+	 gCZcf8nqCopU1dalDyTnH4uzJ4vKz/9A9U7WeaCPM203uqqUaGnH1zPvLN0rdJR1+9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq12BMer;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzvLVx2k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C74606A331;
-	Fri, 18 Dec 2026 19:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D64E6072085;
+	Fri, 18 Dec 2026 19:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq12BMer
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0071B1F000DA;
-	Fri, 18 Dec 2026 19:21:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzvLVx2k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE9781F000DB;
+	Fri, 18 Dec 2026 19:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621686;
-	bh=V4YGDiERRG8Y2ElX2PeWrzvR0zk+Y91cDyGZF5lSuaM=;
+	s=k20260515; t=1797621691;
+	bh=duHtMOc4WXiDxmH2MdFZbEpZbskHzfyGHV82xPIPTnE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nq12BMerej/9VQCjjKyWPAk3tgxH3TSyFIX+dvzomDU/mJ6rjknwcqAHMZWKg/KiB
-	 EMAAwYMIfm1thqJjBh4CvbIHMj8w4XigmIS2/SuOTNbQ6bJPrQLbB//e3Oc0HrVhBq
-	 w4KlHSEwWWGFJhumFplGZ+UdU/MnSO95+EoC54MvZP3eCQvGyy9kPXWPU/NBdJ43ju
-	 Pdkxd5H6bUHpMk/AuSb4YGRt05DKcH87GoP2MmW+iYLaHvCASeL7HPfpurdaFaRFyi
-	 quFtoGsbokx2WNpRimurinri1W6IquqJVurmQMAN9Yo5GfS5sWY5JnPLOR3IXGD7EQ
-	 ObAOCrmCTot1g==
+	b=BzvLVx2kS5TyPFGDa6IbdFvEvcUwOlyOp9TyBF1qm2murCv8Zj/G4HYVKBlak8Zqo
+	 N0SK0B36ZvwUD76NBlhGOVG96SGGMIZQPeDgoalcFmqfafTKa63HZYIaUiMUui2OBh
+	 Ya8eTWVm0/q1LFvx+kmNFauDvuPJ+cASg3D/8YpykpKbnYWdQqmgj5oLMoE+d/RrLb
+	 Q3XWOdINu4AXwVwLlRxKpFrAWlAZ9RCr4mALs6WiHYCzvEhwzaxThLLoUgeOF+nG7r
+	 A1zUE/sqgJFIc3n9jGeC6hxLmryETq4gRNyx9E5YqVeozuKhoMJDOcdvG84d+dkli0
+	 yULPur/C4/t5Q==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:26 +0100
-Subject: [PATCH RFC 28/83] pipe: let a splice reserve slots in a pipe
+Date: Fri, 18 Dec 2026 20:16:27 +0100
+Subject: [PATCH RFC 29/83] pipe: tell tasks that ran out of space when a
+ reservation ends
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-28-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-29-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,409 +71,373 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14349; i=brauner@kernel.org;
- h=from:subject:message-id; bh=h9nDdhF9deE8dZAT1r5wg5fPn0dx8ELgyeDRs8I92WY=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbLaYY1Kawuz+7GJCvkLImaVXdaxUWxx3oBE
- qfn1X40vFGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGywAKCRCOsFbVPuyx
- LeIxEACwRsthce86Z4T34Sdr9aPvye3t1E6DYLNbR/cCtpJBd6PM4Q37YyDKjRkBFlVMgZAbcMQ
- m8WSnbHf7jHA/So8L4tCithGoHM4oy+26fVdwPT0wnU/RFloVZK6/JFNK3Kaue8lwKd61FLL1Ss
- rDxKy519T/xfAmbl23Fcclk194nk+PRMpjvzmc1CtKi6bWL61oRt7zduzX9ldaYJ8iGUWJ/8tRf
- AxgClZEVxggkNml8Ha8tkEGPsh0W5l4m1I1bkV+7lR537P4wZ9d+5qsw1B8THrxslufk/xlOGV9
- cQTbo4K0ULdIgdmY6oHUzVtgvSN7n0npQgJCMWcFMmByzs509SSqM9ZoYsh+RMyqiPCr1VTh9HN
- z4DL4APBS9IN8MChuJt+7q+qx9EiB23ZP/O6JWNqZwCzZNG1TuZdvcoVrN6CIdGKIJGlsx59B6w
- oHTyjcQnTaOGD6vPH/UeJiTWcbiErzWY/n7P9pSp6WXMh1qLNAlxGe6OWNoDXTro4J9MK87yg0J
- Q0w3D8/foCgMsrAJukhJrFeWh8BjgEY6it+75Dfgd14WmtBVod9ukyyGOY7bKqnvW/bE32vtot5
- 2MlgFekRU9IU3kD8qT8Rs3IZeQ+2R+HwRnEFq/0S6JFuYmVrADr6R3MXjpGgcW+2ms91qEwIEvB
- TMkkSSgAuvr0viw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13202; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=fNOH37FDYTjhobrVrxdItBQtwnDu4DsD6ytdOJy++W0=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbMw3nwUXcwl/68kBugQqOv2mV4nywoMFNe4
+ THTwgpW8oKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGzAAKCRCOsFbVPuyx
+ LUouEAClFtkCZMEfjtAlDjE1KjJAsjUDXF3yB42qKhgLKLlrpowZYoefrCzJjidUFTenwcpjL/F
+ U4e8hxUG7jGiQtMnv7WtlEaY+qXyyeOd1RpblJ4ocZYGmBR3utBO6siGFiGwFlDvj0Sv4T65LIX
+ IYZi2Aw9So0zB6m69sEw4r+UAZqzfiaBL6ORM76xlwUJpfGP/v4ybvArf1hoAArhaRR+pUa57cm
+ dYxpGhkXcnEgA7g3mUc529f7RezMzV/LL+ZeuJYOruwXTKPhArGkqGgi1gPdnwuebPkvxLi7Tm5
+ oszGplGebQ1hHp0fRlLqGqz12/ZRa37UrrOCj50q5wp9dSOf/Ve8dVhsV31VW4Ucz87xyktxaSC
+ qrVjvB+QP5sESZuufVFVpzcy2t4OBNhWzxH0eL0I254VfxC2Ern42Xj0CPCfRhPDw7Db/dyyf0d
+ vXjg8K8z8jkdkUmFpOKOuJOp79aMrx1KCV9+KvqvYKAb0ICYmCR3I4GZG7AhYqx4UxeQyE22htn
+ eWVIEIkwr36yaNV4gnC/iKefOoQeixSsmvo1dHp3/qTKXhqvqzh4Zj+zx/b/7DQBvQijliN+9nu
+ BJ4ktwnNJc2/evTUC/Dbm0AMoi2DSsOTZjNVdRISF74X7StbTdPaV2lA1koVBer/Q/cZa/EMvaM
+ 3BdQ/UIr8g0F4aA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A splice() that reads its source without the pipe locked has to know
-that the data it gets still fits into the pipe afterwards. Others may
-have written to the pipe in the meantime and used up the space. Then we
-would have to drop the data that was read and read it again which is
-wrong for everything that doesn't hand out the same data twice. Or the
-splice would have to wait for space with data that it can't put back.
+We don't need a wakeup when a reservation is taken. But when space
+appears while slots are reserved we only need to tell the tasks that
+were told that there is none. This happens in two places. A reservation
+ends and the pipe has space. Or a reader takes something out of a pipe
+that is only full because the rest is reserved.
 
-Instead, let it reserve free slots before it reads. pipe_reserve()
-takes up to as many free slots as requested off pipe->max_usage
-and pipe_unreserve() gives them back.
+The writers of a pipe were never woken or sent SIGIO when the pipe was
+filled and they were only woken by a reader that took something out of a
+full pipe. If we did it every time in these two places a task with an
+EPOLLET registration or with O_ASYNC on the write end would get an event
+for each splice() into the pipe and for each read() during one.
 
-pipe->max_usage is what each caller that adds to a pipe or checks
-whether it has space already looks at: write(), vmsplice(), tee() and
-splice() into the pipe, the tasks that sleep for space in
-pipe_writable() and poll(). To all of them the reserved slots are in
-use. This way none of them has to learn about reservations. Readers and
-all other tasks that want the data in the pipe don't see a difference.
+So do what the socket layer does with SOCK_NOSPACE (cf. tcp_poll(),
+tcp_check_space() and sk_stream_write_space()). A task that is told that
+there is no space and doesn't sleep calls pipe_set_nospace() which sets
+PIPE_NOSPACE in pipe->flags. That's any caller that gets -EAGAIN and any
+poll().
 
-A reservation is up to PIPE_HOLD_BUFS slots. That's what the biggest
-pipe of an unprivileged user has and it keeps the memory that we have to
-allocate for a reservation small.
+In the two places above pipe_clear_nospace() looks for the mark and
+clears it and the writers are only woken if it finds it. The owner of a
+reservation calls pipe_end_reserve() for that with the pipe still locked
+just like tcp_check_space() runs sk->sk_write_space() with the socket
+locked. The wakeup and the signal are recorded in pipe->wake_pending
+like the wakeup of pipe_unreserve() and done once the pipe lock is
+dropped.
 
-The size of the pipe is pipe->max_usage plus the currently reserved
-slots. F_GETPIPE_SZ and F_SETPIPE_SZ add that back. A pipe can grow
-while slots are reserved. It can't shrink below the buffers in it and
-the reserved slots.
+SIGIO has its own bit PIPE_ASYNC_NOSPACE like the socket layer has
+SOCKWQ_ASYNC_NOSPACE. It is set before PIPE_NOSPACE and only if the pipe
+has a writer that requested the signal. Both are in the same word so a
+task that finds PIPE_NOSPACE finds the other one as well. We only send
+SIGIO at the end of a reservation if we find that mark.
 
-If the reserved slots are all that is in the way F_SETPIPE_SZ waits
-until they are given back. Without reservations it would sleep on the
-pipe lock there for as long as the read of the task that reserved the
-slots takes. A caller with O_NONBLOCK on its file descriptor doesn't
-want to be put to sleep. For it the resize immediately fails with -EBUSY
-like it does when too much is in the pipe.
+A read() sends SIGIO to the writers when it is done as before. A task
+that is told that there is no space and only sets O_ASYNC afterwards
+isn't signaled for that space. A socket doesn't do that either.
 
-Note that a task that sleeps on the pipe lock doesn't take signals. It
-can't be stopped and the cgroup it is in can't be frozen. There's no
-reason to copy that. The resize hasn't done anything yet when it waits.
-So we can sleep interruptibly and restart the system call after a
-signal.
+poll() doesn't lock the pipe and we only change the marks with atomic
+bitops for that. pipe_clear_nospace() returns the marks that it cleared
+like test_and_clear_bit() returns the old bit. poll() sets the marks and
+then looks at the pipe again. The task that makes the space does that
+first and then looks at the marks. Both have a full barrier in between.
+That's the race breaker of tcp_poll().
 
-A resize that waits for the slots sets PIPE_RESERVE_WAITERS in
-pipe->flags and pipe_unreserve() wakes it up. pipe_unreserve() runs with
-the pipe locked and a task that is woken with the pipe locked
-immediately blocks on the pipe lock. So we only record the wakeup in
-pipe->wake_pending and do it once the pipe lock is dropped. Each unlock
-of a pipe that has files goes through __pipe_unlock() for that and it
-tests one byte.
+If poll() still sees a pipe without space then the other side sees the
+marks. The marks are only cleared with the pipe locked by the task that
+does the wakeup and the wakeup comes after that. If a task finds the
+space gone again after its mark was cleared the wakeup makes it look
+again and set the mark again.
 
-iter_file_splice_write() looks at pipe->max_usage without the pipe lock.
-Annotate that as it changes more often now.
+When a reservation ends we check whether the pipe has space and not
+whether slots were left over. A task that looks without the pipe lock
+reads the head and pipe->max_usage one after the other and can end up
+with a pipe that looks full and never was.
 
-The helpers are only for fs/ and are declared in fs/pipe.h. Nothing
-reserves anything yet.
+F_SETPIPE_SZ that doesn't block fails with -EBUSY when reserved slots
+are in the way. It was told to retry like the others so it sets the mark
+as well and is told when the slots are given back.
+
+We need the same for a short count. When splice() between two pipes or
+tee() returns less than was requested because the pipe ran out of space
+the caller may assume that the pipe is full and wait for an edge.
+Currently, that works because such a short count means that the pipe is
+full and the next read wakes the writers. With a reservation the pipe
+isn't full when the space comes back and the caller wouldn't be told.
+
+So set the mark there as well whether the caller would have slept or
+not. tcp_sendmsg() does that before it returns a short count too. While
+at it, let splice_pipe_to_pipe() and link_pipe() end a call that stops
+short or can't wait in splice_pipe_stop().
+
+The marks stay if no task comes back for them. The next time space
+appears while slots are reserved they cause a wakeup and SIGIO if that
+mark was set. A reader that takes something out of a pipe that is full
+of data wakes the writers as before and doesn't look at the marks.
+
+The tasks that sleep for space have to be told about it as well. The
+next patch counts them for that.
+
+Nothing reserves anything yet. The marks are already kept but nothing
+depends on them until a splice reserves.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 135 +++++++++++++++++++++++++++++++++++++++++-----
- fs/pipe.h                 |   5 ++
- fs/splice.c               |   2 +-
- include/linux/pipe_fs_i.h |  21 ++++++--
- 4 files changed, 144 insertions(+), 19 deletions(-)
+ fs/pipe.c                 | 100 ++++++++++++++++++++++++++++++++++++++++++++--
+ fs/pipe.h                 |   2 +
+ fs/splice.c               |  34 ++++++++++------
+ include/linux/pipe_fs_i.h |   4 ++
+ 4 files changed, 125 insertions(+), 15 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index 9ca7fc233484..6f14a4fd9e8b 100644
+index 6f14a4fd9e8b..cc459c682aa6 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -99,10 +99,33 @@ void pipe_lock(struct pipe_inode_info *pipe)
- }
- EXPORT_SYMBOL(pipe_lock);
+@@ -106,6 +106,8 @@ EXPORT_SYMBOL(pipe_lock);
+  */
+ enum pipe_wake {
+ 	PIPE_WAKE_WRITERS	= BIT(0),	/* all tasks on wr_wait */
++	PIPE_WAKE_SPACE		= BIT(1),	/* wr_wait: there is space */
++	PIPE_WAKE_SPACE_SIGIO	= BIT(2),	/* SIGIO for the writers */
+ };
  
-+/*
-+ * A task that is woken up with the pipe locked blocks on the pipe lock
-+ * immediately. So we record such a wakeup in pipe->wake_pending and perform it
-+ * once the pipe is unlocked.
-+ */
-+enum pipe_wake {
-+	PIPE_WAKE_WRITERS	= BIT(0),	/* all tasks on wr_wait */
-+};
-+
-+static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
-+{
-+	unsigned int wake = pipe->wake_pending;
-+
-+	pipe->wake_pending = 0;
-+	mutex_unlock(&pipe->mutex);
-+
-+	if (wake & PIPE_WAKE_WRITERS)
-+		wake_up_all(&pipe->wr_wait);
-+}
-+
+ static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
+@@ -117,6 +119,10 @@ static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
+ 
+ 	if (wake & PIPE_WAKE_WRITERS)
+ 		wake_up_all(&pipe->wr_wait);
++	if (wake & PIPE_WAKE_SPACE)
++		wake_up_interruptible_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
++	if (wake & PIPE_WAKE_SPACE_SIGIO)
++		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
+ }
+ 
  /* pipe_unlock() for a pipe that has files. */
- static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
- {
--	mutex_unlock(&pipe->mutex);
-+	if (unlikely(pipe->wake_pending))
-+		__pipe_unlock_wake(pipe);
-+	else
-+		mutex_unlock(&pipe->mutex);
+@@ -347,6 +353,63 @@ void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr)
+ 	}
  }
  
- void pipe_unlock(struct pipe_inode_info *pipe)
-@@ -288,6 +311,42 @@ static inline bool pipe_readable(const struct pipe_inode_info *pipe)
- 	return !pipe_empty(idx.head, idx.tail) || !writers;
- }
- 
-+static unsigned int pipe_free_slots(const struct pipe_inode_info *pipe)
++/* A task found no space in @pipe and doesn't sleep for it. */
++void pipe_set_nospace(struct pipe_inode_info *pipe)
 +{
-+	unsigned int usage = pipe_buf_usage(pipe);
-+
-+	return usage < pipe->max_usage ? pipe->max_usage - usage : 0;
++	/*
++	 * Both bits are in one word so a task that sees PIPE_NOSPACE sees
++	 * PIPE_ASYNC_NOSPACE as well.
++	 */
++	if (READ_ONCE(pipe->fasync_writers))
++		set_bit(PIPE_ASYNC_NOSPACE, &pipe->flags);
++	set_bit(PIPE_NOSPACE, &pipe->flags);
 +}
 +
 +/*
-+ * What is reserved is filled under one lock hold so it is up to PIPE_HOLD_BUFS
-+ * slots.
++ * @pipe, which is locked, has space again so clear the marks. Returns those of
++ * PIPE_NOSPACE and PIPE_ASYNC_NOSPACE that were set.
 + */
-+static unsigned int __pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
++static unsigned long pipe_clear_nospace(struct pipe_inode_info *pipe)
 +{
-+	nr = min(nr, PIPE_HOLD_BUFS);
-+	pipe->reserved += nr;
-+	WRITE_ONCE(pipe->max_usage, pipe->max_usage - nr);
-+	return nr;
++	const unsigned long marks = BIT(PIPE_NOSPACE) | BIT(PIPE_ASYNC_NOSPACE);
++
++	/* Pairs with the smp_mb__after_atomic() in pipe_poll_writable(). */
++	smp_mb();
++	if (likely(!(READ_ONCE(pipe->flags) & marks)))
++		return 0;
++	return set_mask_bits(&pipe->flags, marks, 0) & marks;
 +}
 +
-+/* Reserve up to @nr free slots of @pipe, which is locked. */
-+unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr)
++/*
++ * Called after pipe_unreserve() and after what was read has been added, in the
++ * same lock hold. Tell the tasks that were kept out if @pipe has space now.
++ * They are woken once the pipe is unlocked.
++ */
++void pipe_end_reserve(struct pipe_inode_info *pipe)
 +{
-+	return __pipe_reserve(pipe, min(nr, pipe_free_slots(pipe)));
++	unsigned long marks;
++
++	if (pipe_is_full(pipe))
++		return;
++	marks = pipe_clear_nospace(pipe);
++	if (marks & BIT(PIPE_NOSPACE))
++		pipe->wake_pending |= PIPE_WAKE_SPACE;
++	if (marks & BIT(PIPE_ASYNC_NOSPACE))
++		pipe->wake_pending |= PIPE_WAKE_SPACE_SIGIO;
 +}
 +
-+/* Give back the @nr slots that pipe_reserve() returned. */
-+void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr)
++/*
++ * A reader has taken a buffer out of @pipe, which is locked and was full.
++ * Returns true if the writers have to be woken. A read sends SIGIO to them
++ * anyway.
++ */
++static bool pipe_read_made_space(struct pipe_inode_info *pipe)
 +{
-+	pipe->reserved -= nr;
-+	WRITE_ONCE(pipe->max_usage, pipe->max_usage + nr);
-+	if (unlikely(test_bit(PIPE_RESERVE_WAITERS, &pipe->flags))) {
-+		clear_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
-+		pipe->wake_pending |= PIPE_WAKE_WRITERS;
-+	}
++	if (likely(!pipe->reserved))
++		return true;
++	return pipe_clear_nospace(pipe);
 +}
 +
  static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
  					    struct pipe_buffer *buf,
  					    unsigned int tail)
-@@ -474,11 +533,7 @@ static inline int is_packetized(struct file *file)
- /* Done while waiting without holding the pipe lock - thus the READ_ONCE() */
- static inline bool pipe_writable(const struct pipe_inode_info *pipe)
- {
--	union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
--	unsigned int max_usage = READ_ONCE(pipe->max_usage);
--
--	return !pipe_full(idx.head, idx.tail, max_usage) ||
--		!READ_ONCE(pipe->readers);
-+	return !pipe_is_full_lockless(pipe) || !READ_ONCE(pipe->readers);
+@@ -469,8 +532,11 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 			}
+ 
+ 			if (!buf->len) {
+-				wake_writer |= pipe_full(head, tail, pipe->max_usage);
++				bool was_full = pipe_full(head, tail, pipe->max_usage);
++
+ 				tail = pipe_update_tail(pipe, buf, tail);
++				if (was_full && pipe_read_made_space(pipe))
++					wake_writer = true;
+ 			}
+ 			total_len -= chars;
+ 			if (!total_len)
+@@ -669,6 +735,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		/* Wait for buffer space to become available. */
+ 		if ((filp->f_flags & O_NONBLOCK) ||
+ 		    (iocb->ki_flags & IOCB_NOWAIT)) {
++			pipe_set_nospace(pipe);
+ 			if (!ret)
+ 				ret = -EAGAIN;
+ 			break;
+@@ -779,6 +846,27 @@ static long pipe_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 	}
  }
  
- /*
-@@ -1364,6 +1419,27 @@ static const struct file_operations pipeanon_fops = {
- 	.splice_write	= iter_file_splice_write,
- };
- 
 +/*
-+ * Wait for a reservation to be given back. Nothing was done yet so a signal
-+ * restarts the call. Returns without the pipe lock in that case.
++ * Is @pipe writable for poll()? If it isn't we leave the marks and check again.
++ * We are on pipe->wr_wait by now.
 + */
-+static int pipe_wait_unreserved(struct pipe_inode_info *pipe)
++static bool pipe_poll_writable(struct pipe_inode_info *pipe,
++			       union pipe_index idx, poll_table *wait)
 +{
-+	set_bit(PIPE_RESERVE_WAITERS, &pipe->flags);
-+	__pipe_unlock(pipe);
-+	if (wait_event_interruptible(pipe->wr_wait,
-+				     !test_bit(PIPE_RESERVE_WAITERS, &pipe->flags)))
-+		return -ERESTARTNOINTR;
-+	__pipe_lock(pipe);
-+	return 0;
++	if (!pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage)))
++		return true;
++	if (!(poll_requested_events(wait) & (EPOLLOUT | EPOLLWRNORM)))
++		return false;
++
++	pipe_set_nospace(pipe);
++	/*
++	 * Check again after the marks are set. Pairs with the smp_mb() in
++	 * pipe_clear_nospace().
++	 */
++	smp_mb__after_atomic();
++	return !pipe_is_full_lockless(pipe);
 +}
 +
-+/* The size of the pipe in slots. What is reserved isn't in ->max_usage. */
-+static unsigned int pipe_slots(const struct pipe_inode_info *pipe)
-+{
-+	return pipe->max_usage + pipe->reserved;
-+}
-+
- /*
-  * Currently we rely on the pipe array holding a power-of-2 number
-  * of pages. Returns 0 on error.
-@@ -1384,8 +1460,8 @@ unsigned int round_pipe_size(unsigned int size)
-  * Resize the pipe ring to a number of slots.
-  *
-  * Note the pipe can be reduced in capacity, but only if the current
-- * occupancy doesn't exceed nr_slots; if it does, EBUSY will be
-- * returned instead.
-+ * occupancy and what is reserved don't exceed nr_slots; if they do, EBUSY
-+ * will be returned instead.
-  */
- int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
+ static __poll_t
+ pipe_poll(struct file *filp, poll_table *wait)
  {
-@@ -1406,7 +1482,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 	tail = pipe->tail;
- 
- 	n = pipe_occupancy(head, tail);
--	if (nr_slots < n) {
-+	if (nr_slots < n + pipe->reserved) {
- 		spin_unlock_irq(&pipe->rd_wait.lock);
- 		kfree(bufs);
- 		return -EBUSY;
-@@ -1423,7 +1499,7 @@ int pipe_resize_ring(struct pipe_inode_info *pipe, unsigned int nr_slots)
- 		pipe->max_usage = nr_slots;
- 
- 	if (!pipe_has_watch_queue(pipe)) {
--		pipe->max_usage = nr_slots;
-+		pipe->max_usage = nr_slots - pipe->reserved;
- 		pipe->nr_accounted = nr_slots;
+@@ -826,7 +914,7 @@ pipe_poll(struct file *filp, poll_table *wait)
  	}
  
-@@ -1460,13 +1536,13 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
- 	 * Decreasing the pipe capacity is always permitted, even
- 	 * if the user is currently over a limit.
- 	 */
--	if (nr_slots > pipe->max_usage &&
-+	if (nr_slots > pipe_slots(pipe) &&
- 			size > pipe_max_size && !capable(CAP_SYS_RESOURCE))
- 		return -EPERM;
+ 	if (filp->f_mode & FMODE_WRITE) {
+-		if (!pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage)))
++		if (pipe_poll_writable(pipe, idx, wait))
+ 			mask |= EPOLLOUT | EPOLLWRNORM;
+ 		/*
+ 		 * Most Unices do not set EPOLLERR for FIFOs but on Linux they
+@@ -1589,8 +1677,14 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
+ 	unsigned int usage;
+ 	int ret;
  
- 	user_bufs = account_pipe_buffers(pipe->user, pipe->nr_accounted, nr_slots);
+-	if (!nr_slots || pipe_has_watch_queue(pipe) || nonblock)
++	if (!nr_slots || pipe_has_watch_queue(pipe))
+ 		return 0;
++	if (nonblock) {
++		if (pipe->reserved &&
++		    nr_slots < pipe_buf_usage(pipe) + pipe->reserved)
++			pipe_set_nospace(pipe);
++		return 0;
++	}
  
--	if (nr_slots > pipe->max_usage &&
-+	if (nr_slots > pipe_slots(pipe) &&
- 			(too_many_pipe_buffers_hard(user_bufs) ||
- 			 too_many_pipe_buffers_soft(user_bufs)) &&
- 			pipe_is_unprivileged_user()) {
-@@ -1478,7 +1554,7 @@ static long pipe_set_size(struct pipe_inode_info *pipe, unsigned int arg)
- 	if (ret < 0)
- 		goto out_revert_acct;
+ 	for (;;) {
+ 		usage = pipe_buf_usage(pipe);
+diff --git a/fs/pipe.h b/fs/pipe.h
+index 7b158f998c32..16c2815fc814 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -19,6 +19,8 @@ void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+ void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
+ unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr);
+ void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
++void pipe_end_reserve(struct pipe_inode_info *pipe);
++void pipe_set_nospace(struct pipe_inode_info *pipe);
  
--	return pipe->max_usage * PAGE_SIZE;
-+	return pipe_slots(pipe) * PAGE_SIZE;
- 
- out_revert_acct:
- 	(void) account_pipe_buffers(pipe->user, nr_slots, pipe->nr_accounted);
-@@ -1502,6 +1578,34 @@ struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice)
- 	return pipe;
+ /* The maximum number of slots that a reservation takes. */
+ #define PIPE_HOLD_BUFS		256
+diff --git a/fs/splice.c b/fs/splice.c
+index e11dd0358a12..0de4f51e7f0c 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -1217,8 +1217,10 @@ static int wait_for_space(struct pipe_inode_info *pipe, unsigned flags)
+ 		}
+ 		if (!pipe_is_full(pipe))
+ 			return 0;
+-		if (flags & SPLICE_F_NONBLOCK)
++		if (flags & SPLICE_F_NONBLOCK) {
++			pipe_set_nospace(pipe);
+ 			return -EAGAIN;
++		}
+ 		if (signal_pending(current))
+ 			return -ERESTARTSYS;
+ 		pipe_wait_writable(pipe);
+@@ -1645,6 +1647,20 @@ static int splice_lock_pipes(struct pipe_inode_info *ipipe,
+ 	return 0;
  }
  
 +/*
-+ * Wait for reservations if they are all that keeps the ring from shrinking to
-+ * @arg bytes. Returns an error without the pipe lock if the wait fails.
++ * A splice between two pipes stops short or didn't move anything. If that was
++ * because @opipe has no space we leave a mark so that the task that makes space
++ * tells us.
 + */
-+static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
-+			    bool nonblock)
++static ssize_t splice_pipe_stop(struct pipe_inode_info *opipe,
++				unsigned int o_head, unsigned int o_tail,
++				ssize_t ret)
 +{
-+	unsigned int nr_slots = round_pipe_size(arg) >> PAGE_SHIFT;
-+	unsigned int usage;
-+	int ret;
-+
-+	if (!nr_slots || pipe_has_watch_queue(pipe) || nonblock)
-+		return 0;
-+
-+	for (;;) {
-+		usage = pipe_buf_usage(pipe);
-+		/*
-+		 * There is nothing to wait for if the ring is big enough as it
-+		 * is or still too small without the claimed buffers.
-+		 */
-+		if (nr_slots >= usage + pipe->reserved || nr_slots < usage)
-+			return 0;
-+		ret = pipe_wait_unreserved(pipe);
-+		if (ret)
-+			return ret;
-+	}
++	if (pipe_full(o_head, o_tail, opipe->max_usage))
++		pipe_set_nospace(opipe);
++	return ret ?: -EAGAIN;
 +}
 +
- long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
- {
- 	struct pipe_inode_info *pipe;
-@@ -1515,10 +1619,13 @@ long pipe_fcntl(struct file *file, unsigned int cmd, unsigned int arg)
+ /*
+  * Splice contents of ipipe to opipe.
+  */
+@@ -1689,12 +1705,9 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 		 */
+ 		if (pipe_empty(i_head, i_tail) ||
+ 		    pipe_full(o_head, o_tail, opipe->max_usage)) {
+-			/* Already processed some buffers, break */
+-			if (ret)
+-				break;
+-
+-			if (flags & SPLICE_F_NONBLOCK) {
+-				ret = -EAGAIN;
++			/* Already processed some buffers or can't wait, break */
++			if (ret || (flags & SPLICE_F_NONBLOCK)) {
++				ret = splice_pipe_stop(opipe, o_head, o_tail, ret);
+ 				break;
+ 			}
  
- 	switch (cmd) {
- 	case F_SETPIPE_SZ:
-+		ret = pipe_shrink_wait(pipe, arg, file->f_flags & O_NONBLOCK);
-+		if (ret)
-+			return ret;
- 		ret = pipe_set_size(pipe, arg);
- 		break;
- 	case F_GETPIPE_SZ:
--		ret = pipe->max_usage * PAGE_SIZE;
-+		ret = pipe_slots(pipe) * PAGE_SIZE;
- 		break;
- 	default:
- 		ret = -EINVAL;
-diff --git a/fs/pipe.h b/fs/pipe.h
-index 8d400f1d876d..7b158f998c32 100644
---- a/fs/pipe.h
-+++ b/fs/pipe.h
-@@ -17,5 +17,10 @@ static inline bool pipe_is_private(const struct pipe_inode_info *pipe)
- struct pipe_inode_info *alloc_private_pipe_info(void);
- void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
- void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
-+unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr);
-+void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
-+
-+/* The maximum number of slots that a reservation takes. */
-+#define PIPE_HOLD_BUFS		256
- 
- #endif /* _FS_PIPE_H */
-diff --git a/fs/splice.c b/fs/splice.c
-index 47e79831d68b..e11dd0358a12 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -592,7 +592,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		.pos = *ppos,
- 		.u.file = out,
- 	};
--	int nbufs = pipe->max_usage;
-+	int nbufs = READ_ONCE(pipe->max_usage);
- 	struct bio_vec *array;
- 	ssize_t ret;
+@@ -1802,11 +1815,8 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 		 */
+ 		if (pipe_empty(i_head, i_tail) ||
+ 		    pipe_full(o_head, o_tail, opipe->max_usage)) {
+-			if (ret)
+-				break;
+-
+-			if (flags & SPLICE_F_NONBLOCK) {
+-				ret = -EAGAIN;
++			if (ret || (flags & SPLICE_F_NONBLOCK)) {
++				ret = splice_pipe_stop(opipe, o_head, o_tail, ret);
+ 				break;
+ 			}
  
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index a35d8564303a..93400f95f068 100644
+index 93400f95f068..8dd3ccca0c81 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -80,9 +80,11 @@ struct anon_pipe_prealloc {
-  * only changed with atomic bitops.
+@@ -81,10 +81,14 @@ struct anon_pipe_prealloc {
   *
   * PIPE_PSEUDO_EDGETRIGGER: has an EPOLLET consumer, enable per-write wakeups
-+ * PIPE_RESERVE_WAITERS: a resize waits for a reservation to be given back
+  * PIPE_RESERVE_WAITERS: a resize waits for a reservation to be given back
++ * PIPE_NOSPACE: a task was told that there is no space
++ * PIPE_ASYNC_NOSPACE: the same, and the write end wants SIGIO
   */
  enum pipe_flags {
  	PIPE_PSEUDO_EDGETRIGGER,
-+	PIPE_RESERVE_WAITERS,
+ 	PIPE_RESERVE_WAITERS,
++	PIPE_NOSPACE,
++	PIPE_ASYNC_NOSPACE,
  };
- 
- /**
-@@ -92,13 +94,16 @@ enum pipe_flags {
-  *	@wr_wait: writer wait point in case of full pipe
-  *	@pipe_index: the pipe indeces
-  *	@note_loss: The next read() should insert a data-lost message
-- *	@max_usage: The maximum number of slots that may be used in the ring
-+ *	@max_usage: The maximum number of slots that may be used in the ring,
-+ *		    less what is reserved
-  *	@ring_size: total number of buffers (should be a power of 2)
-  *	@nr_accounted: The amount this pipe accounts for in user->pipe_bufs
-  *	@prealloc: per-pipe page preallocation pool
-  *	@readers: number of current readers of this pipe
-  *	@writers: number of current writers of this pipe
-  *	@files: number of struct file referring this pipe (protected by ->i_lock)
-+ *	@reserved: number of free slots that are reserved
-+ *	@wake_pending: wakeups to perform when the pipe is unlocked
-  *	@r_counter: reader counter
-  *	@w_counter: writer counter
-  *	@flags: PIPE_* bits, see enum pipe_flags
-@@ -120,9 +125,11 @@ struct pipe_inode_info {
- 	unsigned int readers;
- 	unsigned int writers;
- 	unsigned int files;
-+	unsigned int reserved;
- 	unsigned int r_counter;
- 	unsigned int w_counter;
- 	unsigned long flags;
-+	u8 wake_pending;
- #ifdef CONFIG_WATCH_QUEUE
- 	bool note_loss;
- #endif
-@@ -241,13 +248,19 @@ static inline bool pipe_is_empty_lockless(const struct pipe_inode_info *pipe)
-  * pipe_is_full_lockless - Check if the pipe is full without the pipe lock
-  * @pipe: the pipe
-  *
-- * See pipe_is_empty_lockless().
-+ * Like pipe_is_empty_lockless(). ->max_usage is loaded first. A task that
-+ * raises it wakes the writers so a pipe that looks full was full or they were
-+ * woken.
-  */
- static inline bool pipe_is_full_lockless(const struct pipe_inode_info *pipe)
- {
--	union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
-+	unsigned int max_usage = READ_ONCE(pipe->max_usage);
-+	union pipe_index idx;
- 
--	return pipe_full(idx.head, idx.tail, READ_ONCE(pipe->max_usage));
-+	/* A lowered ->max_usage comes with the tail of the reads before it. */
-+	smp_rmb();
-+	idx.head_tail = READ_ONCE(pipe->head_tail);
-+	return pipe_full(idx.head, idx.tail, max_usage);
- }
  
  /**
 
