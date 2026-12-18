@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621615;
-	b=Ur3+e3B+c+p97Z2RoqnyQTcDZVdKb6OeE4iyyiIuAFkh/h23OuajomiCUqkg20xr0p4o
-	 wswi7p6uJ++lPKrE4tkckkdxhbSc5i11aZ5b23ndgr5GIZvbccdMfml7E/dE/kd42mdCb
-	 obMpxhY+4mAWb1M1FPXRRcPMIW2BolMmYguM7VYHX4Zz6v13KwupIyugBkI//0+prVWBr
-	 +DhlF2yg0kSEqNigUciJvNgdaT3ULcCMGwtC7iTWnpETmU6uauKvhBhgHP8EFULDNUx/r
-	 wEtH2vru/oS8SnACZRWytijH8S7aAdM/CZtF6xJn96H+U3HlqkPvxcL+BFvusCvHFOw==
+	t=1797621620;
+	b=f57PQrwWoBofvj/GtATewfIpYt/JzuweXWQ9TE2HMD1iUa/OFkb5wAtaRY5hvuSLs9o7
+	 IQfJ9uupOMaZpkflAtWXMr3L9ExE8gZa/n02tQDOlraPeH22bm94pyf5yFmQZxTB7VRJQ
+	 7CVY7TVu4YoDvsbX3Yg1eWeF8tK2Jh9j/m4Cj/iGrNVVdRuQNWdEoFFDi5l5JyXb0LFIi
+	 Trvls5KQBwJtr3HQ2QB92vQGz3BnlgDDdBgAgLZkZsCG+P8qkip4qVxsEXNpBBXIN/J+S
+	 lUmOMQZC6mVp6VROJncQ6VqTNlF9J8hT4l7dEN56+58HQ7qyd/aA6PocSr81hikxkiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621620;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1z8GMHmudZ1mCgDuN7HMhSqOdnc+b2Ec4DdBaOUy7QA=;
-	b=h+E4Kw3JppIirivmAJ+wAfLNmQ+6o6QnzU2zn25750aGW2JytI1JacgbqZ/q15xMYsZp
-	 rYZwMvWfa7r4Xc4SdXNlLrHmkUzPJbhRMkVhItM5ATRS+RaiNuKiQh7y/LSXSf1gA492K
-	 y60hca8jCNB4jUPZMIXe3EENxR8JUwJmNZqIxrzSu2rTSRO2QmtZ3K7WpQUskCheF1GZD
-	 EsVRTWQ6mbHobBitNzuUsu2EnxPyQcpluAzv2WDQJrgcwZCd/h3XJsNWrAspHQM/a7Foj
-	 YXYDycGaYnMy9UfyRPY5ultnQp4GALGmiEXdUIkX2OHRLhI4yVEodWyZdbGQ5+1H9ZQ==
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
+	b=AuRYBHhT1X8rF8YiGuRaaOC8vNXtp3Gew0CMt6Lm+aySX8wx61SBY+5ym9RbG7llVDaB
+	 4X6qxD9rL1jNHY+L9udjG04mzHUrXU0roXysCctVCfKWqr8U1S9TeoVx0fxcCNAAjq9Rd
+	 CnoR2bgUbsgN0L7tHiT3L2RBh70IU/Q5s/GnN+aQ9GKe5nWO0Eqf9cviJMpiHzD6uU8lf
+	 zKmx5al9e/+ETIV5Y4A6c8QtfVJtHmjo4Lr3lydMzHOAEIQsXNFiftG+XWyeZaOCp7wb6
+	 Dula9/dxD4cbPFLDsadFaPmGeWhZG810KGV3y+PcMN8Pbgn2Y0A6nIyYB18SD5lDx6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9l5BIQD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTcIeD5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E45F606A33D;
-	Fri, 18 Dec 2026 19:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27195606A338;
+	Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9l5BIQD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CFE1F000D9;
-	Fri, 18 Dec 2026 19:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTcIeD5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DDF1F000D9;
+	Fri, 18 Dec 2026 19:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621615;
-	bh=1z8GMHmudZ1mCgDuN7HMhSqOdnc+b2Ec4DdBaOUy7QA=;
+	s=k20260515; t=1797621620;
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=c9l5BIQDMj4Ft+h4Mp/WYOkw1miA0YgfAKNVuERVVOz4sPhilYcueoxw4Jy5mMt09
-	 +/O1IkA/i872PvgXSp3odu57suorHCyzoE4szwG20qeYhLX19yS1LWwfiCxk5SJrpA
-	 jfh71hWNZL+qMEH+JhQZBR+fZ5Z/gWv0cg8S91lWxf0MN876KTf6PBXfxkSi138gCw
-	 /B3rvNWj/NylmO0KwJOdglBJUPbHZnAMbC6o3yANvE8h/SQoKPq9UlVS/KmJClnAgh
-	 C3UD1uqO5bwqIaSExG4YjogMamxng646HTlys0KreOoqYkyXz29gYV4KpuBXpvzqNb
-	 tAQSNDYosQbVw==
+	b=VtTcIeD5nhfdCl6q3z1auKr5QiyeSHlwOLLU+ugk0KsLGHIN6FPaizxD8YGIvaicn
+	 mv+LTYfKfchIh2idn842yZPlHI+dqU0CU0UU+mgmVZOE31k988SbepltQufzMl8Cxy
+	 Lto959iqh1H+ok6bR8ULONfD41mNpMZlWSvg55jICDACVgQOO/4f+ykgqFjWJYAAIR
+	 53I53YjKuvl3Tckxx/tJ5x7n+HeUdLlJsPeU3Ndrx8rzfZLCBcPOUqgCXuAKfjfb0b
+	 IlOrXoCrCwNUHM+appWylD/Wd5iJeelBnWEIrEAVuOtyUkbi2A4i0j5fSdtPvbLop3
+	 UZAALF7q1R+qw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:11 +0100
-Subject: [PATCH RFC 13/83] pipe: don't request a full page when less is
- left to copy
+Date: Fri, 18 Dec 2026 20:16:12 +0100
+Subject: [PATCH RFC 14/83] pipe: top up the page pool when a write has
+ waited for space
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-14-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,64 +71,67 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1555; i=brauner@kernel.org;
- h=from:subject:message-id; bh=65lvmLotluxzf4UlSyJKvfvyAHlw9WsCzEo0G6JUC4Q=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYazqQgIYbrz804b2tp35VCOPC9knMjiIGrSm
- US9+HNpGpmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGswAKCRCOsFbVPuyx
- LSO7D/458Hv7YhMa4xfJKMkxF79aVgN5tHBeJm/+czIhpRldAMuxM+9jj9cWwj/PVUpKnV0Zx8K
- JyRKa/9H5qYQT7+BWeGtaUdVmCejxioWpqmU15F7lRjLgILA8DXyRpjQenVix//2KnVRohSkK9C
- vyAxFjSCLlFOxujOpAUeXb9iV3TvQYqYVrNFb4XHzQ6dzKgbV/Vlr6tnacIQcVWAaU4+rN2+lGF
- /ifXgcvrjgZOvNuDWdQj47nar3+ahN1+aILi9l4vKUPOu4XKKY8nNtFxcBE3UDCz+nq64HoNU0u
- UI6LBZq5lcGcQkZsToZHXI1koDFosfQu+YJPXbysYaoi9cDZ2Jy4/+CQX2gLZHPY+SJgwp4MoNq
- YKN56jYmQkgRmLYOSzGktH3oEQzGtdFM1LSWLmERal7qwBv2SgYR11oQlCuez+XVf+LAPdmKqxf
- RDG4Z/g+YuYKznS6SFPSZkKrdudU3kiARcyvJLoKkPlUvCaYgxyC+pbe02rNJvN6CKZAC5xuw4l
- H4LeaodasdEn3t1wX/oV0uROOIWPdHY6g3QE3G9BQ7/Lc//Oi5e+dqDKsgqPwYmKXcrhjdGwOhZ
- MIZBRU4iTsBo45YH1clIAie3aZmc6FRWU0o4mAaJ7vi+ZFAfwIgaSNe5aeH+uX1vMYgOWVfpFAC
- Wlf9YKMmB8dHBMQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=aGNvimc+OP4jVZeWXnT8y+nR8oB7UedHGNpzjnDHuaQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa07XasULLXNq/6Z1KYx6JDmjwJIask70o84
+ 1l8XiyNwVCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtAAKCRCOsFbVPuyx
+ LdCvD/4xYImIyAOksZIwHmf9sWJ51CijkfufyHCfV6dtXYMfk4zGU1R9y02KMlAnKfNfwLB/RWx
+ raVKKEkIrDqSodSF5May+ld/EMM58q8FkSUqPROZKR3gXMCJvldN3+72tkZYAHfvw7iKFRgnSU7
+ aYO6co5a4ykIiGJEVpFeXGooF4sk93zk3MnvvhJdC7+DeUJUUCAlpYdEG8NXxzLLE6QxoCtX3GE
+ TR1+YEi/YMmAnuTSF/ur4IvUGBC1+Ad9YS92sCrtAq+LXkGJFKfjVjxxlJzq7q1w2kIAwZm+E9I
+ G9/GRgjWSU/etPpXAwtSQVjjPGtP9OcCR+lJXUgTdLhEZ8hQYhPwok9fvVzpeFBeFHq6PGYH+Ku
+ tKkEnPo101woAAOeeIEDvjEKfgIorpW6V+LPnCbvAudbZXaOFTTWvHefNBl+uUtkgfQRSvjRWtT
+ jtwDQFevFLkFiTb+FOW2ccm0WyZ4lE1UwWzsJsczwm1K78+GjIirqUIQrlsfN5Gfkzs1t7RchBf
+ 5O5R/iDoKUEPxVoZEdSd2sBjeWWiBG3FikcFk6JpUs1durPSKE9nq9Gg0UX47Ey2Rb9EckHv5nQ
+ d+W25QWccbI+Jhpk9pzz3AQmYX2hRbe04P8QQ238k5KD/75mGAsJq57d4DHBa1hP6zUDAqQUN5P
+ 1rCLwsg0B50XIkw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-anon_pipe_write() requests PAGE_SIZE bytes from copy_page_from_iter()
-when it copies into a new page. If the write has less than that left
-the helper copies what is there and then loops once more for the
-remaining bytes. It maps the page again and calls _copy_from_iter()
-with nothing left to copy. Every write that doesn't end on a page
-boundary does that.
+A write() tops up the page pool of the pipe before it takes the pipe
+lock. But it only does that when it starts. After it has waited for
+space it just takes the pipe lock again. At that point the read() that
+made the space has trimmed the pool to PIPE_PREALLOC_KEEP pages. So a
+write() that is bigger than the pipe allocates all pages but the first
+two of each round with the pipe locked. That's 14 of them when a pipe of
+the default size was emptied.
 
-Only request what is left if that is less than a page. The check for a
-short copy stays as it is.
-
-This gets rid of 50 instructions for a write that doesn't end on a
-page boundary. The min_t() adds 3 instructions for each full page that
-is written.
+Top up the pool after a wait as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/pipe.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index d0903aa16a84..1517cc492381 100644
+index 1517cc492381..ab00d4d822c7 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -543,6 +543,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
- 			struct pipe_buffer *buf;
- 			struct page *page;
-+			size_t len;
- 			int copied;
+@@ -138,12 +138,12 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
+  * lock/unlock cycle. anon_pipe_get_page() drains the pool instead of allocating
+  * under the lock.
+  */
+-static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t total_len)
++static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
+ {
+ 	struct page *pages[PIPE_PREALLOC_MAX] __uninitialized;
+ 	unsigned int want, have, need, n = 0;
  
- 			page = anon_pipe_get_page(pipe);
-@@ -552,7 +553,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
- 				break;
- 			}
- 
--			copied = copy_page_from_iter(page, 0, PAGE_SIZE, from);
-+			len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
-+			copied = copy_page_from_iter(page, 0, len, from);
- 			if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
- 				anon_pipe_put_page(pipe, page);
- 				if (!ret)
+-	want = min_t(unsigned int, DIV_ROUND_UP(total_len, PAGE_SIZE),
++	want = min_t(unsigned int, DIV_ROUND_UP(len, PAGE_SIZE),
+ 		     PIPE_PREALLOC_MAX);
+ 	/* Unlocked read; the pool is refilled under the lock below. */
+ 	have = min_t(unsigned int, READ_ONCE(pipe->prealloc.count), want);
+@@ -606,7 +606,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
+-		mutex_lock(&pipe->mutex);
++		/* The read that made space has trimmed the pool. */
++		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+ 		was_empty = pipe_is_empty(pipe);
+ 		wake_next_writer = true;
+ 	}
 
 -- 
 2.53.0
