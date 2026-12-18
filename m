@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621566;
-	b=TvKhs1AQVIb1oIQyqrcIAn24OqE2Q7CtMbbkZByQcZX+uAIjhlUzSLjzuvX1mP5B8Bdt
-	 KdwWIdNSTU4E+F9OSJq2I4HUxwpUfRuoZ74HCydabqHiGoVj70BKtumx8ZOVjpo+crMPg
-	 bkwIX7ghp8BrHzUV/lUkz46EhzoXnXaGbC98KH/qxAOOHhCuIrilvivc5O65UPbLIsIf7
-	 U7P2xPEp0DP8/xsQ3n5ba1+qL6VJfALJWBf8OYhO7d6W9TsvRpn0GMhKzpeslTHhhubPB
-	 9UXOBEYakNrVl4+ITna2PrTjH6q6EEPC1YcWyVQTI6+m9M1fNGMq08B8GiP57WFbobA==
+	t=1797621571;
+	b=3erzcNbduqNwxD+AsmopkVMJnbcGl6T/9teMXY+XqbL74oPSOVdQqspM3FQkrHW83klw
+	 DIYbZibApwv4kZHYQzw+Xe5PJc+GMnKNCXlkiU2xcm41SHzCUDhzhtfgtyko06Nn6yk3V
+	 nJfbDuaOP5PQyMTgyxLCSQdQoA6Pg7mpYg12o0z4OXueZX1Jo/eGF3uZ+ATyq4sSjiCXy
+	 1+aFW/8Xl2GWAn3rUT2wYV+KrWS/fbUKsh5FNqlAilOfw0QdH3SNufjBadJB8KKgG4lLN
+	 Nv8YRxz/yEjLwGwG2Kwz/nQ6GNpy9E9PrTIQitHNTtnrwLcbRrvmWT3CCCfa3m73EiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621571;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=stKwTAOwzpZscE0+vDKbzjJDxwffaMs4vciVG4jEbq8=;
-	b=RQl4KoeF/G8kRvQSdtadyNSCfZrC3/KVOhf0iyz62lkCh/Cqu3/XjKy7fUMam4rVLOuX
-	 qYutDmZxGyAyUpTKEBjUyyh7Ep1+WwmplhafyvjDzkD7H9e3A/KNGtRb+AhllbrfE+ECb
-	 YOXzvu1w0KNuUNvLlQ+CXJvw0sc7jo/jOlmA0Drygz9jpZDT2RTofTtNMewbXsNX0P3VE
-	 m5YxO+Ovq3grnNmwyihAxT1BFTwbmIM0pjlYFDSJKtW9bX8iVjsSdxUr4VJuoyrgIQDIi
-	 RG6JDL0EahZ7L5+XcMyW2yNrNTesS171H7VT92gbWwVmKgJG8vxmrgHeEJH3ODK032w==
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
+	b=g1xO+05RyDNk8Qh9wmR6rCPv2k/T18hrk51GA3CLNqWK4ewTcajUZFLuQmLj5t+1Bgwy
+	 G3GoC1ii621lrhXnF6++FUu4CRrcxQACzknrl2gysBBC+GepV8r6u2QJVUzjVKlSY//jr
+	 wBUUBpm+iaejoX0B+7RNExCHvhSBu4AsjlixJqLr1oe6dMuNOxaXgPi+dfmOmr5ALckBf
+	 L0vKBmHWXJ1Ybks2xgU17iT/bqObuBAdQmpEIoJzRxUOLoGyYmtZIWLMmSb2UYF7nKKbh
+	 lxt6iJf+cO3VZAz7caFBtuI581CvyU5520MwPx3Xq2ZWjqDYm1AYbz/M1YGQ2vH7nCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Zus6uK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A114606A33D;
-	Fri, 18 Dec 2026 19:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCEA606A32D;
+	Fri, 18 Dec 2026 19:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2Zus6uK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C001F000E8;
-	Fri, 18 Dec 2026 19:19:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A3A1F000D9;
+	Fri, 18 Dec 2026 19:19:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621566;
-	bh=stKwTAOwzpZscE0+vDKbzjJDxwffaMs4vciVG4jEbq8=;
+	s=k20260515; t=1797621571;
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=l2Zus6uK6iBXsvZeBhs9xf6CwbNy9r/9alo2uWM1njAhkVwVRokY39NA9YJ8Eyq3p
-	 fE4T4YzpY6ZKrmNKOfxeIDG9IJSPspV5Tp4DM6il5a6N6E2joPiUtNwEadUsGkP7gQ
-	 8fBxXPinTnHnT/ZJ8TI+m/K6ivKr+uUvRGEGx+MptLOYLHVo1b2/moDnMsr4rOSAc8
-	 QJfbOCn7Iacex54Zby9pHz5rYzbQoC5CzpKPCk0wA8mHXiWJkYNsZNn+PK9ure8i7x
-	 0WCiOF4SO/m9bhMyqSTmDBLYXMja+SNbx/GsNqNBzVtb7arkMu0DkvV5em7zPZDzL2
-	 Cwco3rdeW144w==
+	b=opX23Z0X46dgdiNSb53QkeJCWaEuJoa8+U4Q2zC1jE2pDICN68cHvRDTlU/BhD8mi
+	 qJXGI7pfJN21T+I/vTaU+ymW7jZfRAeO1I1+Vv+rPYqO5V7vMHNNeJIHKWvJcfhsm0
+	 mQbWNzzsIkhE5QVeZr4qTaErybf/XJPe8pCDpKVCaCwt19u4HrEtWQ4dF5YlyoT8oL
+	 OtJnRQP1EkX7wLoL4QdLS21eTjEfEJHBF/tXgzTuRR0sDoSInHRal5Fqhun+BUijO+
+	 8JYKE+3RIMY97XNGiPmx5F42LSTVl/7Y8TCa1lPt+/83+5fN6j39NZuDOQh4eS2Zu1
+	 O3TtXqcdOi+jA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:01 +0100
-Subject: [PATCH RFC 03/83] net/smc: update splice_pending with the socket
- lock held
+Date: Fri, 18 Dec 2026 20:16:02 +0100
+Subject: [PATCH RFC 04/83] net/smc: account for the first chunk if the
+ second fails
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-3-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,86 +71,81 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2684; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Nt3+w5wPTF1OmBVQ4kvQ034C+/YlylAFdEPrftJFbx0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYai3FKQcUZLp8DozhuHn7zASuUqNPt9EjCgA
- MwY3ZukEHiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGogAKCRCOsFbVPuyx
- LSJSEADfsdc2il7tM/GogHIkInMElexrwSITPjzvCc5921e5Glw75WLMk25nF+LKIkzt8xWkcvH
- qb0c3rQwwKjUdvs+CboCHlwZIBTPt3SYOgbT0x5CoDVrXFx+EmjWNuIzttDHzxyBiKzI6pvs56H
- tPFX9o9YUCJsoZ9NkGfpsusLxeHCOCTi3JCZj6plnYtwHtyHe2CCPXJHy/pdL/Krpv9NjXj+IOp
- /oUflp+qLLxnhXuXeqsy9dMwUdfUmDqNwPB9RgxnH67BMMY/c55Ji0P2tkH+8fUDf3D9Pff3HOg
- Qza6OzLzCBudQfTK827Ku6fotailkaSp/5JoHpFIzCwUJ0yagk3NisVDekOKFY1key+54fEGqJC
- BmNdtwvd7vj6VDzK1FOu+9cz47HvOK5kMvoi5cYjy0xoTO0bbvtycx7LIybX/YpfacRfqxe7R+A
- 6KF2sKKIOgu36mLOo4tCvDuEEGNOjopsppqpngQYmhql5LGxs1nXSnfyD4AFgjNbHaov24wYvnN
- 4XAg196Vnpzotw8/UcsX16xPrzvvoeY8n2EpK33tO3QF/OY96eTKBgXmuL1n1qOKn6pESCZKpv7
- ag7bM5Igo8wBmLC/bKjqB0HQ6u3fMB0DcMKc2YeXFAgRVmy53aynCe4H3x+HFOs5/vYX1MYXxaE
- hwaHfKrsVHnXLaQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2484; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=xpatf8yRgxCLm/W2D2NoG8j2FGZq3kRYhj7JIqQLasM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYakBgIsRJmSndHgkFPb8a1AZxS7161SG7+W8
+ Bv3Pqmjz7GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGpAAKCRCOsFbVPuyx
+ LQKJEACK/R7/Xoq76RpASQmIrFKcAbSNRswMboe/kDJT4wNXdov+y4VdbuLp412e+Orks7MLPCF
+ VzR/o9fnX7qJycCXPwGp3eIxyqJc+1tD/rpEiaBCv9TI9xylRlQt7qWcaD6WBUJCL1fRpWRcy4N
+ MX4UwSh93MHBCuN36plf8B2Ama0eJH4p1tONnH0cd96iAi3qDb8+DeXzY9C6KUHitwV0OHAB/+w
+ h28H2osa+CeK3eNtIKNgg1Zi5HF2riOgM2526oreJhwWmLAjs4nNu4+9MP+WNuCINAgrl8LiFPZ
+ gIrM6z7Vw87PZLXuxhrB5isYDUI+AG/U0cBqZOp922f/R+jb5HwztXG2MfISXj0+u7sRhwIUPkW
+ mFKOLzK9Pt0hEtHLsMsaNR9GqMr4P0VBT8peyYZWdPsUSzS7GkcUWHa722JdCxulCJdoY+HyG87
+ U9PUBcoXcnhlaOAQ8xqVguwjkgLxrhatOIyrnX0nyCGdBTsxI5eREZZTHHWcKHkLftiUDIvTS/e
+ QdIk+jJN6wLbI+S9u5G4VIDq5CLGL7Lj9TnMZ2Jh7R88M1VNsx+HuQPahlwgPSKyf5dOUIdFtvg
+ uYTSrQHa5JQ691zDFTj2U6N/uYWMcdT8u22Nv0wlrDsnMVqxUJAsFHLtvrArW3nMqPcAJbYCfTi
+ DmDTzA3xubZSslg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-smc_rx_recvmsg() finds the place where the next splice() from the socket
-starts by adding conn->splice_pending to the consumer cursor. Both are
-read with the socket lock held. splice_pending counts the bytes that
-were spliced into a pipe and that the pipe hasn't released yet and the
-cursor only moves when it does.
+When the data in the receive buffer is wrapped around its end
+smc_rx_recvmsg() reads it in two chunks. If the second chunk fails it
+returns early. read_done counts the first chunk at that point but
+conn->bytes_to_rcv isn't reduced by it.
 
-In smc_rx_pipe_buf_release() we move the cursor with the socket lock
-held but we only subtract from splice_pending after we've dropped the
-lock. A splice() that gets the socket lock in between counts the
-released bytes twice. It starts that many bytes too far into the receive
-buffer and puts the wrong data into the pipe.
+For a splice() the second chunk fails if the pipe only has space for one
+buffer. The first chunk is in the pipe and conn->splice_pending counts
+it so the next read starts behind it. But bytes_to_rcv still counts it
+as well. So the socket has more bytes to read than the peer has sent and
+it hands them out as soon as the reader has taken everything else. These
+are bytes that the peer hasn't written yet. And once more bytes are
+spliced than the receive buffer holds the next splice() starts behind
+its end.
 
-So subtract from splice_pending before we drop the socket lock. A recv()
-that waits for the pipe is still woken after that.
+For a recv() the second chunk fails if the copy faults. Neither
+bytes_to_rcv nor the consumer cursor have moved so the next recv()
+returns the first chunk again.
 
-Note that this can only be triggered with a second pipe. A buffer is
-released with its pipe locked and a splice() into that pipe holds the
-same lock. So only a task that splices from the socket into another pipe
-gets the socket lock in between.
+So if the second chunk fails we account for the first one. We reduce
+bytes_to_rcv by it and for a recv() we also move the consumer cursor. A
+splice() returns right after that and a recv() returns what it has when
+it faults again. This is what commit c0703534b223 ("net/smc: queue the
+copied chunk when smc_tx_sendmsg() faults") did for the send side.
 
 The selftests for splice() from a socket that are added in a later patch
-have a case for this. One task splices 4 MiB from the socket into two
-pipes in turn while another one reads them. Without this patch the
-reader gets wrong data in 6 of 100 runs and in 24 of 24 with a sleep
-after the socket lock is dropped. With this patch it gets the data that
-was sent in 100 runs. This was tested over the SMC loopback device with
+have a case for this. It sends 1 MiB in pieces through a pipe that has
+space for one buffer. Without this patch the splice() behind the end of
+the receive buffer returns 4096 bytes when 33 are left. With this patch
+it returns those 33. This was tested over the SMC loopback device with
 KASAN and lockdep. SMC-R wasn't tested.
 
 Fixes: 9014db202cb7 ("smc: add support for splice()")
+Fixes: 952310ccf2d8 ("smc: receive data from RMBE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- net/smc/smc_rx.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ net/smc/smc_rx.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 63c178c10bf1..4fc91a42f973 100644
+index 4fc91a42f973..55cb224b9058 100644
 --- a/net/smc/smc_rx.c
 +++ b/net/smc/smc_rx.c
-@@ -118,6 +118,7 @@ static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
- 	struct smc_connection *conn = &priv->smc->conn;
- 	struct smc_sock *smc = priv->smc;
- 	struct sock *sk = &smc->sk;
-+	bool wake;
- 
- 	lock_sock(sk);
- 	if (conn->freed) {
-@@ -125,8 +126,14 @@ static void smc_rx_pipe_buf_release(struct pipe_inode_info *pipe,
- 		goto out;
- 	}
- 	smc_rx_update_cons(smc, priv->len);
-+	/*
-+	 * smc_rx_recvmsg() adds splice_pending to the cursor to find where the
-+	 * next splice starts so the two have to change under the same lock
-+	 * hold.
-+	 */
-+	wake = atomic_sub_and_test(priv->len, &conn->splice_pending);
- 	release_sock(sk);
--	if (atomic_sub_and_test(priv->len, &conn->splice_pending))
-+	if (wake)
- 		smc_rx_wake_up(sk);
- out:
- 	kfree(priv);
+@@ -527,6 +527,14 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msghdr *msg,
+ 							smc);
+ 				}
+ 				if (rc < 0) {
++					if (chunk) {
++						/*
++						 * read_done counts the first
++						 * chunk so consume it
++						 */
++						copylen -= chunk_len;
++						break;
++					}
+ 					if (!read_done)
+ 						read_done = -EFAULT;
+ 					goto out;
 
 -- 
 2.53.0
