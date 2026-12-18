@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797541903;
-	b=ssfD8eMZt+/YU2xI3LTVlRXnsuNENm0WN5WNMEG4oDka0AERzC2z5WJmr+vH1VdRwGXt
-	 0BFwRN+n7MJ312/yytE+5eMoCRLkI0eqYaOFzLHVI7eyXqj+KJWQfLszfyk57NFNEgpf+
-	 QLKV+4hem4Y/X3vKSWTlXhPDnYDu+7KLIeg+Zc73W97y3cXaSteZH9038d1hQLp4uKYYw
-	 sdx2SKL5BwRxYGRKXbE59k4+1gcWKH7kto9UK0dKJ/ZERF0GF/zZVDKZhCV6zqddL1c4c
-	 NaEcVnbj13OiugcLs30MwywLu7k/dBvgboe0e13Q4fjZ4xfRb41pq4JTU5HkAgDtQmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541903;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-	b=K7h1qlMImBqqKSPk6f6n0yiH5vJGCe793Vtqk7zE8NtPmn+WfJv2XqNVHmwfzka2rFqG
-	 E5cpGlVqRj42a7Yhvr8nFsufEp6UpYRNfdO4EZqrk+Te/BpobOft4GnqMFu+SNprUZtgx
-	 jUzFFawuTa3y5EqEf11yW01jPlpBkE+cdRUgOCVZvYZuEX9I91ZwDCJ1hC2HWcdKnUsVH
-	 wqcsJwf1dA+e7aomyFvxPQ3fyvratIlgvxVkvgY644DfzYMLU00q9WgPvjXPaFu3svuTn
-	 8Xnn4BPKPmwAA0VUlMXgm714RHwIc20lKRm7V9eIoJy7vJqZyk8in9nJlhPvcYoTKzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797579776;
+	b=ygyKebjBZjZaHqsPYZVx6bfpwGkMYwRCwn0uiXVKa00i3xUVFna4p21TlkCWNl/PjxpY
+	 chIW46otoXqjJyaNJhhwzGAPq4U/677yMVusR8HPWWLaApkVdt95EwrB+cly1NfG6Wkz8
+	 dyAqDLnmxUovFvwRD2nXBNZfRE3NT+2c3hcT3RuLXJqLUh5f8FWN2+Nf+t2MmtxeRxdrG
+	 btRjz5Gl6KAPJlBi2hJbO0Y4p9rs9lHEu+xkAHHBZTRtwSqXdUUIOLTP+7q660JDXZIQv
+	 qugjO4Vd8h9vahSs3zd9iYCD5S7oIZP+MJiudchdi+I6OPzLDL6+VBRruifRXHSthOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579776;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zGbxBMUITFkLKO00dOsLlZkuZOmUmVmPpwAR7IbNhjU=;
+	b=NCMxKUMEpN0p7JhbxveVmbDpnBXeZ75pX/6u0foDiotcHA0XLkaEkNjRMapZiL33FQif
+	 zy4m83rU5YtEvJIfZLktrHQADlNYzEvbgPMpud+45YGy+iY0/gCyrM0MbNAEC4UXYxvc+
+	 bhwiy6cXi+5R6PRHOpGr5S7+ABie46E+28SoLHzu9QGXHGiAR5jpUUI1R2ZbE16+JbVdE
+	 3SXcBzsoLc+DbPoOj6ZcwNAZBb/gIYDqWLpT5dUP1OeCKm4gsBIMxEod3QGKx1DeNzvMX
+	 6naq3C1ydOEZgaFEc4T7UpwPsTYJfCrGDQlcEoTI/Yp+/z47sb9dskIeXq7dR8YD2xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L9DMTQ6C;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DC7606A323
-	for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 21:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DC7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC471606A32D
+	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 07:42:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC471606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pn97U5di
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1574655a12.1
-        for <linux-unionfs@vger.kernel.org>; Thu, 17 Dec 2026 13:11:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797541902; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cFBz9FH281oFrTrYBk2Ke9qAKXl33PZOC3HfDPLciA5quDmDfRB7gPZbvnOUVCeUPb
-         lgNVoPIFkwr7jEZuW6m1RUubHkwYOV5PPQcChA8dNuIc3VWpkmnG4Ab6qgMOuuvZhDvz
-         td89lhUap0qZ3/IRU0qlxjfHf9bGPE2OOPvpAvQHhIRK+xxDaOeaI/UN53zV+7y2Tktt
-         T81y/OyeiX2+XQmZWqKfeyZufyuMXkXgP1D+MBJ8YNTbUdCIdWnW+asMjv3OMgCaozhX
-         KLi9jmpD/3EdBo9ZCqUl6/miv6JQ3QqcbVzGuPb0W7vFHES7p3Vo2yPSA+g2uGmJzXzZ
-         xxfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        fh=WEFY6sj0qffooi2ZkDnDod75fCp7f6ahwKrBSDTv+Tg=;
-        b=R84oYmZfUQwEsKUXOXnfw9It5uODyUx2iK/5DxKH9AAytJUVbdJO44qMWKSHaJG9NT
-         sWRsJhWR1MK+zpzAUfFOGKIeLRZg0aoiFeDLj4B2OYGd46hsnBWqLbQ+BGF/FhVKrEZL
-         SIIVXRGPzBk+k7q25/FQ3f+8f+x610HJrmlct9dZn0puoXzJoHEBsmU2un2cegA8qfe7
-         fVvS2KDEjXzxUG4rW+IHdrpFtwb64C1H5zoK2elUahecpjQPIBByher/j58OGzXt/edY
-         Bto26v6sz6ApF13H07CwYqqgz4vHREMdQ6paF/ytNCxSp8To/4CCAHrWQDwfSACBUHyi
-         QJXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797541902; x=1798146702; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=pn97U5dieSP6SyvgpIiPsRYBHbvW16oLo4IPhnIVic19aWh9JpZ9HO2z2wpHpI4T5g
-         TnpD/gaI1+QUiLXAG1hOI8u1mZpnEFwA0ZKITnsiaK8ECp3I+oqDNrlkogCrsmxCO8gw
-         O/d394rVdw3obpwCH3V7TfvObNYQ2xutchm5BQSegHuavFq3IL6IvlROarzVuK7SGQLF
-         c6BIwEGp9CbuMKJE6sdPrhmcPTlOlJLyaDvsoJ6Ft3RUws4EwpjIA63Oi4SpEfW9NM/7
-         sm+DzsptDJmK2HnHGhUxWiaKcWrN8DgQi4jLXg3BKpCDhsQiVy8SeXcSdUbl0odhGhMR
-         B5vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797541902; x=1798146702;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jd2+AG+wgrYYfGdFihtqFExlWwbbM614fwjhufr2CmI=;
-        b=vuNJoGbwlM+TKOqQ0O2jrd3PV3uqFrRQGH9ajQEIeouTI0cPiltC9xKJiSBlzQCRL3
-         Sv+KlKRSPjgZtLc3Ihblx8dE6G4BqZxYEWEIOM3qz6TQUvhYdKNBPu/Gnk1kicVGE4MO
-         FWPSFc+xR313+C6UhryRxIsHf2MTlSP+EKC6/RFQbuXqYC+D299yqMGmEiOe+8Z1IJSa
-         qYwF0I1+R9beOQzFdgRdGImRaPWAuRIVSWUsqmGha+BQYaKM/HfhT6fa/TMdPaOe5XPP
-         Ko381Ub7O856KCBFGj52bkEBN3WfEurFabSV8ksnDqEbu92thabB6EDlnIqqBdntNxpL
-         e1kw==
-X-Forwarded-Encrypted: i=1; AL+hErEknktgnfax10NrCPz0I3zUCuiUuvFGSmgY4Ms4jMHvIjhDv+QEsjVH/6LaP4avHD2UgGNYVYOxtcKwUE3y@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlyACUH1E7adNPITGlZ83AnsYEHr2HupE2EnfelHNoZFAZk+s/
-	AXOuvsGoz7xiWda1cHK56YL/u2f18eLv7qErMU+IUKLRm5+D83fYRfDafccVSbFx2cLMzNk4yx2
-	GNKdFTFK/wf1zG4ectSirxPJ+h6ACtcM=
-X-Gm-Gg: AZFdTZfXJn9AwJ7+tMHX3UyjcB3vdozetQMWezZfipciIPoVVVdfBUAwOR0L6TzJi2n
-	DUc8j6WswM9UO4piPWXmh/4XlHTAvK8JpInjx95kca/IKZp2lbCLBuF3HpRTH3/9MpX/faUJAMn
-	MDjh7HdKvf0B6SCd5HjF9XqFc7DXYQbQ1hMFR+17OTf4yF3Dv4uOBMp3LOc2hNqH0KYoNZ9hQf8
-	Ldvj4HBByJgCzsGtq6eWQgH27fvVyfh4xkQgWIHrFz+7l5KOL0y7TRMQwPdQMvKFi5eMcjPMbTy
-	x0glIl5oqLTonUGY28VdhDOn5tCw3dvRGZv3+RiOCfdUhv/erw+P9TFfukScrrJGCvBcQFe6jsg
-	pc46vaE5l/qAsftwExOre1S+RYaekhDA2b9+YCeIlaS+5ZGKWwQRDBxnLw8+AoLosJG718AVCGi
-	ApKXq95Ru3WusXR8Y=
-X-Received: by 2002:a05:6402:c51f:20b0:6c7:721b:9d72 with SMTP id
- 4fb4d7f45d1cf-6cb349b838amr1477549a12.19.1797541901485; Thu, 17 Dec 2026
- 13:11:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L9DMTQ6C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=zG
+	bxBMUITFkLKO00dOsLlZkuZOmUmVmPpwAR7IbNhjU=; b=L9DMTQ6CLoCb5JX3uh
+	v9oKE0p49KcR/7pIxbhgs1JXq3FIjnLE/5A1rveAeTvlG3APbsetJvu2D9hNiOLO
+	6XI4gh1Kzv82rwVGs5RwcVgLNRW6BZ/Fv1jtz6KXcuZY/rtzCAjoKng2z8wvtJPw
+	Rsck53Pm0G9rUnYOhP59NM52Q=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f7Pv4yRrx48rPA--.42085S2;
+	Fri, 18 Dec 2026 15:42:40 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: linux-unionfs@vger.kernel.org
+Cc: miklos@szeredi.hu,
+	amir73il@gmail.com
+Subject: [PATCH] ovl: enforce immutable on existing writers
+Date: Fri, 18 Dec 2026 07:42:39 +0000
+Message-Id: <20261218074239.141064-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,116 +59,272 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-6-38df60ef4bec@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 17 Dec 2026 22:11:28 +0100
-X-Gm-Features: Aa3M54owFACQq7OEZMQnXVzNWhTcKqoE5oh5t1H0WOc2vZ53Y74-a-dTqx-uT08
-Message-ID: <CAOQ4uxjOsu1PbvQO=Xn9fLNa8P0cJWjckxg6mV1i_DHio0hR7Q@mail.gmail.com>
-Subject: Re: [PATCH v8 6/9] ovl: keep i_nlink above zero while the file has a name
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f7Pv4yRrx48rPA--.42085S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WF15ur1fWry8ZF43GF4Durg_yoW3urW7pF
+	Waya4Yqrs5JasFgF1ftF4qv3WY93Z7JF4UZryUW34Fv3Wagr1ayFZ7KFyayF45JrWkGrW2
+	qFW5KryUCr45ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UCsjbUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hAZJ2sk4-DaTgAA3U
 
-On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> An overlay inode can have a link count of zero while its upper inode stil=
-l
-> has a name.  Two ways were reproduced:
+ovl: enforce immutable on existing writers
 
-How was #1 reproduced? changes to upper fs while overlayfs is mounted?
-In that case please see my suggestion about ovl_warn_tampered()
+OverlayFS stores immutable state in the overlay inode while leaving the
+upper inode mutable. Writes through an already-open overlay file are
+dispatched to the backing file, and shared writable mappings use backing
+VMA operations. After FS_IMMUTABLE_FL is set, these paths can still modify
+the file through a descriptor or mapping acquired earlier.
 
->
->  1. i_nlink is lower than that of the upper inode, and an unlink finds no
->     other hashed alias, so ovl_drop_nlink() lets it reach zero.
->  2. A fuse lower reports a link count of zero, and copy up keeps that.
->
-> So far such an inode is evicted with its last dentry, but a modified inod=
-e
-> is about to stay in memory until a sync.  Until then a read-only remount
-> would fail with EBUSY, and link() with ENOENT.
->
-> In the first case a watch gets IN_DELETE_SELF too early.  With the count
-> kept at one, it may not get that event at all.
->
-> Fix by keeping the last link while a non-indexed upper inode has one, and
-> by setting a link count of zero to one at copy up.
->
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  fs/overlayfs/dir.c  | 9 +++++++--
->  fs/overlayfs/util.c | 4 ++++
->  2 files changed, 11 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
-> index 8fec18dc5fc75..f1c23dda2f06d 100644
-> --- a/fs/overlayfs/dir.c
-> +++ b/fs/overlayfs/dir.c
-> @@ -926,7 +926,9 @@ static bool ovl_pure_upper(struct dentry *dentry)
->  static void ovl_drop_nlink(struct dentry *dentry)
->  {
->         struct inode *inode =3D d_inode(dentry);
-> +       struct inode *upper =3D ovl_inode_upper(inode);
->         struct dentry *alias;
-> +       bool linked;
->
->         /* Try to find another, hashed alias */
->         spin_lock(&inode->i_lock);
-> @@ -939,9 +941,12 @@ static void ovl_drop_nlink(struct dentry *dentry)
->         /*
->          * Changes to underlying layers may cause i_nlink to lose sync wi=
-th
->          * reality.  In this case prevent the link count from going to ze=
-ro
-> -        * prematurely.
-> +        * prematurely.  The remaining name may not be cached, so ask the=
- upper
-> +        * inode as well, unless one of its links is the index.
->          */
-> -       if (inode->i_nlink > !!alias)
-> +       linked =3D alias ||
-> +                (upper && upper->i_nlink && !ovl_test_flag(OVL_INDEX, in=
-ode));
-> +       if (inode->i_nlink > linked)
->                 drop_nlink(inode);
->  }
->
-> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-> index da704878293c6..735707768a65a 100644
-> --- a/fs/overlayfs/util.c
-> +++ b/fs/overlayfs/util.c
-> @@ -595,6 +595,10 @@ void ovl_inode_update(struct inode *inode, struct de=
-ntry *upperdentry)
->
->         WARN_ON(OVL_I(inode)->__upperdentry);
->
-> +       /* A fuse lower can report no links, but the upper inode has one =
-*/
-> +       if (!inode->i_nlink)
-> +               set_nlink(inode, 1);
-> +
+Check the overlay inode flag in write and splice paths. Wrap writable shared
+mapping callbacks so page_mkwrite and pfn_mkwrite reject writes while the
+virtual immutable flag is set. Drain outstanding writes and unmap existing
+writable PTEs when setting the flag.
 
-Not very happy about dealing gracefully with bas fs which
-vfs treats with WARN_ON(inode->i_nlink =3D=3D 0).
+Fixes: 096a218a588d ("ovl: consistent behavior for immutable/append-only inodes")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: Full x86_64 QEMU baseline/candidate kernels with ext4 upper and
+    tmpfs lower; unprivileged open-before-immutable pwrite, splice, and
+    shared-mapping tests; ext4 control; scripts/checkpatch.pl --no-tree
+    --strict (one documented warning for the mutable per-VMA
+    vm_operations_struct copy).
+Related prior art: the 2019 generic immutable/open-fd discussion
+    and October 2026 backing-file discussion are described in the Gist; this
+    report tests the OverlayFS virtual-flag path.
+Reproduction material: https://gist.github.com/shaos26/c5adc37c5e16f0fc1ff900b2ae4a194e
 
-I would feel much better if we could say this is out of scope, but in any
-case, fixing this in ovl_inode_update() covers only an inode that is
-already cached when it is copied up.  A fresh lookup still gets the zero fr=
-om
-the lower in ovl_get_inode(), and ovl_get_nlink() does not treat 0 like 1,
-so it looks for an nlink xattr that a non-indexed file does not have and
-warns on every lookup.
+fs/overlayfs/file.c  | 117 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/overlayfs/inode.c | 23 +++++++++-
+ 2 files changed, 137 insertions(+), 3 deletions(-)
 
-so if you feel that this must be fixed, how about:
-use max(realinode->i_nlink, 1) for a non-dir in ovl_get_inode(),
-and goto fail in ovl_get_nlink() for nlink <=3D 1?
+diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+index 7433220d4ad6c..e651602343e48 100644
+--- a/fs/overlayfs/file.c
++++ b/fs/overlayfs/file.c
+@@ -13,6 +13,8 @@
+ #include <linux/security.h>
+ #include <linux/fs.h>
+ #include <linux/backing-file.h>
++#include <linux/mm.h>
++#include <linux/refcount.h>
+ #include "overlayfs.h"
+ 
+ static char ovl_whatisit(struct inode *inode, struct inode *realinode)
+@@ -94,6 +96,80 @@ struct ovl_file {
+ 	struct file *upperfile;
+ };
+ 
++struct ovl_vm_ops {
++	/* Per-VMA copy so page_mkwrite can enforce overlay inode flags. */
++	struct vm_operations_struct vm_ops;
++	const struct vm_operations_struct *real_vm_ops;
++	refcount_t refcount;
++};
++
++static void ovl_vm_open(struct vm_area_struct *vma)
++{
++	struct ovl_vm_ops *ops =
++		container_of(vma->vm_ops, struct ovl_vm_ops, vm_ops);
++
++	refcount_inc(&ops->refcount);
++	if (ops->real_vm_ops && ops->real_vm_ops->open)
++		ops->real_vm_ops->open(vma);
++}
++
++static void ovl_vm_close(struct vm_area_struct *vma)
++{
++	struct ovl_vm_ops *ops =
++		container_of(vma->vm_ops, struct ovl_vm_ops, vm_ops);
++
++	if (ops->real_vm_ops && ops->real_vm_ops->close)
++		ops->real_vm_ops->close(vma);
++	if (refcount_dec_and_test(&ops->refcount)) {
++		vma->vm_ops = ops->real_vm_ops;
++		kfree(ops);
++	}
++}
++
++static vm_fault_t ovl_vm_page_mkwrite(struct vm_fault *vmf)
++{
++	struct ovl_vm_ops *ops =
++		container_of(vmf->vma->vm_ops, struct ovl_vm_ops, vm_ops);
++	const struct inode *inode = file_user_inode(vmf->vma->vm_file);
++
++	if (IS_IMMUTABLE(inode))
++		return VM_FAULT_SIGBUS;
++
++	if (ops->real_vm_ops && ops->real_vm_ops->page_mkwrite)
++		return ops->real_vm_ops->page_mkwrite(vmf);
++
++	return filemap_page_mkwrite(vmf);
++}
++
++static vm_fault_t ovl_vm_pfn_mkwrite(struct vm_fault *vmf)
++{
++	struct ovl_vm_ops *ops =
++		container_of(vmf->vma->vm_ops, struct ovl_vm_ops, vm_ops);
++	const struct inode *inode = file_user_inode(vmf->vma->vm_file);
++
++	if (IS_IMMUTABLE(inode))
++		return VM_FAULT_SIGBUS;
++
++	if (ops->real_vm_ops && ops->real_vm_ops->pfn_mkwrite)
++		return ops->real_vm_ops->pfn_mkwrite(vmf);
++
++	return 0;
++}
++
++static void ovl_wrap_vm_ops(struct vm_area_struct *vma,
++			    struct ovl_vm_ops *ops)
++{
++	ops->real_vm_ops = vma->vm_ops;
++	if (vma->vm_ops)
++		ops->vm_ops = *vma->vm_ops;
++	ops->vm_ops.open = ovl_vm_open;
++	ops->vm_ops.close = ovl_vm_close;
++	ops->vm_ops.page_mkwrite = ovl_vm_page_mkwrite;
++	ops->vm_ops.pfn_mkwrite = ovl_vm_pfn_mkwrite;
++	refcount_set(&ops->refcount, 1);
++	vma->vm_ops = &ops->vm_ops;
++}
++
+ struct ovl_file *ovl_file_alloc(struct file *realfile)
+ {
+ 	struct ovl_file *of = kzalloc_obj(struct ovl_file);
+@@ -287,6 +363,14 @@ static void ovl_file_modified(struct file *file)
+ 	ovl_copyattr(file_inode(file));
+ }
+ 
++static int ovl_fileattr_check_write(struct inode *inode)
++{
++	if (IS_IMMUTABLE(inode))
++		return -EPERM;
++
++	return 0;
++}
++
+ static void ovl_file_end_write(struct kiocb *iocb, ssize_t ret)
+ {
+ 	ovl_file_modified(iocb->ki_filp);
+@@ -356,6 +440,10 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+ 		return 0;
+ 
+ 	inode_lock(inode);
++	ret = ovl_fileattr_check_write(inode);
++	if (ret)
++		goto out_unlock;
++
+ 	/* Update mode */
+ 	ovl_copyattr(inode);
+ 
+@@ -420,6 +508,10 @@ static ssize_t ovl_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 	struct kiocb iocb;
+ 
+ 	inode_lock(inode);
++	ret = ovl_fileattr_check_write(inode);
++	if (ret)
++		goto out_unlock;
++
+ 	/* Update mode */
+ 	ovl_copyattr(inode);
+ 
+@@ -468,12 +560,33 @@ static int ovl_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ static int ovl_mmap(struct file *file, struct vm_area_struct *vma)
+ {
+ 	struct ovl_file *of = file->private_data;
++	struct inode *inode = file_inode(file);
++	struct ovl_vm_ops *ops = NULL;
++	bool writable = (vma->vm_flags & (VM_SHARED | VM_MAYWRITE)) ==
++			(VM_SHARED | VM_MAYWRITE);
++	int err;
+ 	struct backing_file_ctx ctx = {
+-		.cred = ovl_creds(file_inode(file)->i_sb),
++		.cred = ovl_creds(inode->i_sb),
+ 		.accessed = ovl_file_accessed,
+ 	};
+ 
+-	return backing_file_mmap(of->realfile, vma, &ctx);
++	/* Allocate before the backing filesystem installs VMA operations. */
++	if (writable) {
++		ops = kzalloc_obj(struct ovl_vm_ops);
++		if (!ops)
++			return -ENOMEM;
++	}
++
++	err = backing_file_mmap(of->realfile, vma, &ctx);
++	if (err) {
++		kfree(ops);
++		return err;
++	}
++
++	if (writable)
++		ovl_wrap_vm_ops(vma, ops);
++
++	return 0;
+ }
+ 
+ static long ovl_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index f1c6df39d0ae4..61f6934972b21 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -5,6 +5,8 @@
+  */
+ 
+ #include <linux/fs.h>
++#include <linux/mm.h>
++#include <linux/pagemap.h>
+ #include <linux/slab.h>
+ #include <linux/cred.h>
+ #include <linux/xattr.h>
+@@ -655,7 +657,10 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 	struct path upperpath;
++	struct inode *upperinode;
+ 	unsigned int flags;
++	bool protect = false;
++	bool protattr_set = false;
+ 	int err;
+ 
+ 	/*
+@@ -669,12 +674,22 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
+ 	err = ovl_copy_up(dentry);
+ 	if (!err) {
+ 		ovl_path_real(dentry, &upperpath);
++		upperinode = d_inode(upperpath.dentry);
+ 
+ 		err = ovl_want_write(dentry);
+ 		if (err)
+ 			goto out;
+ 
+ 		with_ovl_creds(inode->i_sb) {
++			protect = S_ISREG(inode->i_mode) &&
++				  (fa->flags & FS_IMMUTABLE_FL) &&
++				  !(inode->i_flags & S_IMMUTABLE);
++			if (protect) {
++				/* Drain and write back before adding immutable. */
++				inode_dio_wait(upperinode);
++				err = filemap_write_and_wait(upperinode->i_mapping);
++			}
++
+ 			/*
+ 			 * Store immutable/append-only flags in xattr and clear them
+ 			 * in upper fileattr (in case they were set by older kernel)
+@@ -682,9 +697,15 @@ int ovl_fileattr_set(const struct mnt_idmap *idmap,
+ 			 * "ovl-immutable" hardlinks could be copied up.
+ 			 * Clear xattr when flags are cleared.
+ 			 */
+-			err = ovl_set_protattr(inode, upperpath.dentry, fa);
++			if (!err) {
++				err = ovl_set_protattr(inode, upperpath.dentry, fa);
++				protattr_set = !err;
++			}
+ 			if (!err)
+ 				err = ovl_real_fileattr_set(&upperpath, fa);
++			/* Revoke writable PTEs established before the flag change. */
++			if (protect && protattr_set)
++				unmap_mapping_range(upperinode->i_mapping, 0, 0, 0);
+ 		}
+ 		ovl_drop_write(dentry);
 
-Thanks,
-Amir.
