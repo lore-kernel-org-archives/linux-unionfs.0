@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621606;
-	b=YgFsotQbt9FMYV/DmeGAZNapxsxdBQ47I93d1gQ5TeQUDcfdc1uk7oaaTb/5bGSZibWT
-	 HXTWSXyulRtRLCga3ZhScWSACJ8l8TqjaCPtnmCzzjP/KMvJdV4tk6GEvKBNzKtsL52iw
-	 fy4hFQzHM7Y+ER/Z3Jykebxdc7P2oYz5022aTd/pSiogO8/Pth0SflJ92JesHhPzZgPxZ
-	 jpmjdBizMtFSMlZnc1aj5hICBnyifDTeir5e3I3k1Bfm1jxhjNjVyZL1vayVZhLNqVchs
-	 m6O1IDtbk4qmCmVIkoad3B9n046m/x0FK+tn30135Qi68rVExTMFt2ykIDGykrQIdYg==
+	t=1797621615;
+	b=Ur3+e3B+c+p97Z2RoqnyQTcDZVdKb6OeE4iyyiIuAFkh/h23OuajomiCUqkg20xr0p4o
+	 wswi7p6uJ++lPKrE4tkckkdxhbSc5i11aZ5b23ndgr5GIZvbccdMfml7E/dE/kd42mdCb
+	 obMpxhY+4mAWb1M1FPXRRcPMIW2BolMmYguM7VYHX4Zz6v13KwupIyugBkI//0+prVWBr
+	 +DhlF2yg0kSEqNigUciJvNgdaT3ULcCMGwtC7iTWnpETmU6uauKvhBhgHP8EFULDNUx/r
+	 wEtH2vru/oS8SnACZRWytijH8S7aAdM/CZtF6xJn96H+U3HlqkPvxcL+BFvusCvHFOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621615;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Z7D/kBs5obctzmXpYbykLFAc+4a0HFCwyQJVE2tD1xA=;
-	b=jl5ViYcdoSQ1S7nt5Zl56aydQPJk4K1WfVdPtilQzAb20+KknckMqCafbfcNzWPh/FX6
-	 Y4WdCPSBriaFX3rHdjnccpCvlmDw2G10WJh0/OWjW1HNrdUNgq5hl5IasH4fHk0kFiIFh
-	 TC+p6fJ1R7tnm0rw/F5vuMdDvtE0Wy+KIN+WrdR8iHxynaqFaI4BDfBqdlLAjlh/UuV3R
-	 JkRUhcKdBnMCutC0Xt+VXbC/uQPnXH3RvOqQA5WZPpEjr+jHcj5dLGnPmzIDC1RmGkaIi
-	 CWRFdxDKWJ3mLo9d3vYWdgNbDoH8vzL2obOqEzO+JpC4pfENNuqvpo1lMTZjOo0CaTQ==
+	bh=1z8GMHmudZ1mCgDuN7HMhSqOdnc+b2Ec4DdBaOUy7QA=;
+	b=h+E4Kw3JppIirivmAJ+wAfLNmQ+6o6QnzU2zn25750aGW2JytI1JacgbqZ/q15xMYsZp
+	 rYZwMvWfa7r4Xc4SdXNlLrHmkUzPJbhRMkVhItM5ATRS+RaiNuKiQh7y/LSXSf1gA492K
+	 y60hca8jCNB4jUPZMIXe3EENxR8JUwJmNZqIxrzSu2rTSRO2QmtZ3K7WpQUskCheF1GZD
+	 EsVRTWQ6mbHobBitNzuUsu2EnxPyQcpluAzv2WDQJrgcwZCd/h3XJsNWrAspHQM/a7Foj
+	 YXYDycGaYnMy9UfyRPY5ultnQp4GALGmiEXdUIkX2OHRLhI4yVEodWyZdbGQ5+1H9ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWWaqjOG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9l5BIQD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BED606A6BD;
-	Fri, 18 Dec 2026 19:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E45F606A33D;
+	Fri, 18 Dec 2026 19:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWWaqjOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A01B1F000D9;
-	Fri, 18 Dec 2026 19:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9l5BIQD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CFE1F000D9;
+	Fri, 18 Dec 2026 19:20:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621605;
-	bh=Z7D/kBs5obctzmXpYbykLFAc+4a0HFCwyQJVE2tD1xA=;
+	s=k20260515; t=1797621615;
+	bh=1z8GMHmudZ1mCgDuN7HMhSqOdnc+b2Ec4DdBaOUy7QA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=KWWaqjOG+a/2I6FebSK6FWQMdS9B/KOb94FQDTudTCmOysF+Y76stw66I3uHmrfxP
-	 NoRySRFcUaEEdBJwNX7aZnxHY9OA/xS8bljTdHBd71bpQffiYWVAyvPWdjGuIFIIjQ
-	 QZMTBiKvRqu1BKLyr4bMQd5dcyyaO0LDQJm042vr88b7S/qdNqksdck10DUeeL5gJr
-	 /T00Zp8QZysoV22DN3GDvkQBWsTY+fZW+lOSLRGNofOgprcUFVoGWxz4vBWswtuvt4
-	 Xqsfj12+aKUX6PdJ3A/e5600jT3Dky1LIkLRJSusaO2jS2oO9Oq4MjGgM/jLf9evpt
-	 RvaAByQkkp/aA==
+	b=c9l5BIQDMj4Ft+h4Mp/WYOkw1miA0YgfAKNVuERVVOz4sPhilYcueoxw4Jy5mMt09
+	 +/O1IkA/i872PvgXSp3odu57suorHCyzoE4szwG20qeYhLX19yS1LWwfiCxk5SJrpA
+	 jfh71hWNZL+qMEH+JhQZBR+fZ5Z/gWv0cg8S91lWxf0MN876KTf6PBXfxkSi138gCw
+	 /B3rvNWj/NylmO0KwJOdglBJUPbHZnAMbC6o3yANvE8h/SQoKPq9UlVS/KmJClnAgh
+	 C3UD1uqO5bwqIaSExG4YjogMamxng646HTlys0KreOoqYkyXz29gYV4KpuBXpvzqNb
+	 tAQSNDYosQbVw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:09 +0100
-Subject: [PATCH RFC 11/83] splice: use splice_from_pipe_next() in
- splice_to_socket()
+Date: Fri, 18 Dec 2026 20:16:11 +0100
+Subject: [PATCH RFC 13/83] pipe: don't request a full page when less is
+ left to copy
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-11-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-13-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,143 +71,64 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3442; i=brauner@kernel.org;
- h=from:subject:message-id; bh=5f48E+qz3LViV5HBObBq8MlmcACAnyu5A7+svQXcczM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYavpVcpFJoV6BN8x8HgMNE9lhQj+z9odePM8
- OrzYy4uE2GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGrwAKCRCOsFbVPuyx
- LX7eD/0czWD28H6zAarUIjPoCrEOPSpXRSTkhfC6WzuR0pTGrdd9lTuL+/lFw0n1hM6vJ361p22
- vIxzyjNb1jLJMbqXekaOtYau47EWGfgVQaSBY/eGEGxo+R1Fw9Pe2KzH40vO2RECWyE9SbogoE9
- YpGttk/jL/TuTqIfnBkPd3B8rl0u4edVUgIZBYp84X9WbFJRxFHl67lxmlcUuh035CC5BsGD0ad
- Di2QTfXjuN6vhFbtyPhojsx7rVfGe0IAUJnQ0LFVWvfH+aRrBLafwHo7+wqaK7KnCsPCVu+StTZ
- l7Y5lwWie6kEqcFxYGUaAyBWyZT6Il2JyGCP8S8Yq3J8DnT7HjKSgoGs0aQ8l9McbLxIngcm17p
- NC2RNFZTCiQPFiUta3wnfpE3W84ILGHDZGmUkeGyCLpMONKV6MDXP3Vq2k2JKrVLkbqvQPmVq3x
- CuesQqnyjM0/yTyrYZh18WQJPXogFVWqECNMWQvsLFLDFKrnLqScv9QTw+XrJo35myd5xY7d4OP
- lgfmXbO2CmStVSEZJvh+cNvobWufhe7nHEfewnDwubWSHg0UJkbz0uuJQK0UloLw6E6zfmJUniP
- MmKj75FvA/kSJNJ2uHOHlhG16YNA26IZPmJHV7Y2E+f95fhWervb/ZQQyzRcqHNNY3YoqnAarXj
- Ih0GAjNnRB8UJnw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1555; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=65lvmLotluxzf4UlSyJKvfvyAHlw9WsCzEo0G6JUC4Q=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYazqQgIYbrz804b2tp35VCOPC9knMjiIGrSm
+ US9+HNpGpmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGswAKCRCOsFbVPuyx
+ LSO7D/458Hv7YhMa4xfJKMkxF79aVgN5tHBeJm/+czIhpRldAMuxM+9jj9cWwj/PVUpKnV0Zx8K
+ JyRKa/9H5qYQT7+BWeGtaUdVmCejxioWpqmU15F7lRjLgILA8DXyRpjQenVix//2KnVRohSkK9C
+ vyAxFjSCLlFOxujOpAUeXb9iV3TvQYqYVrNFb4XHzQ6dzKgbV/Vlr6tnacIQcVWAaU4+rN2+lGF
+ /ifXgcvrjgZOvNuDWdQj47nar3+ahN1+aILi9l4vKUPOu4XKKY8nNtFxcBE3UDCz+nq64HoNU0u
+ UI6LBZq5lcGcQkZsToZHXI1koDFosfQu+YJPXbysYaoi9cDZ2Jy4/+CQX2gLZHPY+SJgwp4MoNq
+ YKN56jYmQkgRmLYOSzGktH3oEQzGtdFM1LSWLmERal7qwBv2SgYR11oQlCuez+XVf+LAPdmKqxf
+ RDG4Z/g+YuYKznS6SFPSZkKrdudU3kiARcyvJLoKkPlUvCaYgxyC+pbe02rNJvN6CKZAC5xuw4l
+ H4LeaodasdEn3t1wX/oV0uROOIWPdHY6g3QE3G9BQ7/Lc//Oi5e+dqDKsgqPwYmKXcrhjdGwOhZ
+ MIZBRU4iTsBo45YH1clIAie3aZmc6FRWU0o4mAaJ7vi+ZFAfwIgaSNe5aeH+uX1vMYgOWVfpFAC
+ Wlf9YKMmB8dHBMQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-splice_to_socket() has its own copy of the loop that waits for data in
-the pipe. Both check the same things in the same order: a signal,
-whether the pipe still has writers, whether something was spliced
-already, SPLICE_F_NONBLOCK and whether the writers need to be woken. So
-let splice_to_socket() call splice_from_pipe_next() and keep its state
-in a struct splice_desc like iter_file_splice_write() does. Later
-patches change how a splice waits for data and where it ends. This way
-we only have to do that in one place.
+anon_pipe_write() requests PAGE_SIZE bytes from copy_page_from_iter()
+when it copies into a new page. If the write has less than that left
+the helper copies what is there and then loops once more for the
+remaining bytes. It maps the page again and calls _copy_from_iter()
+with nothing left to copy. Every write that doesn't end on a page
+boundary does that.
 
-Note that splice_from_pipe_next() releases a buffer at the tail that has
-no data in it while splice_to_socket() skipped it. Nothing puts such a
-buffer into a pipe anymore. If a pipe held nothing else
-splice_to_socket() returned -ERESTARTSYS without a signal pending.
+Only request what is left if that is less than a page. The check for a
+short copy stays as it is.
+
+This gets rid of 50 instructions for a write that doesn't end on a
+page boundary. The min_t() adds 3 instructions for each full page that
+is written.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 57 +++++++++++++++------------------------------------------
- 1 file changed, 15 insertions(+), 42 deletions(-)
+ fs/pipe.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 23cee9545e28..fd21231193f1 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -722,51 +722,26 @@ EXPORT_SYMBOL(iter_file_splice_write);
- ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 			 loff_t *ppos, size_t len, unsigned int flags)
- {
-+	struct splice_desc sd = {
-+		.total_len = len,
-+		.flags = flags,
-+	};
- 	struct socket *sock = sock_from_file(out);
- 	struct bio_vec bvec[16];
- 	struct msghdr msg = {};
- 	ssize_t ret = 0;
--	size_t spliced = 0;
--	bool need_wakeup = false;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index d0903aa16a84..1517cc492381 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -543,6 +543,7 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 		if (!pipe_full(head, pipe->tail, pipe->max_usage)) {
+ 			struct pipe_buffer *buf;
+ 			struct page *page;
++			size_t len;
+ 			int copied;
  
- 	pipe_lock(pipe);
+ 			page = anon_pipe_get_page(pipe);
+@@ -552,7 +553,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 				break;
+ 			}
  
--	while (len > 0) {
-+	splice_from_pipe_begin(&sd);
-+	while (sd.total_len) {
- 		unsigned int head, tail, bc = 0;
--		size_t remain = len;
-+		size_t remain = sd.total_len;
- 
--		/*
--		 * Check for signal early to make process killable when there
--		 * are always buffers available
--		 */
--		ret = -ERESTARTSYS;
--		if (signal_pending(current))
-+		ret = splice_from_pipe_next(pipe, &sd);
-+		if (ret <= 0)
- 			break;
- 
--		while (pipe_is_empty(pipe)) {
--			ret = 0;
--			if (!pipe->writers)
--				goto out;
--
--			if (spliced)
--				goto out;
--
--			ret = -EAGAIN;
--			if (flags & SPLICE_F_NONBLOCK)
--				goto out;
--
--			ret = -ERESTARTSYS;
--			if (signal_pending(current))
--				goto out;
--
--			if (need_wakeup) {
--				wakeup_pipe_writers(pipe);
--				need_wakeup = false;
--			}
--
--			pipe_wait_readable(pipe);
--		}
--
- 		head = pipe->head;
- 		tail = pipe->tail;
- 
-@@ -807,13 +782,13 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 			msg.msg_flags |= MSG_DONTWAIT;
- 
- 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, bvec, bc,
--			      len - remain);
-+			      sd.total_len - remain);
- 		ret = sock_sendmsg(sock, &msg);
- 		if (ret <= 0)
- 			break;
- 
--		spliced += ret;
--		len -= ret;
-+		sd.num_spliced += ret;
-+		sd.total_len -= ret;
- 		tail = pipe->tail;
- 		while (ret > 0) {
- 			struct pipe_buffer *buf = pipe_buf(pipe, tail);
-@@ -832,15 +807,13 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		if (tail != pipe->tail) {
- 			pipe->tail = tail;
- 			if (pipe->files)
--				need_wakeup = true;
-+				sd.need_wakeup = true;
- 		}
- 	}
- 
--out:
- 	pipe_unlock(pipe);
--	if (need_wakeup)
--		wakeup_pipe_writers(pipe);
--	return spliced ?: ret;
-+	splice_from_pipe_end(pipe, &sd);
-+	return sd.num_spliced ?: ret;
- }
- #endif
- 
+-			copied = copy_page_from_iter(page, 0, PAGE_SIZE, from);
++			len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
++			copied = copy_page_from_iter(page, 0, len, from);
+ 			if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
+ 				anon_pipe_put_page(pipe, page);
+ 				if (!ret)
 
 -- 
 2.53.0
