@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621867;
-	b=1SnSIa5C/CPp0atmr8fzv7cXblMM7e5KZimlVS/VL8CZfwdmKITHJ2r74HcTa+UaFGh1
-	 IbuNnPjOlvJCKM1X7epsSncPmaX31l7Qa1FCWyVS0tcEh+HYSEMZATKVlYg2WCkBXZHQ8
-	 li9kPNNheI1UW6t0U2ZcPsU3NraLCxDbIgvh+6O1OhnZbhhc1wuFyovmpTClzSjlJ/EXf
-	 5Q15qJsqdSDDuW8OeoxFemSKBlCItypy1307yNxZ1jxO8ryR5zkjoIYpOgWm4MlmasAQB
-	 CgNo4Gn60FXIY8UV2XOHRz7RGv6rjignLmXHxOSAEJ5+gS4UT7nHgnc4QHJmQjVhDiQ==
+	t=1797621872;
+	b=pqYQ+noqzQkhVJOSkAUJIJrPAhluH24zmnHKDJeoYoq+WM3XAYFGg8xdi+rgRyt6cBCb
+	 u242WLrf+CxjJylYL64HCZphGNbvggX94rcEXTasUlBFaStuWRiB4bqn7kxPdwOWIp/d6
+	 2ucUIZ07MXU+XG/AR94SUF84OhY4auZnKsQIKuDWsMRgx7IqXkOq4pKC56A1fTUAye31c
+	 CuFXGzTJzIeQTfXntd49FfYxMqmIpPE++e4hUcrOd9WuAIID3HmG7gCH1Wo9DY8MviW5l
+	 p87lFIukS60QNK7Ugb1NlTz4qeypEtlLgIQYeOOlUCIebtj2/dT/MedHJWN11rHc6lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621872;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mITfc1CSnrJlgCTvhxHpjvRS8xG3UOAR4DSLTp9F0YI=;
-	b=UYl/qaHujemXbezrLG71YWEoX24+E35fvyGAlUq+UpZk2nHIBoxC9OZO1eyve1pqoeLp
-	 rM5Ix6UOhn+ATT0Ha48Rw5Oo9q7haB5GD8kAkouQptoL68ScLqQBselHHmbwiS6UWcnlZ
-	 xA0ThrUZrvfFoNePdYDlKlJEM2EyetUUkAf+e9+xFD22yADsme1lhPW9u1zWCqc/QmWj5
-	 HeRjqbAyrtGgt0BiqIXnCTwtFiQFTmmvw8qniIMrqIfKoCBJ3yzq7gxMyWTKSFf1zuSdq
-	 MxndSAROCQ70vcHhxlyxVG01LFhwzAEpPYX4RNY1I1bKl9KPUfZV9u9OkDwgMxFbGGA==
+	bh=ny2PdpPAMXoZ232GXI2ppSYU3xQRD6ONE9imRhj+dvg=;
+	b=KVY0eKmiXyZ/7mXyhA17rknInL7bnH+I/Za4XkNcrOSPEuD9DfGeNI5Lc0rwRJgZ6f7U
+	 IWHEf5tH1Pyq+cVwtNzVTDZtfiYd5uw/f6qmBVq4PYl7n6HbAc/KDdxIkazwEWxI9QruM
+	 nz2rihwfdNnDaXg9PVWe89ZD7Bo/v84wnSdx5sBdkEnG2Oxp/ytFS6MOITzr+5bSOx8aN
+	 kbWSOQMfkUE2ISCr44waazzLBRTgyhWfB/ufQQbY6A8CbJRfYmfEETsTmP1jZ/VY0zIt9
+	 XZPUjFJ0MrstfceFBW/ZrpLyYE/csS4ITVgMXprQtaLjafQZF/mziN2RxKyF2+nimMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJsc0NtU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhAkQY31;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD916606A32F;
-	Fri, 18 Dec 2026 19:24:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C22BD606BF5F;
+	Fri, 18 Dec 2026 19:24:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJsc0NtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58CBD1F000DA;
-	Fri, 18 Dec 2026 19:24:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhAkQY31
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F91A1F000D9;
+	Fri, 18 Dec 2026 19:24:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621867;
-	bh=mITfc1CSnrJlgCTvhxHpjvRS8xG3UOAR4DSLTp9F0YI=;
+	s=k20260515; t=1797621872;
+	bh=ny2PdpPAMXoZ232GXI2ppSYU3xQRD6ONE9imRhj+dvg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=oJsc0NtUFSP0Ky1OweiJikpAQeM17rTuQYz/fKWkRISmEmEeZrBFxEn1Y8dmranLj
-	 jBMjWp0wZQ3whSuMTCN7QX5/NaDhafaJ1xaMfimBtNHyXfRIZVMF1B0AuJ6AXpLi1e
-	 C5V3ER8nZhz/2c8YFhUwfLA18sRN69lq0jREXsnz8WVrqRidzzChzkuEYTkMPreq1y
-	 /eYNdHK7vVz1Rk6fGjn+uu2j+jXKXBEyz+KhvpWPG7++qLkbbhbWMglPpl79Xjv2o6
-	 XWG9rycASxm4WyDHKBw64wXCZHX3ZH3h41uLJe2CCfAjx+L/N7O8ioItYoDRD1qTpa
-	 H4aKZHEgJ0CJg==
+	b=hhAkQY310LajEEe65SkfRiA2HXJlkW8vGumd0FXi6aZL8ZZgNf32LJQfaBf6wcQwg
+	 nrn/p9uTvi5n48innhE6rsqyMN+GXGFabPeB+Wpde/zpltD13RRieUxOMfwOTxaZcH
+	 oBlnMrpGWkvHUXQ44SpUDsbap4OMwE396qXATWoKMzVVs3aO4iojT971Iy55GtCmoO
+	 1k0OQBplmGBdi5NNTH+zJaWk53IOkRa2vCj+Jdf75F/RMaBWg1o1VaHr5Gc0JKOQug
+	 7yfixivxxAizlsu7t4vtUCtOjQB7djn57o4H+5FtNDeFVDasMYTd4uSaim9J7QLdYM
+	 8VpEEVYuq6ZLw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:04 +0100
-Subject: [PATCH RFC 66/83] fuse: claim the buffers of a reply instead of
- taking them out first
+Date: Fri, 18 Dec 2026 20:17:05 +0100
+Subject: [PATCH RFC 67/83] pipe: turn the pipe lock into a spinlock
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-66-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-67-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,252 +70,157 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7950; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Hh9wQ+ANCTrLQiT5RIQGffe3n4lVGtXFFwiMNaaVafE=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcJFwqdL287wOXmIyg4KY3bdx8ZO2YPgE45i
- AD6D7l3PxaJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHCQAKCRCOsFbVPuyx
- LZTWEACAPWOwKpwBAwDbhyMEIEAp9lpe1weHiyaf1lvej138Q0iyBUqkH81Eq4Hy//8TUQ/kaar
- TAKZ2LwU11+1/j8k/bMhDoUoBycrcHOQqlFQVe0d3f5NV8U4V2OOrt6dQ0ITUyC4+e3XuRbHJ1g
- z3cZ0u7F4rLWVqscJLnxrzgMp7/73W4EheT8WJNI8ZFWw7toxtWXTRn1R/DNaaFoIwJKjNHPg53
- 0AxBcQd7OfLO15Ui2lQvOFLonE1SavkcHoL5Dh7Sdtr5ozRNMZXX1Ffe0xkdXCN6M0lAt7JlHXm
- N4J4Cmcl0iTi7mlDxUxNLRVV0zSofBwsOlEY1g7pGUZO25YV/wili1zPeT1Jj+EC+i8CEOawWb3
- pf2rxZV7rgF8u4LU5kI/Rx/vGNPAq/wU7BA1qYJPaz/xzgivAy2BYYygQY8TKO5sgEHBsHxd361
- cGF8qYur2iEYqNHMgThH0Jzt2yiCHpT0u13dRXnPQuQmmZSzUZaWjShculwuMLlUu/b5Hj6ApVN
- 5JrguFCRRcblJFzIfGPBNO6U4ZK24mEIzt2ZlQyib6RKeEX70sEhAnQdovZLYnbiDa8cKGy54e8
- KFNtvAERW4/oW4d1FktMvmCkvvwF+W6WEigifyYsrzd1uqN4KZqsa4JT+UaBbWiOZWHycoFTJjj
- xilQcAdovwV2VIg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5274; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=JnpOfRFR5g9Vwqhvx0FIeHtoC3okiFUbjZpjkBl/9bo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcKrkNDg3XFj1Vt0Mj133BIldrnFNzAmyCKU
+ hDu6kvm1CKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHCgAKCRCOsFbVPuyx
+ LXSdEACsRpMAlymDv1NFfZPw9YYOsVAV1vMyKRyJN4N18YaWBAR7dOjA7rX+JnfKeSKBGhpSh3+
+ 5qa10dIGGPi+1Xfy4pWzwqhmT768HkRZICIMIW8OHIRcDIf3d2PhA4bSnFHXI6uEZ9ljdyGoFF7
+ YYlSiwHIgpaYVkzVgj6dAYY09Tiar/E/Ye59KAuZh7b4+pTgDSxdyZcnfb3JXoot7nQMGAKZF8e
+ RohXCim2paomYPxLFT9cnrjLW25xSPFoleh1T67wht2yEE1/JeCO/CmgFYD7sPTlswISpL4Mu1j
+ BQK45658nTeKHlUXQZ1tGpja37Ok9XJNZu4nlGL9SEDNSWn+U6yvTKUPHRgTEluICZpACOIpzw/
+ HkAtq2jGTpqVMOZScUe9M5JYCH10qHUPVQoFqCkqLB6TMWiQyIxu4uSybbDbUHw9mANsshDPCFe
+ hz9EVWB79+atUuX23kNoTvA3PqBtaKOgyJmETXv1Cyf2kXZSO0FsYNLUfYV0QckCsVPx2AQo7eK
+ gI/w6nMaCUKK1zVN6KtVKOZZ/iB1GA28xSqkELxw3/4juPvjmmUQghrnjo9qngdSaJaI8PuS15S
+ 04AudhxsFOjM/F5ArDUlU6GivG9eSxq0KKwwnzQ/CrqIW0i7CkoXwb9J2GrSaTd8wuB/AFHA0y+
+ 36VWnOspYO7W4Rg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-fuse_dev_splice_write() looks at every buffer of a reply with the pipe
-locked. It adds up their lengths to see whether the pipe holds all of
-the reply, moves them out of the pipe into its own array and releases
-them once the reply is written. A reply can have as many buffers as the
-pipe has slots and that's 65536 for root on x86-64. All other callers
-walk up to PIPE_HOLD_BUFS buffers per lock hold.
+Nothing sleeps with the pipe locked anymore. Page faults, waiting in
+pipe_buf_confirm() and allocations that may enter reclaim all happen
+without the pipe lock now and ->release() can't sleep. A write() still
+allocates pages with the pipe locked if the pool runs out but that
+doesn't sleep. And what one lock hold copies and walks is bounded. So
+turn pipe->mutex into the spinlock pipe->lock.
 
-The reply has to be taken as a whole though. If we just dropped the pipe
-lock after PIPE_HOLD_BUFS buffers someone else could take the rest of
-it. So claim the buffers instead, PIPE_HOLD_BUFS of them per lock hold.
-The claim keeps all other tasks away from them while the pipe lock is
-dropped in between. If the pipe holds less than the reply we end the
-claim and fail with -EINVAL as before. In that case nothing was taken
-out of the pipe.
-
-We write the reply from copies of the buffers without the pipe lock as
-before. Then we take it out of the pipe the way a splice() to a file
-does, PIPE_HOLD_RELEASE buffers per lock hold, whether writing it worked
-or not. This is what happened before as well. The last buffer keeps what
-the reply didn't use of it so it doesn't need to be split with
-pipe_buf_get() anymore. This also tells the writers about the space like
-any splice() out of a pipe does.
-
-Add pipe_claim_bytes() and pipe_consume_claimed() for this so fuse
-doesn't have to know how claims work.
-
-Note that other consumers now wait for the reply to be written instead
-of reading what follows it in the meantime. This is what they do behind
-a splice() to a file or a socket as well.
+The notifications of a watch queue are still posted with only
+pipe->rd_wait.lock held. The next patch moves them under the pipe lock.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/fuse/dev.c             | 70 ++++++++---------------------------------------
- fs/splice.c               | 68 +++++++++++++++++++++++++++++++++++++++++++++
- include/linux/pipe_fs_i.h |  3 ++
- 3 files changed, 82 insertions(+), 59 deletions(-)
+ fs/pipe.c                 | 22 +++++++++++-----------
+ include/linux/pipe_fs_i.h |  4 ++--
+ kernel/watch_queue.c      |  2 +-
+ 3 files changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index aa67a16c6224..19c0d145d43e 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -1892,12 +1892,9 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+diff --git a/fs/pipe.c b/fs/pipe.c
+index f481670e2edc..d569ee250813 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -95,7 +95,7 @@ static int pipe_lock_cmp_fn(const struct lockdep_map *a,
+ /* pipe_lock() for a pipe that has files. */
+ static __always_inline void __pipe_lock(struct pipe_inode_info *pipe)
  {
- 	unsigned int head, tail, count;
- 	unsigned nbuf;
--	unsigned idx;
- 	struct pipe_buffer *bufs;
- 	struct fuse_copy_state cs;
- 	struct fuse_dev *fud = __fuse_get_dev(out);
--	bool was_full, taken = false;
--	size_t rem;
- 	ssize_t ret;
- 
- 	if (!fud)
-@@ -1935,48 +1932,16 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 			return -ENOMEM;
- 	}
- 
--	/* Writers only wait for space if the pipe is full. */
--	was_full = pipe_full(head, tail, pipe->max_usage);
--
--	nbuf = 0;
--	rem = 0;
--	for (idx = tail; !pipe_empty(head, idx) && rem < len; idx++)
--		rem += pipe_buf(pipe, idx)->len;
--
--	ret = -EINVAL;
--	if (rem < len)
--		goto out_free;
--
--	rem = len;
--	while (rem) {
--		struct pipe_buffer *ibuf;
--		struct pipe_buffer *obuf;
--
--		if (WARN_ON(nbuf >= count || pipe_empty(head, tail)))
--			goto out_free;
--
--		ibuf = pipe_buf(pipe, tail);
--		obuf = &bufs[nbuf];
--
--		if (rem >= ibuf->len) {
--			*obuf = *ibuf;
--			ibuf->ops = NULL;
--			tail++;
--			pipe->tail = tail;
--			taken = true;
--		} else {
--			if (!pipe_buf_get(pipe, ibuf))
--				goto out_free;
--
--			*obuf = *ibuf;
--			obuf->len = rem;
--			ibuf->offset += obuf->len;
--			ibuf->len -= obuf->len;
--		}
--		nbuf++;
--		rem -= obuf->len;
--	}
-+	/*
-+	 * The reply is taken as a whole. No other task gets the buffers that
-+	 * hold it while we look at them and write them out without the pipe
-+	 * lock.
-+	 */
-+	nbuf = pipe_claim_bytes(pipe, len, bufs);
- 	pipe_unlock(pipe);
-+	ret = -EINVAL;
-+	if (!nbuf)
-+		goto out_unlocked;
- 
- 	fuse_copy_init(&cs, false, NULL);
- 	cs.pipebufs = bufs;
-@@ -1985,21 +1950,8 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
- 
- 	ret = fuse_dev_do_write(fud, &cs, len);
- 
--	pipe_lock(pipe);
--out_free:
--	for (idx = 0; idx < nbuf; idx++) {
--		struct pipe_buffer *buf = &bufs[idx];
--
--		if (buf->ops)
--			pipe_buf_release(pipe, buf);
--	}
--	pipe_unlock(pipe);
--	/* Like a read(), tell the writers about the buffers that were taken out. */
--	if (taken) {
--		if (was_full)
--			wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
--		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
--	}
-+	/* The reply is used up even if writing it failed. */
-+	pipe_consume_claimed(pipe, len);
- out_unlocked:
- 	kvfree(bufs);
- 	return ret;
-diff --git a/fs/splice.c b/fs/splice.c
-index 279534f9e4d1..bacef7615091 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -418,6 +418,74 @@ __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
- 	return made_space;
+-	mutex_lock(&pipe->mutex);
++	spin_lock(&pipe->lock);
  }
  
-+/**
-+ * pipe_claim_bytes - claim the buffers at the tail that hold @len bytes
-+ * @pipe: the pipe, locked, its tail not claimed
-+ * @len: how many bytes
-+ * @bufs: space for as many buffers as @pipe holds
-+ *
-+ * For a consumer that takes @len bytes as a whole or not at all, like a
-+ * splice() into /dev/fuse. Claim the buffers from the tail that hold @len bytes
-+ * and copy them to @bufs, the last one cut to what @len takes of it. It only
-+ * takes what @pipe holds now. One lock hold walks up to PIPE_HOLD_BUFS buffers.
-+ * What was looked at stays claimed while the pipe lock is dropped in between.
-+ *
-+ * Return: how many buffers are claimed, or 0 if @pipe holds less than @len
-+ * bytes. Nothing is claimed in that case. @pipe is locked.
-+ */
-+unsigned int pipe_claim_bytes(struct pipe_inode_info *pipe, size_t len,
-+			      struct pipe_buffer *bufs)
-+{
-+	unsigned int end = pipe->head, tail = pipe->tail, n = 0;
-+
-+	while (len) {
-+		struct pipe_buffer *buf;
-+
-+		if (n && !(n % PIPE_HOLD_BUFS)) {
-+			pipe_claim(pipe, n);
-+			pipe_unlock(pipe);
-+			pipe_lock(pipe);
-+		}
-+		if (pipe_empty(end, tail + n)) {
-+			/* What it looked at is claimed once it got that far. */
-+			if (n >= PIPE_HOLD_BUFS)
-+				pipe_unclaim(pipe);
-+			return 0;
-+		}
-+		/* This may be a new ring. A resize keeps head and tail. */
-+		buf = pipe_buf(pipe, tail + n);
-+		bufs[n] = *buf;
-+		bufs[n].len = min_t(size_t, buf->len, len);
-+		len -= bufs[n++].len;
-+	}
-+	pipe_claim(pipe, n);
-+	return n;
-+}
-+EXPORT_SYMBOL_GPL(pipe_claim_bytes);
-+
-+/**
-+ * pipe_consume_claimed - take what was used of claimed buffers out of a pipe
-+ * @pipe: the pipe, not locked
-+ * @bytes: how many bytes of what pipe_claim_bytes() claimed were used
-+ *
-+ * Take @bytes out of the claimed buffers at the tail of @pipe and end the
-+ * claim. The last buffer keeps what wasn't used of it. One lock hold takes up
-+ * to PIPE_HOLD_RELEASE buffers out and the writers are told about the space
-+ * every time.
-+ */
-+void pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
-+{
-+	bool made_space;
-+
-+	pipe_lock(pipe);
-+	made_space = __pipe_consume_claimed(pipe, bytes);
-+	pipe_unclaim(pipe);
-+	pipe_unlock(pipe);
-+	if (made_space)
-+		wakeup_pipe_writers(pipe);
-+}
-+EXPORT_SYMBOL_GPL(pipe_consume_claimed);
-+
+ void pipe_lock(struct pipe_inode_info *pipe)
+@@ -141,7 +141,7 @@ static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
+ 				wake &= ~PIPE_WAKE_SIGIO;
+ 		}
+ 	}
+-	mutex_unlock(&pipe->mutex);
++	spin_unlock(&pipe->lock);
+ 
+ 	if (wake & PIPE_WAKE_READERS)
+ 		wake_up_all(&pipe->rd_wait);
+@@ -165,7 +165,7 @@ static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
+ 	if (unlikely(pipe->wake_pending))
+ 		__pipe_unlock_wake(pipe);
+ 	else
+-		mutex_unlock(&pipe->mutex);
++		spin_unlock(&pipe->lock);
+ }
+ 
+ void pipe_unlock(struct pipe_inode_info *pipe)
+@@ -216,7 +216,7 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
+ }
+ 
  /*
-  * Returns the end of what one lock hold feeds. That's PIPE_HOLD_RELEASE buffers
-  * from @tail, up to where the splice ends. The private pipe of a task isn't
+- * Top up the pipe's own pool, then take pipe->mutex and return with it held.
++ * Top up the pipe's own pool, then take the pipe lock and return with it held.
+  * With the pipe locked a write takes its pages from the pool first so this is
+  * where we allocate them, before the lock is taken. What the pool is missing
+  * then is allocated with the pipe locked, without sleeping.
+@@ -258,8 +258,8 @@ static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
+ }
+ 
+ /*
+- * Called with pipe->mutex held. Trim the pool down to PIPE_PREALLOC_KEEP under
+- * the lock, drop it, then free the excess outside the critical section.
++ * Called with the pipe lock held. Trim the pool down to PIPE_PREALLOC_KEEP
++ * under the lock, drop it, then free the excess outside the critical section.
+  *
+  * We don't trim the pool while a task sleeps for space. A writer that sleeps
+  * for space is woken up next and takes the pages that a read has put into the
+@@ -842,8 +842,8 @@ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
+ 
+ 	/*
+ 	 * If the pipe has a watch_queue, we need additional protection
+-	 * by the spinlock because notifications get posted with only
+-	 * this spinlock, no mutex
++	 * by pipe->rd_wait.lock because notifications get posted with only
++	 * that lock, not the pipe lock
+ 	 */
+ 	if (pipe_has_watch_queue(pipe)) {
+ 		spin_lock_irq(&pipe->rd_wait.lock);
+@@ -858,7 +858,7 @@ static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
+ 
+ 	/*
+ 	 * Without a watch_queue, we can simply increment the tail
+-	 * without the spinlock - the mutex is enough.
++	 * without it - the pipe lock is enough.
+ 	 */
+ 	pipe->tail = ++tail;
+ 	return tail;
+@@ -1886,8 +1886,8 @@ static struct pipe_inode_info *__alloc_pipe_info(struct user_struct *user)
+ 		pipe->ring_size = pipe_bufs;
+ 		pipe->nr_accounted = user ? pipe_bufs : 0;
+ 		pipe->user = user;
+-		mutex_init(&pipe->mutex);
+-		lock_set_cmp_fn(&pipe->mutex, pipe_lock_cmp_fn, NULL);
++		spin_lock_init(&pipe->lock);
++		lock_set_cmp_fn(&pipe->lock, pipe_lock_cmp_fn, NULL);
+ 		return pipe;
+ 	}
+ 
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 7858773452ed..90cc8481a335 100644
+index 90cc8481a335..95c04ec2a508 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -397,6 +397,9 @@ void pipe_wait_readable(struct pipe_inode_info *);
- void pipe_wait_writable(struct pipe_inode_info *);
+@@ -96,7 +96,7 @@ enum pipe_flags {
  
- int __must_check pipe_wait_unclaimed(struct pipe_inode_info *pipe, bool nonblock);
-+unsigned int pipe_claim_bytes(struct pipe_inode_info *pipe, size_t len,
-+			      struct pipe_buffer *bufs);
-+void pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes);
+ /**
+  *	struct pipe_inode_info - a linux kernel pipe
+- *	@mutex: mutex protecting the whole thing
++ *	@lock: spinlock protecting the whole thing
+  *	@rd_wait: reader wait point in case of empty pipe
+  *	@wr_wait: writer wait point in case of full pipe
+  *	@pipe_index: the pipe indeces
+@@ -123,7 +123,7 @@ enum pipe_flags {
+  *	@watch_queue: If this pipe is a watch_queue, this is the stuff for that
+  **/
+ struct pipe_inode_info {
+-	struct mutex mutex;
++	spinlock_t lock;
+ 	wait_queue_head_t rd_wait, wr_wait;
  
- struct pipe_inode_info *alloc_pipe_info(void);
- void free_pipe_info(struct pipe_inode_info *);
+ 	union pipe_index;
+diff --git a/kernel/watch_queue.c b/kernel/watch_queue.c
+index 9ed5e47c5fb6..7629a65e0514 100644
+--- a/kernel/watch_queue.c
++++ b/kernel/watch_queue.c
+@@ -400,7 +400,7 @@ long watch_queue_set_filter(struct pipe_inode_info *pipe,
+ set:
+ 	pipe_lock(pipe);
+ 	wfilter = rcu_replace_pointer(wqueue->filter, wfilter,
+-				      lockdep_is_held(&pipe->mutex));
++				      lockdep_is_held(&pipe->lock));
+ 	pipe_unlock(pipe);
+ 	if (wfilter)
+ 		kfree_rcu(wfilter, rcu);
 
 -- 
 2.53.0
