@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621858;
-	b=Rv1JOt7cY6+SEjNYyepfo4BfAvfWUk7deRiWpIwAC/M6F2Gd1GbO0nr+Lg5DFb30fzSO
-	 BNl2P+HvgKfeCuTvlIAi5h+s2OQYhIMBBFLGcYZSlricjKSOO1psG3SDUUzH1W0ZWaEcV
-	 3OeA9mfeVfUXMEjB5YxROkQVZPkyyVCWZ2Bv85hZ8DlXHa/NNlj1nWwyYobbEiWTdtoyw
-	 U/z6ow5UYBSPl+daFgYD7Pd7t8hQ+TLKzlnx7P5Qd3Nl4e5257DBYzAjzvNzU3p6LZ0+L
-	 VpTsPYf4GoxNQDN1WNbqkRyfzER6g/cbAySsrddvJrclP0sb499D2qDv/jhDVhkasIw==
+	t=1797621863;
+	b=gL5uqGUm6YZrHNN+flB1nktenBKciMICzQpirI+YG2T5HXPQ6/MJ7GXKGq+/VhNkGd0i
+	 k+Xx3ykis3XZDzWggUPtabNX5oxOg8t670yUpVFHTt+S19rRCcPQETmeXX/CwqlGZ2TmZ
+	 GWGlnLsitKPeTP2ktml7NLFWk/i7SoCueEq/DH+uFCS4ebWIWZUdL5eiTM/5ZIhW6jHuQ
+	 svMyxd1y5F0Eg1geI9Jkz1U8KKLpqNkci0eSMMH5dlhF+evEtOUJ2kxvuRyPuTY4KtjzO
+	 ZlKTjx4/rGKphiMDHwuC8uAYJkyo3+z6AfVf2ZWlDrpJFAETckLlvedECgg/waRZGbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621863;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/sRQlbYn2gPY1R2Z1l8yFRYlAT2eWkSLsNfgMbZGsps=;
-	b=1M982nWshXDz+MADjQ3PpIw4U9cY+POcUS5EJ6AkwPr1iEXnSL5v/JHMFW71g1j3NkK+
-	 61LeKmjKIwzzlslgWZbacWvhrQGiu51LkCqg4gxzswUG53hk08pjNr6xJBU0hBcgwkM9J
-	 l/9tDCiG9OQ1KQ/R+f8cvpJjy38uhlxZxJnxlsBlpAXTPAhAhakX0if9yebX1DpPHkhs3
-	 ZGHiFE+JzOhB4QDYIoJDgw/VL6dJtl7Y4RK6fTxccXbd7IYPky6SC1J1fwxAwyRgnht1G
-	 Mg7MhxvR9Myy16HDNqcKPj4Cqe72wdgI5sfBrndu/aK2uOI3OAwcQ9P3m4gI80x0bQA==
+	bh=joAINf6FtZK0njcJlNd8iX5ac7FxOWtx6+n74xePwJg=;
+	b=2NXsupG0xRsiA6An201Ybmlx3VLiMRpmcF+yt9TgGYp0sh7S3pQnDqyzkLp3zye+hAe5
+	 x+QvexwWZHEoUnBMsLKVfQ5heosjZFOePeQvSTrjUD640ZwLKwP/SKvBSVkCNdqqZW7l8
+	 oP7NiLjddJNBxlzLfY+Hb2jWD+s3wJ+vgZy382v+aH5k57h6h1W7g87GC3ky1IQO1Dz2h
+	 RUpiw//Gco26Swqc6QuwUcZO4NW1TYEENq5u8vgX95xHn4eWcTK6qU0PNOrMDjtPxWUKf
+	 pb+9BKfa/mPahv7Se7IWThqMT+miMfxCJJ+N4D8c/nl27zwyyic4V3dB8U7TjUvB5YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pe96jYGh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buGQNRd8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5006D606A339;
-	Fri, 18 Dec 2026 19:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407F0606B9EA;
+	Fri, 18 Dec 2026 19:24:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pe96jYGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFAFD1F000DA;
-	Fri, 18 Dec 2026 19:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buGQNRd8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42451F000D9;
+	Fri, 18 Dec 2026 19:24:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621858;
-	bh=/sRQlbYn2gPY1R2Z1l8yFRYlAT2eWkSLsNfgMbZGsps=;
+	s=k20260515; t=1797621862;
+	bh=joAINf6FtZK0njcJlNd8iX5ac7FxOWtx6+n74xePwJg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Pe96jYGh3e66Qo/7wgCiiXJjIf9e9Q1Ou5QYh+x6MVvl8M8pSe0Z8Gx0niO2ysU+4
-	 PRVN7fDOZj9NUQVvBrg0+Yag/fSrSouitPsUXy/lUxcMfIlj/ay72rdELCgc2KwUW9
-	 s37gO7BaX/FmrqvXs58/zmldw4fWpK14AAvZczBLzdAWYWAkYKSUxnAGzgt1QLcnPz
-	 9DmBFLZNFBuWxEmQGN+Nj4mzMnQsCZsvJOX3NZXP7few7AQCREsFQav0q+4L9JcnKL
-	 Ehx+S7Hzsyu+OtnMqqctkl1GS0Sq1VPSpAmt/qCmyGp0ohCXdggCJzBR908EzQ6WON
-	 rJMWtJvA6DEAQ==
+	b=buGQNRd8Kop6p24QVrk3zy16r8NoHnvVK3nd42GT7Fs62AXe2IHyU4D9vyfme6HWU
+	 XY3xMAvJTh1Ttc2lc88PSApxPbSa3llvMD8GhOGy5m5rJ8LxQz2jn9Jyh3Myx8dG3n
+	 NPUqK4Xbq1n7NXt3sVihWy4q/DfYNIE6Pzw3oY1EEYa29/y5NVEk+seRrkJLs8ouDB
+	 d6WKb3a5ExqwqHFB2XmMfY5pnDJ2O8eDrcAKajITvLFgrvDDEPylELFU6JCTjaNukq
+	 8QUha8MRruBWUGPDgMAcN6rQF5SrMp5CQYDDUl3JNKg1lBDnyaoJf0q3z5K2QCRBi0
+	 N90fAA0UM19BQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:02 +0100
-Subject: [PATCH RFC 64/83] pipe: bound what is copied under one lock hold
+Date: Fri, 18 Dec 2026 20:17:03 +0100
+Subject: [PATCH RFC 65/83] pipe: bound how many buffers one lock hold walks
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-64-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-65-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,174 +70,215 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7071; i=brauner@kernel.org;
- h=from:subject:message-id; bh=0nmA76E9HpRSXsJkmAJItdpnQIQi0PZdaCsSJDc+fMU=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcFWqCPUPTAN63XaFWo/6FNq5QbMVnekhE5W
- WrqbpBYvpWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBQAKCRCOsFbVPuyx
- LVs9D/4vsbREY/zhWYSThu80iGK4HoHrb5AonX36MmxKx87l7bk8hMP+Ju80iS4NkCP0Trd4Yf5
- 6ugDGv9INnN5WwdaapG5DUNDv1iOVY8uDdUdQd6fsYKbnXcISoCwObznbaGl1brsNjC87i5NYfH
- QOQhX6w4lW60gvu7WK/jov5IdAOmmCcv9c/5qwh4feoWiP21m66tiOUamGDF5VcqV42uSdHiIqU
- 0yeMbpyeIP5lTWG17+pfbvUPcAtpuq6VtI8wPEF27+ldIpO3TRQD5J9kDyiwUmc29Ktud6OE/d5
- mjLE19HZx1zfgNSQpBWhS3TrbUgp/omSNPE6lVE/vcu+L0jtPwde/fsDwFykK6mi5U4s7jYjoqV
- X145z6pmYhL2wksNHl5NFnTz2jA9qWh3oAQlp3SEBZYMuYthnYimaBOj8ya6bf3z9DPy6/9805O
- czm+mCIf3MQlfLSxMqUXFdfQD5oW8CxCEq1g/8o2l4324ncnOMVDvsJ7Qa/8LI5lz0zeSlY0aFs
- DHNUQYmYIc5c5hsK7uHaMnLE4OYPicgPKHckOUpmZ8+TniFLlhXK2WeKhYFOlxqjXnWqZ2O8ybc
- kSY6wrZLyEO9spluc6Sk7hK8upEGwLsFbEXONRz0jfIilwesFWUCqauwl4i6KjlRVz4gTlZ7U08
- cqTrfhe9h0PYGTw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7068; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=bdKG1mo1WANO/qHySFi3H2fGTDB8pJYkEjv6aH28EQQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcH/tQBqYX3YEaWr8p5His+Djv41T/ptJRDV
+ br0NCETMESJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBwAKCRCOsFbVPuyx
+ LSTfEADFuWYpdwysfT5i7Byme8T6Q4dq8ewzw6SYEZ8z6Dz+e2JzNsQZwG7dU6UcVzi4Pu4OjTL
+ P2cRiYtzUDKta7dwCfSley/Q7YLS7rcEZzSteKoa3B4uuQzlQJO3cdSqPp+jwjExXyR8KG815BB
+ INIf+FaClnIjJssDOAXRWigGBTTmJWxSrHOTANPxjHMDrp7rnu5vEWhcRkFLXyBcssGm2Kk3Fiq
+ cnYCfB6rPyT0Yo+4+XqfIn8co7E5ESdASzfBspxE+0NGMPrBOgrcnnztt7yq5heq8WfsIfEURGX
+ /02+uqaoeepRUDYV3Or9JzSZLqD7wKtKCudmxtoVl6Vv88bmIo7U/3YKvF6tf4WaJ9caJ5Jzgi2
+ K+sheCcSFySpHbgIGUpcQcHN5L5e+67eFwGllN4rcvjuspVTtnqKZFET1xK1e4t6gaYJMtIr6fX
+ yFmPZ355W5SVF9jMRFNbbooU4nA7+rYk32GMsJKLjv8B5rFpvPAiTtED60i3dOFKbuTqRv58BEy
+ AhPuqEEncUoegRvB04B9K1HMscTTMyGEoylib29PydgZsJRP7PnGyjakykdQVT7eu28Sy/qWTeM
+ PUaW9h5F8GT9xV5eWVu0eGGrTP8Rw9npi9DOltVnUHMelDq8dcoQJSCt5KX9KzHJFsmw3MQxtdY
+ pw2nGOL66AjS2jg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Nothing sleeps with the pipe lock held anymore. But one lock hold can
-still copy as much as the pipe holds. A read() or a vmsplice() to memory
-copies whatever is in the pipe and a write() that fits copies all of its
-pages. For a pipe of the default size that is 64 KiB. For the biggest
-pipe an unprivileged user can have it is 1 MiB and for the biggest ring
-it is 256 MiB. All other tasks that want the pipe wait for that.
+One lock hold copies up to PIPE_HOLD_BYTES now. But it can still walk as
+many buffers as the ring has and root can have a ring with 65536 of them
+on x86-64. A splice() out of a pipe releases one buffer after the other.
+tee() and splice() between two pipes link or move them with both pipes
+locked.
 
-So let's bound it. One lock hold copies up to 64 KiB. This is what a
-pipe of the default size holds with 4 KiB pages so nothing changes for
-such a pipe. With 64 KiB pages it holds 1 MiB. The pipe lock is going to
-be a spinlock and a realtime task that shares the CPU with a copy of
-1 MiB under it runs up to 43.9 us late in 99.9% of its wakeups. With
-this bound it's 6.5 us. That's why we use the same bound on every page
-size. A write() into a bigger pipe whose first bytes go behind the data
-in the last buffer can be over that by less than a page.
+So we bound that as well. One lock hold walks up to PIPE_HOLD_BUFS
+buffers. This is what the biggest pipe of an unprivileged user has so
+nothing changes up to that size. A reservation and a splice() to a file
+are bounded by that already. tee() and splice() between two pipes return
+after PIPE_HOLD_BUFS pages.
 
-A read() or a vmsplice() to memory that has copied that much goes on
-like after a page fault. We claim a batch of buffers, copy them without
-the pipe lock and remove what was copied in one go. The claimed buffers
-can't go anywhere in the meantime and other readers wait like they do
-behind a read that takes a page fault. Similar to such a read the call
-only takes what the pipe holds at that point.
+Releasing a buffer takes longer than looking at one as it usually frees
+a page. So a splice() out of a pipe drops the pipe lock after
+PIPE_HOLD_RELEASE buffers:
 
-A write() that has space for more than that goes on like after a page
-fault as well. We reserve the space, copy into new pages without the
-pipe lock and add them in one go. A write that fits still goes in as a
-whole unless it has more than PIPE_HOLD_BUFS pages. vmsplice() into a
-pipe doesn't copy. It links up to PIPE_HOLD_BUFS pages.
+- A splice() that hands one buffer after the other to an actor looks at
+  the pipe again like after a wait. It still ends at the head that it
+  saw when it started to take.
+- A splice() to a file takes what it has written out of the pipe
+  PIPE_HOLD_RELEASE buffers at a time. Its claim keeps the rest of the
+  batch away from all other tasks in the meantime. The claim still
+  counts the buffers that were taken out until it ends so F_SETPIPE_SZ
+  doesn't count more buffers as claimed than there are in the pipe.
 
-Note that this is a user-visible change:
+We tell the writers about the space every time.
 
-- Others see the space that a write() of more than 64 KiB reserved as
-  taken while it copies. They wait for space or get -EAGAIN. Currently,
-  they sleep on the pipe lock for that time.
-- Nothing of such a write is in the pipe until all of it is copied. A
-  write that is throttled by memory.high of its cgroup while it
-  allocates leaves readers and poll() without data for that long.
-  Currently, it is throttled once the data is in the pipe.
-- Others find the data claimed while a read() of more than 64 KiB copies
-  its batches. They wait in order or get -EAGAIN. Currently, they sleep
-  on the pipe lock for that time.
-- A read() takes the pipe lock again for each batch after the first
-  64 KiB.
+The loop that takes written buffers out of the pipe is marked
+__always_inline. A sendfile() from file to file takes 1-2% longer
+without it.
+
+A splice() into /dev/fuse still walks all of a reply. The next patch
+takes care of that.
+
+Note that this is a user-visible change for a pipe with more than
+PIPE_HOLD_BUFS slots. tee() and splice() between two pipes return a
+short count where they took everything before.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c   | 26 ++++++++++++++++++--------
- fs/pipe.h   |  4 ++++
- fs/splice.c |  8 ++++++--
- 3 files changed, 28 insertions(+), 10 deletions(-)
+ fs/pipe.c   |  5 +++++
+ fs/pipe.h   |  6 ++++--
+ fs/splice.c | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 63 insertions(+), 9 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index e5758b750c61..8b12f7cf8489 100644
+index 8b12f7cf8489..f481670e2edc 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -1037,11 +1037,12 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 
- 			/*
- 			 * We don't take page faults and don't wait for the
--			 * buffer to be confirmed with the pipe locked. Memory
--			 * that needed a page fault once likely needs more so we
--			 * don't even try then.
-+			 * buffer to be confirmed with the pipe locked, and we
-+			 * copy up to PIPE_HOLD_BYTES. Memory that needed a page
-+			 * fault once likely needs more so we don't even try
-+			 * then.
- 			 */
--			if (likely(!rd.unlocked &&
-+			if (likely(!rd.unlocked && rd.ret < PIPE_HOLD_BYTES &&
- 				   !pipe_buf_try_confirm(pipe, buf)))
- 				written = pipe_buf_copy_nofault(buf, chars, to);
- 			if (unlikely(written < chars)) {
-@@ -1253,8 +1254,9 @@ static bool anon_pipe_add_merge(struct pipe_inode_info *pipe, struct file *filp,
-  * to @mbuf, the last buffer, and the rest into pages of the pool. If the pool
-  * runs out we allocate the pages here, without sleeping. We copy with page
-  * faults disabled and no one sees the new buffers before the head is stored at
-- * the end. Returns false if the memory needs a page fault or a page can't be
-- * had without sleeping. Nothing went in then.
-+ * the end. Returns false if the memory needs a page fault, a page can't be had
-+ * without sleeping or more than PIPE_HOLD_BYTES of the write would fit. Nothing
-+ * went in then.
-  */
- static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 						   struct pipe_buffer *mbuf,
-@@ -1265,6 +1267,14 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 	unsigned int head = pipe->head;
- 	size_t copied, len, bytes = 0;
- 
-+	/*
-+	 * If more than PIPE_HOLD_BYTES of the write would fit don't copy it
-+	 * with the pipe locked. It goes by reservation.
-+	 */
-+	if (unlikely(iov_iter_count(from) > PIPE_HOLD_BYTES) &&
-+	    pipe_free_slots(pipe) > PIPE_HOLD_BYTES / PAGE_SIZE)
-+		return false;
-+
- 	if (mbuf) {
- 		bytes = copy_folio_from_iter_atomic(page_folio(mbuf->page),
- 						    mbuf->offset + mbuf->len,
-@@ -1446,8 +1456,8 @@ static bool anon_pipe_write_commit(struct pipe_write_state *wr,
-  * The write goes on without the pipe lock. We reserve the slots that the rest
-  * needs, copy into our own pages and add them in one go, the first @merge bytes
-  * to the last buffer if it still takes them. We do that for memory that needs a
-- * page fault and for pages that can't be had without sleeping, after
-- * anon_pipe_write_locked() put nothing in.
-+ * page fault, for pages that can't be had without sleeping and for more than
-+ * PIPE_HOLD_BYTES, after anon_pipe_write_locked() put nothing in.
-  */
- static noinline int anon_pipe_write_unlocked(struct pipe_write_state *wr,
- 					     size_t merge)
+@@ -2564,6 +2564,11 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
+ 		 * A tail that is handed off to a waiter has no claimed buffers.
+ 		 */
+ 		claimed = pipe->claimed == PIPE_CLAIM_HANDOFF ? 0 : pipe->claimed;
++		/*
++		 * A claim still counts the buffers that its consumer has taken
++		 * out in the meantime.
++		 */
++		claimed = min(claimed, usage);
+ 		/*
+ 		 * There is nothing to wait for if the ring is big enough as it
+ 		 * is or still too small without the claimed buffers.
 diff --git a/fs/pipe.h b/fs/pipe.h
-index 403ba2d5d3b3..5022207025e1 100644
+index 5022207025e1..d06313f9399f 100644
 --- a/fs/pipe.h
 +++ b/fs/pipe.h
-@@ -3,6 +3,7 @@
- #define _FS_PIPE_H
+@@ -109,8 +109,10 @@ void pipe_wake_writers(struct pipe_inode_info *pipe);
  
- #include <linux/pipe_fs_i.h>
-+#include <linux/sizes.h>
- #include <linux/uaccess.h>
- #include <linux/uio.h>
- 
-@@ -106,6 +107,9 @@ unsigned int pipe_copy_claimed(struct pipe_inode_info *pipe,
- 			       struct iov_iter *to, int *error);
- void pipe_wake_writers(struct pipe_inode_info *pipe);
- 
-+/* The maximum that is copied under one lock hold, on every page size. */
-+#define PIPE_HOLD_BYTES	SZ_64K
-+
- /* The maximum number of slots that a reservation takes. */
+ /* The maximum that is copied under one lock hold, on every page size. */
+ #define PIPE_HOLD_BYTES	SZ_64K
+-
+-/* The maximum number of slots that a reservation takes. */
++/*
++ * The maximum number of buffers that one lock hold walks and that it releases.
++ */
  #define PIPE_HOLD_BUFS		256
++#define PIPE_HOLD_RELEASE	32
  
+ #endif /* _FS_PIPE_H */
 diff --git a/fs/splice.c b/fs/splice.c
-index 8f3120d6f9d8..6bba25a0968d 100644
+index 6bba25a0968d..279534f9e4d1 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -1812,8 +1812,12 @@ static int vmsplice_feed_user(struct pipe_inode_info *pipe,
- 		if (!len)
- 			return 0;
+@@ -379,12 +379,16 @@ static noinline int splice_confirm_tail(struct pipe_inode_info *pipe,
  
--		/* Memory that needed a page fault once likely needs more. */
--		if (likely(!unlocked && !pipe_buf_try_confirm(pipe, buf)))
-+		/*
-+		 * We copy up to PIPE_HOLD_BYTES with the pipe locked. Memory
-+		 * that needed a page fault once likely needs more.
-+		 */
-+		if (likely(!unlocked && sd->num_spliced < PIPE_HOLD_BYTES &&
-+			   !pipe_buf_try_confirm(pipe, buf)))
- 			copied = pipe_buf_copy_nofault(buf, len, sd->u.data);
- 		if (unlikely(copied < len)) {
- 			/* Copy this buffer and more without the pipe lock. */
+ /*
+  * Take @bytes out of the claimed buffers at the tail of @pipe, which is locked.
+- * The last one keeps what @bytes doesn't take of it. Returns whether the
+- * writers have to be told about the space that this made.
++ * The last one keeps what @bytes doesn't take of it. Releasing a buffer takes
++ * longer than looking at one. So we drop the pipe lock after every
++ * PIPE_HOLD_RELEASE buffers and tell the writers about the space. The claim
++ * keeps the rest in the meantime. Returns whether the writers still have to be
++ * told about space that was made since then.
+  */
+-static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
++static __always_inline bool
++__pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ {
+-	unsigned int tail = pipe->tail;
++	unsigned int tail = pipe->tail, released = 0;
+ 	bool made_space = false;
+ 
+ 	while (bytes) {
+@@ -400,12 +404,36 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ 		pipe_buf_release(pipe, buf);
+ 		pipe->tail = ++tail;
+ 		/* The private pipe of a task isn't locked and has no writers. */
+-		if (!pipe_is_private(pipe))
+-			made_space = true;
++		if (pipe_is_private(pipe))
++			continue;
++		made_space = true;
++		if (++released == PIPE_HOLD_RELEASE && bytes) {
++			pipe_unlock(pipe);
++			wakeup_pipe_writers(pipe);
++			pipe_lock(pipe);
++			released = 0;
++			made_space = false;
++		}
+ 	}
+ 	return made_space;
+ }
+ 
++/*
++ * Returns the end of what one lock hold feeds. That's PIPE_HOLD_RELEASE buffers
++ * from @tail, up to where the splice ends. The private pipe of a task isn't
++ * locked and is fed in one go.
++ */
++static inline unsigned int splice_feed_end(const struct pipe_inode_info *pipe,
++					   const struct splice_desc *sd,
++					   unsigned int tail)
++{
++	unsigned int nr = pipe_occupancy(sd->end, tail);
++
++	if (!pipe_is_private(pipe))
++		nr = min(nr, PIPE_HOLD_RELEASE);
++	return tail + nr;
++}
++
+ /**
+  * splice_from_pipe_feed - feed available data from a pipe to a file
+  * @pipe:	pipe to splice from
+@@ -429,8 +457,8 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
+ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_desc *sd,
+ 			  splice_actor *actor)
+ {
+-	unsigned int head = sd->end;
+ 	unsigned int tail = pipe->tail;
++	unsigned int head = splice_feed_end(pipe, sd, tail);
+ 	int ret;
+ 
+ 	while (!pipe_empty(head, tail)) {
+@@ -475,6 +503,15 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
+ 			return 0;
+ 	}
+ 
++	/*
++	 * The splice takes more than one lock hold feeds. Let other tasks at
++	 * the pipe before splice_from_pipe_next() looks at it again.
++	 */
++	if (unlikely(!pipe_empty(sd->end, head))) {
++		splice_unlock(pipe, sd);
++		pipe_lock(pipe);
++	}
++
+ 	return 1;
+ }
+ 
+@@ -2139,6 +2176,11 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 	int ret = 0;
+ 	bool input_wakeup = false;
+ 
++	/*
++	 * Both pipes stay locked for all of it so we only move this much per
++	 * call.
++	 */
++	len = min_t(size_t, len, PIPE_HOLD_BUFS * PAGE_SIZE);
+ 
+ retry:
+ 	ret = splice_lock_pipes(ipipe, opipe, flags);
+@@ -2252,6 +2294,11 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 	unsigned int i_tail, o_tail;
+ 	ssize_t ret = 0;
+ 
++	/*
++	 * Both pipes stay locked for all of it so we only move this much per
++	 * call.
++	 */
++	len = min_t(size_t, len, PIPE_HOLD_BUFS * PAGE_SIZE);
+ retry:
+ 	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
 
 -- 
 2.53.0
