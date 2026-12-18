@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621715;
-	b=HGNRhnEAILavXhvrXeRbVJNDtq7e0z8CspNgaaItUyetYZftS989bZ53Rbshqzztoa+P
-	 zaMMZv0FJI1P3FnLKPQ5d3yBHtJolV0RU1sJsFMp2lwOr0fqOPvsrOsre+4nK6IQLnN0l
-	 FeZucM2vmVxxAPuaRymIGd3FhksVdMmrlLdruvssEvz13J/Ea2MDq2nrY7+OTcZLtTEkx
-	 WtkEewjaYVmDazjW6YMbaBuqc8HI/QD7FiyQJn4NCn9xz/q3jLqzqLfdxZ/Tndm70mOBs
-	 AbPM9285jGPw2FktgnQetCGRIk/seLdUr3WbQn5r1bhANDGQhuSUpFl72vpaWopXhbg==
+	t=1797621720;
+	b=4ppoeFN74ANN1iKIus/vPAHnIPNSzGeJ7XFkSGegdXH/sP/scMS82OA/DvZXQMVgSZd4
+	 rTgqxl/gXpWjjccrXbw5+eHT2NlkW5YQyn4xMxoCj4yHK9ZnatrZA3JDnddIFmWsiT+Et
+	 VLGOVgyud8qYlOLPJ6I+23MZo46j8dYmXZ3sGdaQVcH7INUN2bcF68htxVPB++kStcuqu
+	 PL7EMrYang+1KwRFP8tZ0K4w2YNj2qq1mVh6QSbMZsmeq7voe3E2l+e9mg4dqrIflfxF9
+	 04QzxG9LfsliVSBH+pa2V/a3mml8UCnddKsZ45RwxqhGuMinMZKoZw+skOlERACyG2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621720;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bn5QabsbqMqpPAJwuvtQDR4xSQnu4hWM1CKZcDNPkVI=;
-	b=nMUjLRFTrtK7T4PztfT1D1nIstFPIiTCKM407jBCTV72FtxOheTN6Ht7dKR0VafxqFf5
-	 Y2JXcRstUJ7Z4IU1eEPqOn4vcv4Upii0uxKwPAkHjTV+wcCfh0sOfhdzT3M2c2MmdjesT
-	 XUuOsqBuA8f+biQmVA2eLTjqN0SKfHSv/Clv0frOlwgJ/ZLmidOX1cNzb8GjafwLKHovs
-	 wQbtNv+XhnayRcS4tiPOfh9J8K3lGc1PNl0QezHtGvsyKiwDVeke3CvMr+di2ihabb624
-	 uPuFa/nefxptq+C7CUNVedqijskO1QpZnW0SDDx5mJiT0zBfqJTiy19B4BIygihmaMQ==
+	bh=+gTABzGYwSHVxAXX52ksMzcgmeCBlTexKP3eIWhIfDE=;
+	b=ndB//fli9cGOpyw27c2QWG4ZdrBpy8fY/La3DTBRCzb91HGgGHuZXBkPY0/SmubmCONj
+	 l2L45iNkMjYt6ALX+ZIbuMwZZxrZN/Sz3yrX2DaGj9KChCSM4HjdYlUKR1e5ZX/ndNjNo
+	 GMk5UHIU/qdYS9W0f96+LFmwTsMp6jrPOxK1MtlvL15jFrsUMso4rTWEiJSRttVxQ31n0
+	 iF/AUI3SJJzWLnkml5MtbdIwJ064qykDH9FeWeEnkC8u57nhfRbc0sVxyYO0jJ7elOKgA
+	 pujuz7cms2iok/lHjyoMnGb42+WDj42QmgP88DDDMXti5JZ87R//RjCMN9x348Rs4dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg5jQdb0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwUserj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD4960A2627;
-	Fri, 18 Dec 2026 19:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C26606A689;
+	Fri, 18 Dec 2026 19:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg5jQdb0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72E11F000DA;
-	Fri, 18 Dec 2026 19:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwUserj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12451F000DB;
+	Fri, 18 Dec 2026 19:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621715;
-	bh=Bn5QabsbqMqpPAJwuvtQDR4xSQnu4hWM1CKZcDNPkVI=;
+	s=k20260515; t=1797621720;
+	bh=+gTABzGYwSHVxAXX52ksMzcgmeCBlTexKP3eIWhIfDE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Fg5jQdb0zOnvg4QJbZT8qfNIWQrRKDVOjPOqS2smyHnocoCgw9umcQsP+sSexXBOf
-	 0u/tVx5uosbofvOZK55LpYatxjcvJD9uYosd0Xz4jYZd54olEM0jOBGXiMmYXe6rza
-	 88+/a0U8A6rgAi/ajujvHdI3gozSGUg21geN7DG8F5ZMQbcEubCtUOg3SFPqpxmwWm
-	 DGZaks/0I5znMTps1UKGOpQkBv3pwt0hPum7rvOCpGLKYJnTYSTuHsCSWqJr3Y9tGY
-	 rh680Qd9P8u3V4LpLMufitlY/wVP1d1ZgcvD2NvWmDzBUObETzmAFV9Qaw/K0CDz5Y
-	 2JdGonWTxONjw==
+	b=jwUserj7szw6j+vZarYBiqoey22k4AWHINhd5+ddMVx1H7OqGnCGGreKIKBQA7rX3
+	 ZMSnCRetLeaDRMbMrVpibCzWn1TjaDkFJnHO0wUfS3sdRk3tjc3Yw8Mz7sPGPnC2EC
+	 wgRP9yILlyASe3xvpBWJF7DFhAbqkdkL3DT0EJH0iEV38QBR1+9FSvCb1zD6ABPFfj
+	 FnPPNlgSytYJ0WItUxWUTU4xRmPsb7BkIzM6TaYoaA6Ae7yhTf8zasbw90Z1U/nJo9
+	 DwOOTaCWOdDdqVK2BluO6EzXVliVtrdRu2VUzTDAS0wLeSQ4Y89vKfSd5qz0b1P3kM
+	 yvBAXHPiU5G0g==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:32 +0100
-Subject: [PATCH RFC 34/83] splice: exchange the rings when filling an empty
- pipe from a file
+Date: Fri, 18 Dec 2026 20:16:33 +0100
+Subject: [PATCH RFC 35/83] pipe: add pipe_has_data()
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-34-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-35-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,94 +70,89 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2942; i=brauner@kernel.org;
- h=from:subject:message-id; bh=r58ja1QFxuuTQxLFk83b0arDXu0ph0t8hOERNKWto/w=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbU2/VKrN9qsUKx9nQwwiMt5ZKr/Z4P+u0Q/
- 0wwe4qaF3aJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG1AAKCRCOsFbVPuyx
- LUA3EACjT9nzQ+4OSNWldjuvVzoevEGr3lGhdNvSL/pXtIN7qpHuiDniWdIe822cNnD0j/8PcDG
- b5fu9Bg4G60PIVAYjUmIHWFYLmBhr0n+NIfn1PDP4mMdWseaZYzNgDiVEmYqL0qzM/sTLeTcBqU
- o+TYCGvslD3cP5+4SChPR1ugRP0LlKaol3R8K4IqRr0KxCBgRBtXV4304847WLM1jjexYiT4Sz8
- FefAhTe1DqwPw6rCy9CfFrw3DVcgLL/uFEyducjFmqhT7QIObXzB00qbUF/kVwXzLY1iGjUNRq5
- aUCizFT6rDndSQGVoTVudyU4Xt+GJcOUcvTDqQ+2O0M6LqzNG0sPZ96m2upoGklBbYs0SgBgX04
- GNwf/oUsXyLW1Z5fjQ+IcK27uTHOAw96JN0S4eSW/E301R4rQX4FYWOJMUs1CXFFL9/O9eiUOCA
- SZ6hpW7V8l5Is0SF5MM3MHw1Oqh1k9jycu3ihtH2J/KuWcPB0ccrrypDQft1emPCW2kWI6zysSL
- 4BKueqwrFuhnZqcrYONT6Y6FbBVHgO9uUygF+pIAseN1yNsgMrzHu0CyYqO74h7hbKizMbVU4iQ
- JcYD4xzKZGTpwiJ5wGmC0H7SALr+rZyy5tUtc3F141az8I/K7Tw4uKh77HB26VTSQzhqLcElYf1
- rhZBO74ctDy4kfA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2213; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=SS3W0/chSCwNbxDTZyio57IVZLvzwDUeDkKNxRegfXw=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbWf9ks2BdHX01gvFgfx1z5HXlQlzwMMGqSI
+ lRvgyVSytuJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG1gAKCRCOsFbVPuyx
+ LejJEACchJZNb3DM5LKIVnL2vhaqWZYcv/uftkadB5suCm6Qn9AJfJGeVAj2LvvUhXqjztm5nIX
+ /9+xyR2xNZbrsqNzxjKj+zsg6usfg6ISOXmX7t2iZEuwPuD/j/GauSF2EqiPNBGqwKcXYP1wRY8
+ Hc092/8xsdDUScf9l8y7ENW+IGhp0iYjNcnjcWTmYrRlDr75LY2x1iCLHQ/nmXEmRyWL1Lnq24d
+ VdHEoWkZMuqOv7G4WRLGvi2b/FkNlZw8xtPWo4LhIcaEBnzhrHBLnrkZKCuCUtU+weuAtAfjlRV
+ HZsggq3ds4s7LA8zIbA40bZTMqmQbRwAJ3naO6eFC6aDRTO3cg4Oo4wTCUrimzQeDs8Y3cx5A96
+ IkPCdsFR6SVSave7coRA6WDfgGKSRBHFQLVv9mj6hwT5DR73c2OXQxzfFDmyKFTRMbt1Ly83hKn
+ JwbC/spsg6KqoNuSkRAjUoTHgu9jlhSZyfHIde+3ZGldDYkYIKOewQ10yIjaqy1D/SMBZ5Gvkfr
+ B3zYXaYF52tThJKwNlBhJ2wAzMDefMtbkS3vdRHt3q9TyiW32pbcdhDfAPhuPai5oe9AKD8vpUA
+ s6As7r6OzsTVtve54D6i115SAeF6hcw6Gb+GPh/7qD1/xbiiYxE+pK8kYfNpDmpj7Iyp78tziFV
+ phgYdC0W5oYhe+A==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A splice() from a file into a pipe reads into the private pipe of the
-task and moves the buffers over when it has the pipe locked again.
-Moving the buffers over looks at all of them once more. We don't need
-that if the pipe is empty which it is whenever a task fills a pipe from
-a file and empties it again before the next splice().
+Consumers check !pipe_is_empty() to find out whether a pipe has data for
+them. Add pipe_has_data() for that, for fs/ only, and use it where a
+consumer waits for data. tee() and splice() between two pipes only wait
+for an empty pipe to fill. They look at the data once they hold the
+locks of both pipes. EOF is still an empty pipe without writers.
 
-Instead, let the read fill the slots that the buffers are going to have
-in the pipe. If both rings have the same size just exchange them then.
-No one can see that half done. The ring of a pipe is only looked at with
-the pipe locked and F_SETPIPE_SZ replaces it the same way.
+This will be used in later patches for buffers that are in the pipe but
+that only one consumer may use.
 
-Moving the buffers over takes 35 instructions per buffer. On a Graviton3
-that is a 4-6% regression compared to what we have now for splicing a
-file to /dev/null through a pipe and a 4% regression for sendfile() into
-a pipe and for reading a file through a pipe. With the exchange there's
-no regression for any of them.
-
-A ring stays charged to the memory cgroup of the task that allocated it.
-After an exchange that can be a different one than that of the task or
-of the pipe that has it now. It is freed when the pipe is closed or the
-task exits.
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ fs/pipe.c   | 2 +-
+ fs/pipe.h   | 9 +++++++++
+ fs/splice.c | 4 ++--
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 5c17d8c96a00..390af8dd2c1c 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -590,7 +590,7 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 		wake_next_reader = true;
+ 		__pipe_lock(pipe);
+ 	}
+-	if (pipe_is_empty(pipe))
++	if (!pipe_has_data(pipe))
+ 		wake_next_reader = false;
+ 	/* Consumed buffers may have refilled the pool; trim it and unlock. */
+ 	anon_pipe_trim_and_unlock(pipe);
+diff --git a/fs/pipe.h b/fs/pipe.h
+index f82fa9e8737d..bede63ee631c 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -23,6 +23,15 @@ void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
+ void pipe_end_reserve(struct pipe_inode_info *pipe);
+ void pipe_set_nospace(struct pipe_inode_info *pipe);
+ 
++/*
++ * Does @pipe have data that can be taken out? Without the pipe lock that's only
++ * a hint.
++ */
++static inline bool pipe_has_data(struct pipe_inode_info *pipe)
++{
++	return !pipe_is_empty_lockless(pipe);
++}
++
+ /* The maximum number of slots that a reservation takes. */
+ #define PIPE_HOLD_BUFS		256
+ 
 diff --git a/fs/splice.c b/fs/splice.c
-index 41a69cd02ae0..de5ae4e3813f 100644
+index de5ae4e3813f..f147b49c7cf9 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -1291,7 +1291,8 @@ static int splice_private_pipe_size(struct pipe_inode_info *pipe,
+@@ -447,8 +447,8 @@ static int splice_from_pipe_next(struct pipe_inode_info *pipe, struct splice_des
+ 		return -ERESTARTSYS;
  
- /*
-  * Move the buffers of the private pipe to @opipe, which is locked and has
-- * slots reserved for them.
-+ * slots reserved for them. If @opipe is empty and the buffers are in the same
-+ * slots of a ring of the same size just exchange the rings.
-  */
- static unsigned int splice_private_to_pipe(struct pipe_inode_info *pipe,
- 					   struct pipe_inode_info *opipe)
-@@ -1303,11 +1304,16 @@ static unsigned int splice_private_to_pipe(struct pipe_inode_info *pipe,
- 			 opipe->max_usage))
- 		return 0;
+ repeat:
+-	while (pipe_is_empty(pipe)) {
+-		if (!pipe->writers)
++	while (!pipe_has_data(pipe)) {
++		if (pipe_is_empty(pipe) && !pipe->writers)
+ 			return 0;
  
--	for (i = 0; i < nr; i++) {
--		struct pipe_buffer *buf = pipe_buf(pipe, tail + i);
-+	if (pipe_is_empty(opipe) && head == tail &&
-+	    opipe->ring_size == pipe->ring_size) {
-+		swap(opipe->bufs, pipe->bufs);
-+	} else {
-+		for (i = 0; i < nr; i++) {
-+			struct pipe_buffer *buf = pipe_buf(pipe, tail + i);
- 
--		*pipe_buf(opipe, head + i) = *buf;
--		buf->ops = NULL;
-+			*pipe_buf(opipe, head + i) = *buf;
-+			buf->ops = NULL;
-+		}
- 	}
- 	pipe->tail = tail + nr;
- 	opipe->head = head + nr;
-@@ -1338,6 +1344,8 @@ ssize_t splice_file_to_pipe(struct file *in, struct pipe_inode_info *opipe,
- 		return ret;
- 	}
- 	reserved = pipe_reserve(opipe, splice_read_slots(in, len));
-+	/* Read into the slots that the buffers will have in @opipe. */
-+	pipe->tail = pipe->head = opipe->head;
- 	pipe_unlock(opipe);
- 
- 	max_usage = pipe->max_usage;
+ 		if (sd->num_spliced)
 
 -- 
 2.53.0
