@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621639;
-	b=SPg1QBkdgF0L/OYLuUjDH8x3p75tIWJu8ng4798HSYwbMCS/PO/vn8kTcw4W3fKjdHCs
-	 /jdJupKLLK+XZTmTThT6qq/eX2fnwBJYpiuG90C5AgfpncJL3t4ka0VglUFcrW9jvWuq6
-	 k4BHELGrdjxvr/sVsVvvhd71oNnaVZpu0ri2+u5z913KvA2F29Wwj8h3m+duBgcxX8dDN
-	 jsrEkg0eN5CD48TksK0ExxJ1IxMYbsuBRqxxYZSiuGqENHTmCCaY/amiHKFHRdhDSde51
-	 gCNed55h4xXktijqSZmcNYeDz2es++WKEPQqngzsm4LkSGrV+ZWs3S/vuviaoY1UvYw==
+	t=1797621643;
+	b=DcpuoSkURIn2s0cYyfcxbiHs7RdWhngViB79SNFC2w7KQjGIEk5w2ZqEf1FXOQn5XY9z
+	 rpOizCxfRh+RM6M+TlyYVHdB4kFL7mnKFmLxYiO3JlNbXfedWZcnMLsqq3tj+YYV0u/vR
+	 loMrK2sZY4ROvdMasVReAMONeBKtGQBedKCQL5gAwoi9oArDJjFJRiaYjnMNG/wch3SSY
+	 1Q99SR0CVInMpicwWvYZgv0uPPXFWnsaF/RZmKlVgmhdl7XiaTv2q0UlX3ATBVQ98DHXD
+	 uEo096Qnb3VsRYqLrhC9ck7DCG4NOrRVUSF3KXgteY6H8qfRbeR3DwO0/JmiO7e1SgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621643;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=H1a9n2P5mO+0v8Tztk7oKzHwMSL4hLS4YK8tiAq2ISo=;
-	b=KJFNMAKCSxCCzVGAVRaO5+Q7d3oxD3Fo5Ljv4Xx2FLqL1LFhgNAue1OYvwAPBUzeKwWB
-	 6X5+5fhsVeNTSqbofhhBN73HGT1Z9aRvRNeMuM7n/6HBn/DQRKWl3ViXSbguQIT6M3W1J
-	 hWDXJrwXijiuuk9+r1AHC+zwAVcMrvb7Bec3tuXijfgvNGKuwYxBekV1yVC8r5o6x+YXa
-	 07DWJz+gutDNDEPhgw7R5iPT+tPmQn3m9E2xEQzSSosh5by7Mme6xPPvba3Jq5Iqf36Oj
-	 1QbMBy1jJZIaJfLp1+1KMSodsDV9yBAqhSvHnJvI9IdUum24J6pK9obZuib1tf1cLpA==
+	bh=d7//R0gswSOL4xLvrAznu2SZnyHnB0CMNadvMZzC+dc=;
+	b=AIkVo6Rxks3Pufa74d5Da1jAe1aHRcDDgs8G+BGcLUudL6ZnYLLeZmNuct80yWv2DTb1
+	 MRbnZcDIy5rnlCtvNZ0aYe86OfKvRlQt80v1hlKjUfNnFfEXj6X4YP9Wl5rz9eHd0IpOK
+	 tGpPUr8oeNUwuUFF/Srp9RiX4QpqkGHlMJQ6dj/IIs9kUvKxZ1TpPudGarJkMnECCLasK
+	 lv/QBESeGeEXCWhapO9cVzat7hpf6dpfwjicV5kYdLvOtkSyqIVLFVu+nPpiI9kuZwnoz
+	 D5XVru16sYRucfTDShyCYRykAv1RH3rZ4I7nQOdebR8dg4+DxfqSNzQlQxCRY6ZBoQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrPGvDlI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1pAEc72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489A3606A69D;
-	Fri, 18 Dec 2026 19:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9394606A6A7;
+	Fri, 18 Dec 2026 19:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrPGvDlI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3BDE1F000DA;
-	Fri, 18 Dec 2026 19:20:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1pAEc72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FCC1F000D9;
+	Fri, 18 Dec 2026 19:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621638;
-	bh=H1a9n2P5mO+0v8Tztk7oKzHwMSL4hLS4YK8tiAq2ISo=;
+	s=k20260515; t=1797621643;
+	bh=d7//R0gswSOL4xLvrAznu2SZnyHnB0CMNadvMZzC+dc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WrPGvDlIQWuvv+IB2A/t7A6gY3OdRqTEvhzfcn581YIZKl1Tu8BQCbX/F+tsslapB
-	 mn2SqK1IUo6fKZx3Pp9XFkOt4i59ympEAam4KJ1u2gxvUxBfCLURTgmBxQ2lGF2LSh
-	 r/BPwU+zkrOnFgNHonJTCRxY45UvQbsd/0rEjcjq7G8sMM7yoJSoNjWqW0eExZH/T1
-	 xeTSGJSVofoPuEJZWE/5WxF1/x2XmZIxQ6D7/TDlDF3k2QcK5xSc6K832fFO31K5Do
-	 PVlAS613nXqX47lOINXnj85vKrA2SzRyEeRovQEQeey8iPUwZy2z9zKJH8R7x3DVb7
-	 NRZ3lpBkWTpjQ==
+	b=g1pAEc72Mc6nY3swux4sXoGLGgYpaiva6E494SwWrbtib8FA+l+woX8Jyrm/S3An+
+	 Pz/dlNTC9c5XZCyt3w4wuSLP+NcQ68XPbe2zazPAI8MpVqoPTqjEI/m5lP82C8q1L5
+	 nu10xUn/cw8OFFT22Uxs7HohAK22e9sDQ27op2FbxgONo1fkgtdul/hlVByRwKl+0b
+	 IDkwjDoRyO4mkbIVwNnIvRmPrZISfMMFCdp8WuxgoKpmJ5191snMdZ+E6olgzwG6RJ
+	 MjcE8XFetXb9oL1bEzUq/oG1+HF4ym+fDwlNxWQzmwd1zKd5d9QDE27oTJvL/YFzoO
+	 DlypUmgKRYWCg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:16 +0100
-Subject: [PATCH RFC 18/83] splice: add helpers for the private pipe of a
- task
+Date: Fri, 18 Dec 2026 20:16:17 +0100
+Subject: [PATCH RFC 19/83] pipe: add pipe_is_private()
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-18-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-19-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,132 +70,112 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3243; i=brauner@kernel.org;
- h=from:subject:message-id; bh=tv1KZRW7d66XhGwoJA+lNCvFW+u4LwU2GJLreUc9az8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa6Us9SXmMzv3U3VQ+thFR9E9NqPRF3wc4s2
- /CMU0vFgd6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGugAKCRCOsFbVPuyx
- LZ7xD/9JzRFcs8JrNKpYMu0OWhPjMUkkAs2+Kjk7hFy6fxFlGluky9q1zj5Ev450CkEoNzjPXbM
- 8SdkNad9VLuaTn1jaV98Yb/8ZgnIERp+xf9JojAxAHxdpVAqBH7txZK1RJwfodcgnnl99njSnLD
- 4ulhGxN1YKaw4bGN/SsvT9BvARL/DrUnK/+Lqdla0cB2vCWIIHDO3IshjGz9MQCrqJ6swwAJvXJ
- 0ozKq7nqdtYUOjooAFR8qMSDvKdaNAlIpRPh9UYYki4bv/UNFFqfJHjFlSDm6uVUixqWEfq7DJf
- vVAyeLUesDjSiZzl3af+eYbxVJIX0RttycULSPZ6557V2Fti5Z2DH0aK8G95TQajeRckeAAs2au
- ZaKiIEGuzyqFhhbvWbrsbLa61uT24q1bxmnlL4P1AWWospPwUAaG0GbhmR8hd4nlfg5wr67VApC
- U61RJhpKQkQXxp1AjrUly+1i7yfcGDFaTv3c2+VY2LQj9AD+S/2xn8xXJcetEgljUmsmgPbYt9s
- ChxdgP7u77gh9dqxtC/JHy+XsNiy+7p0jaNJuAw3mhhvv/NKUlo4NwotwSfNrc2DyVixNp4Smzo
- v+rs/Iasglhc/7HpFYHjoICm/M/YqOdk/OxYwQ9H/8aS12CVONGUfgpgzJ3TlPX2yTf2CYMjgxv
- GRg3AEoRS4oUyEw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2757; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=zFfZmAjpRO/t+Q0hDrJyV8xMZ9RY0wRbspHcgAKBTZg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa8jaB4VUi4aHpX0LOmpYQDntmb/5RqShcuC
+ Zimtc+1RgeJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvAAKCRCOsFbVPuyx
+ LV/9EACEnz7SZmkrsUVpaJ32TeQJDaFBt6sL1QPIGs/uOtZGZLN9sqaJRWhFQJJyS2anZOHHK3k
+ sOr5i+L2F8ifz1cn5c6b1i49MS4Urt3vhlKyxA4yV2UQq8hLYb53Ezd4/xzL7888yLaUR9FZliu
+ /4/MY/i4Kvjn7BQP4IPuLdmsrEVXZ2JaLZblYQLFxtz1JJjnOi92QWFrVRD/JYyVvT37ICDJLj+
+ YD5hlyG4LxWNqgWxs4787gYm65zSx1unzMmlCB09XqqCdtAlWkjLw0F6oohYhLM8sp/GqQgoifC
+ ULQbh+0MY4CGsTS++J0kNEKVDnytTCb53zbDIn0QRIoTZFA3VnokQ1FBvCbKSJBY8dlNKwBI92z
+ JCWezHyp3oKSbHWrNVPQeJJZ7ei9Wgw2sHUcd+sat7UVxjib2rdhgC9tZw//tE0i+c58qccQNDi
+ CDQDunrjuCsYPbLCyGztROCDr68MG+qHizRYX2Crg1XEVKIMbZasUvIpelfW6R9W0NUqFSFVAy2
+ um39F2GNocdPrFni68jm12tVkBivlo7R6Tt/MY09yUfttwNfateSoRJ065R+3ZF87YpfbUCjWYM
+ ggy8FOzdQNi9JOiiamkcqqirp56qgJeAEbjcKTW4xUxUWOpND+2B0SVh5HBK1r/tRwzOiqWiQ5g
+ g0PvDXkdRTl29Tg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Split out getting the private pipe of a task and dropping what an
-incomplete transfer left in it from splice_direct_to_actor() so we can
-use both for splice() into a pipe in later patches.
+The pipe that a task splices through on its own has no files. No other
+task can see it so it isn't locked and it has no writers that would have
+to be woken up. pipe_lock(), pipe_unlock() and the splice code check
+pipe->files for that. Add pipe_is_private() so that the check says what
+it is for. Later patches add more of them.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 66 ++++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 44 insertions(+), 22 deletions(-)
+ fs/pipe.c   |  4 ++--
+ fs/pipe.h   | 10 ++++++++++
+ fs/splice.c |  6 +++---
+ 3 files changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 104573339537..4acca4516b95 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -910,6 +910,45 @@ ssize_t vfs_splice_read(struct file *in, loff_t *ppos,
+diff --git a/fs/pipe.c b/fs/pipe.c
+index 46cc273ff094..b2fee64aecc2 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -94,7 +94,7 @@ static __always_inline void __pipe_lock(struct pipe_inode_info *pipe)
+ 
+ void pipe_lock(struct pipe_inode_info *pipe)
+ {
+-	if (pipe->files)
++	if (!pipe_is_private(pipe))
+ 		__pipe_lock(pipe);
  }
- EXPORT_SYMBOL_GPL(vfs_splice_read);
+ EXPORT_SYMBOL(pipe_lock);
+@@ -107,7 +107,7 @@ static __always_inline void __pipe_unlock(struct pipe_inode_info *pipe)
+ 
+ void pipe_unlock(struct pipe_inode_info *pipe)
+ {
+-	if (pipe->files)
++	if (!pipe_is_private(pipe))
+ 		__pipe_unlock(pipe);
+ }
+ EXPORT_SYMBOL(pipe_unlock);
+diff --git a/fs/pipe.h b/fs/pipe.h
+index dbb4f2b666e6..0ed0ad2e1a17 100644
+--- a/fs/pipe.h
++++ b/fs/pipe.h
+@@ -4,6 +4,16 @@
+ 
+ #include <linux/pipe_fs_i.h>
  
 +/*
-+ * The pipe that is cached in the process for splicing without an explicit
-+ * pipe. It is allocated on first use and lives as long as the process.
++ * The pipe that a task splices through on its own, see splice_private_pipe().
++ * No other task sees it. It has no files and no writers and is never locked,
++ * claimed or waited on.
 + */
-+static struct pipe_inode_info *splice_private_pipe(void)
++static inline bool pipe_is_private(const struct pipe_inode_info *pipe)
 +{
-+	struct pipe_inode_info *pipe = current->splice_pipe;
-+
-+	if (likely(pipe))
-+		return pipe;
-+
-+	pipe = alloc_pipe_info();
-+	if (!pipe)
-+		return NULL;
-+
-+	/*
-+	 * We don't have an immediate reader, but we'll read the stuff
-+	 * out of the pipe right after the splice_to_pipe(). So set
-+	 * PIPE_READERS appropriately.
-+	 */
-+	pipe->readers = 1;
-+
-+	current->splice_pipe = pipe;
-+	return pipe;
++	return !pipe->files;
 +}
 +
-+/* Release whatever an incomplete transfer left in the private pipe. */
-+static void splice_private_pipe_reset(struct pipe_inode_info *pipe)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < pipe->ring_size; i++) {
-+		struct pipe_buffer *buf = &pipe->bufs[i];
-+
-+		if (buf->ops)
-+			pipe_buf_release(pipe, buf);
-+	}
-+}
-+
- /*
-  * This is a special case helper to splice directly between two
-  * points, without requiring an explicit pipe. Internally an allocated
-@@ -922,7 +961,7 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	struct pipe_inode_info *pipe;
- 	ssize_t ret, bytes;
- 	size_t len;
--	int i, flags, more;
-+	int flags, more;
+ void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+ void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
  
- 	/*
- 	 * We require the input to be seekable, as we don't want to randomly
-@@ -936,21 +975,9 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	 * neither in nor out is a pipe, setup an internal pipe attached to
- 	 * 'out' and transfer the wanted data from 'in' to 'out' through that
- 	 */
--	pipe = current->splice_pipe;
--	if (unlikely(!pipe)) {
--		pipe = alloc_pipe_info();
--		if (!pipe)
--			return -ENOMEM;
--
--		/*
--		 * We don't have an immediate reader, but we'll read the stuff
--		 * out of the pipe right after the splice_to_pipe(). So set
--		 * PIPE_READERS appropriately.
--		 */
--		pipe->readers = 1;
--
--		current->splice_pipe = pipe;
--	}
-+	pipe = splice_private_pipe();
-+	if (unlikely(!pipe))
-+		return -ENOMEM;
+diff --git a/fs/splice.c b/fs/splice.c
+index 4acca4516b95..55e7693c43e3 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -401,7 +401,7 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
+ 			pipe_buf_release(pipe, buf);
+ 			tail++;
+ 			pipe->tail = tail;
+-			if (pipe->files)
++			if (!pipe_is_private(pipe))
+ 				sd->need_wakeup = true;
+ 		}
  
- 	/*
- 	 * Do the splice.
-@@ -1029,12 +1056,7 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	 * If we did an incomplete transfer we must release
- 	 * the pipe buffers in question:
- 	 */
--	for (i = 0; i < pipe->ring_size; i++) {
--		struct pipe_buffer *buf = &pipe->bufs[i];
--
--		if (buf->ops)
--			pipe_buf_release(pipe, buf);
--	}
-+	splice_private_pipe_reset(pipe);
+@@ -683,7 +683,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 				pipe_buf_release(pipe, buf);
+ 				tail++;
+ 				pipe->tail = tail;
+-				if (pipe->files)
++				if (!pipe_is_private(pipe))
+ 					sd.need_wakeup = true;
+ 			} else {
+ 				buf->offset += ret;
+@@ -807,7 +807,7 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
  
- 	if (!bytes)
- 		bytes = ret;
+ 		if (tail != pipe->tail) {
+ 			pipe->tail = tail;
+-			if (pipe->files)
++			if (!pipe_is_private(pipe))
+ 				sd.need_wakeup = true;
+ 		}
+ 	}
 
 -- 
 2.53.0
