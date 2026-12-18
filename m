@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621624;
-	b=nwBBcwoee6dC46F+bZmqZkD05GD0jCdXTJ7GJmRtxqV+828yOKbcWZkIEOE6v+VexoPs
-	 bGjQDguPbVD8drbM8AKk83sDyB9OWdc8puhk38aAYS7ORRr4NW7MBZ7uH5iCg1B4uRxT/
-	 KMzanS4Txnbya+RcOvzP4px7PEN6htNTXitTip1cKM5caN0jfrOsjBUoBlS3reWdtL6Qv
-	 n+imNSdkUapXvsLPszARHJX10Jqm/0A3mW8XcDNI7rRYSx9wifgECdK8LW5oxv2B5kTh2
-	 hIdu0OhjUIWC1HGLlf5/dJC6WKiU+wk6EEdH+oIzGeZChavFXhopdI78cmSNFDfXvBQ==
+	t=1797621630;
+	b=AxInITsrX9z6FPuO81SpS2+CFCijWf3i3XhSMfRp6X3MGaKTwZgojlOKecove7KIuTXa
+	 qDgJG3OVBmpmQLBu5VDxozQOh0XiCaMEUVl8LTjKMkRONr6KBq75Gm/mTO1hSe+txnyzb
+	 GreF7k6Z5uFYgaHmve6FvBR2b3zW0lTPaXEm/NvIRAaff/lOXptIrWMwYEOH6pVVWICsJ
+	 IgUQ1P1ZGGq/UG3cMk8TN0WWQ3xxLAQeyXHPRc2xLYQiKqy38JJnu04bokcw5ztDBGEF0
+	 ykSSOFur51ycPMMfwfzWhXxbhM+B5Y0AE7xJNyPnzxHPUlN6lLysmnKBI6huXn8ROgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621630;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
-	b=vXrxvGHOwnPpdI5fboAlO+valsP/dilw7baYDsetj5XVhIJ10RoZnlKs+gQs4LYfX8Di
-	 8T8D6M0X6nKeMbEk7QFwXgl2xDBMTay4/GzrfQsciF+2l7Fna4BMzXanlrQZ4TXq2wxDB
-	 jTPsk/9/g+iSpEHrlfT34zg3dX3uIe/DsbNdAEY3XRxlCOlijdJZRMrFEWQG9oUfBjn7a
-	 xHgqHDPYkZ3H9Q4PU1o9+rIOGCp2fnYxHjRoXPcpmjoro1zpmrK5eB3rD9+0VJnQojoJj
-	 C1HoL3s+j8qBPUKGoX6HxWiOlG4zPOlwxjq3j02TBMn+Kkcp+EQ4so7JnKLBDod+wGg==
+	bh=BBKiJlA5mDynmUrfWzD5EbSlI3oQubpyMrGxMeNRE3I=;
+	b=SEruhEl1CJkhkX4V2gSLg2QN5R+Kgl4lxAZmhosLpRhHEl0YY0Ww+Fvx5D23k6XeCvJ7
+	 7gwBrao/B73AS2VaBeLI4hP08iFTx2dHodXcDWqtCy6B2KhAJb2PwjmadUwRnixgzQ61j
+	 mlYkhv5nihQoe4llQmGVWzMGLxiCsGiZZqZr6V+/ZgkowBBZkZQHpBpjhdX1P/83CV7g2
+	 Elc1s1h0S+xJ9/amxw/JwQ0ISjuSdnRe8lVLOxYgzuPPUU+nfTWoyMEYCz6r9gwd9SxcK
+	 nuiZ6Ow1NwdE47LCQVnq77MtOEuhcDMM90s7yRRz6XDmHE2HqyZsg/GUbaTWcpudjkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQlnXQk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLt0sm97;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D370C60A2615;
-	Fri, 18 Dec 2026 19:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5779606A333;
+	Fri, 18 Dec 2026 19:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdQlnXQk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCE51F000D9;
-	Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLt0sm97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CDBE1F000D9;
+	Fri, 18 Dec 2026 19:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621624;
-	bh=CfWyknUkhXpiiP+ghQ/LYEulZwYI75st95NsWok44uc=;
+	s=k20260515; t=1797621629;
+	bh=BBKiJlA5mDynmUrfWzD5EbSlI3oQubpyMrGxMeNRE3I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=UdQlnXQkGQzDQkbGciiyQFmA5mB2V+3NZS4X7kiHHQo3Cwt7FJC08gtUr3ZQRIEgx
-	 zIuVsszXFr2nt9julTv2XlBJBrapbyOqMwZl3r3R5SOxBDXAFrgYRNnLe1/fMPs6Fm
-	 FOK6XcQ2BPwZljIzLpkaHvJoWJ8NFxTbD1ujsfGR3ClPB0hEhcfxbueNNnFP1bAdfx
-	 PlDJsF+lILrsIC3d3+VG51CnXKwkONzkaSKxSvFrvYonDUTy/77CWepNIwVPykg2jb
-	 7dqbm+gsi1sfUDZaZHYnziM2Hcx4M760Ba/bYgSIMIeXxWVk5QZR6gA46PW6TrfClG
-	 qZBcRV0oZKhqg==
+	b=mLt0sm97DwTcx8tHR747DozE7BqLJh42JybVEaseMVI+epndjffN5MHBZcIp25sfd
+	 KTdJM7mk+D4MGKeOgRxl1Ifk5EdqtKlJ+VikzxtvI0Nv23SSjqSamlBChoh4V7dMUZ
+	 FPzgkmSxkZh8lACakQ7i4ItCWeyW0m+XRYIdSMGcPfDKVtaTIRKzZIpBqSk8pHv6QG
+	 ivZYtzbMjCMv8vZ24NhstnSmgVYQzTxLkYehU3qz/sGqx7ZQ/qPuZa5HOguUCnGNld
+	 m0WEbDOCC9e8GB+DdyZrkk8ThgAwTXv5AWP+pwmBXFJjhyMcx6PlM2aSZitRDUuiVz
+	 62RefaqAcrynw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:13 +0100
-Subject: [PATCH RFC 15/83] pipe: add fs/pipe.h header
+Date: Fri, 18 Dec 2026 20:16:14 +0100
+Subject: [PATCH RFC 16/83] pipe: add pipe_double_unlock()
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-15-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-16-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,88 +70,109 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2032; i=brauner@kernel.org;
- h=from:subject:message-id; bh=p/C30fOuiT/yLzt2Dkj26yvhNtoMyY6NdxniK4wamb4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa2CO6Wr3v+bf1XlxqDcDvXedQ425UEZlE5o
- EvtL2m+hQqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtgAKCRCOsFbVPuyx
- LefTD/oCAs4dhLTs7c8B2VdsiXYxbWo4GUhnM93Xt2b7nIpsk2k3yJF8sBaeLGHYCEnFl4hGcA1
- l6FCCJGrlHGWF9cPqSRb7/AGH3W5zvCOpgJM2ptctUW6MUFXFYQAnKwq5etpKLytn13RndJTgrR
- UQmxTl/26LICUePLQGiLhWd6j/lxztEkqdF3Hyy/iCfmlCesxp6uh54qpoUCH3EgYvhULMbxx1Q
- 4QJNZOpwKZYHVW8CuM/Rik1lvf+GZVYdD4zbzf9XWcszMcUGzUcVbHMZ2uffFJnTK0dxCBBNDFl
- hBBfvj8571qUS7wHQT60wR70cDslQdWVjLTwZrBbTJfUf/xDf5dABtWSA3yxZVfjXQuM5vMMHXI
- k9GCs8HeR3w8t5csrfN9/5/jvESGZTb0hJ36PRctqZrIbVIH4FuEW2EFqnDbgwgyKd2e6kvwem1
- 32E8wnIG6kkLeS6HvMQ3AQWWHKdBVTzgyiQFtRmHqy1vaMJtDr0p4loP0hgKsM4uG4c8ksxqG8w
- 7B7eUtiOAjTBZVO26C8Iu5fQTC+WVqZ7cEH8G7u3FZUWbTSYc2jBrNBv82LEsZuee/pEwkhOaXs
- gSVEbXDvOOers/yCfLJj2f7LV9DD0qY98f28Di4lbJcBkDjkLeXX7MVUAQ3mQQ4P/HMuiJXLE9f
- +sxsXEoe/2TEX1Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2538; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=BDOtGyxu0qvKHKHwq5a0gbXRHDqltKLGDDyOaf1U3Ww=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa3diIQFiAPBho4efv+dhApMFAarq0siFDju
+ lTJdLiPCZWJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtwAKCRCOsFbVPuyx
+ LWIeEACyya9fYGQUx0FEFIf8BqGs/lfBXLn5kkKWu8G9OyU+0RZtoZfNMJ0w4draDBuSb6HusRD
+ g9THCfvvPnbBeL4xlyVQ2T4b0L6DRleT9/Qy365fgkmTdGuWuhyYUimzOy7wZmujHckVTZPWMku
+ aVGA86nMmCPshsRHcL5+A+t/Tm2M4wCCyyMCDowkg60IW9HogkIXIy8bYmnaUTCIfyvr8W2Hl6e
+ Cst2ZtPGFiM8wSYY3ELZdSBe6CDf55knNhJGoBRtzjmkWeBF3JFpF2SlfzIo6/DboQzgZt+/yKD
+ 19ydYKXPONIm2FKXIUZye77DmuPeeI4oCFBnUNCv0x+lA2mqBQsEO30FBZgKB/5IqVuVTUj9EBA
+ 04fry2sNvM8NCmJdjINurTieYCDnKm26+6VWdD5UiIsF2wTxzZ92TgoVxJK6zYDYfGa8e/9a+PR
+ i8PC2zBGqniGx9MygodcbaLzitxcN3au+18Dppvdqy5v5+X7iVtO/ScM8LxohEgZnNIFQ8Xm0lM
+ Zbksv6MbsJWxDWEB3A3jkCd+jvNXGy6qfxtnEj/4vU4MBFYX/bNATSaGywpfqD1RBbMqjZM3QvZ
+ 5OX4LMjVXjd+1ODu5b64qf3T6ZRY8NJMF5flkpaerES/gQE5PXi7hHWRjk/5YJct6Kxjm5OLtEN
+ uEQ37xDVLG5Ciww==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Add a private header for the things that only fs/pipe.c and fs/splice.c
-share and move pipe_double_lock() there. It has no callers outside of
-fs/splice.c.
+Add a helper that unlocks the two pipes that pipe_double_lock() locked
+and use it in tee() and in splice() between two pipes.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 1 +
- fs/pipe.h                 | 9 +++++++++
- fs/splice.c               | 1 +
- include/linux/pipe_fs_i.h | 1 -
- 4 files changed, 11 insertions(+), 1 deletion(-)
+ fs/pipe.c   |  8 ++++++++
+ fs/pipe.h   |  1 +
+ fs/splice.c | 12 ++++--------
+ 3 files changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index ab00d4d822c7..87eb1bc4dd19 100644
+index 87eb1bc4dd19..6cf7c995a6f3 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -32,6 +32,7 @@
- #include <asm/ioctls.h>
+@@ -112,6 +112,14 @@ void pipe_double_lock(struct pipe_inode_info *pipe1,
+ 	pipe_lock(pipe2);
+ }
  
- #include "internal.h"
-+#include "pipe.h"
- 
- /*
-  * New pipe buffers will be restricted to this size while the user is exceeding
++/* Unlock the two pipes that pipe_double_lock() locked. */
++void pipe_double_unlock(struct pipe_inode_info *pipe1,
++			struct pipe_inode_info *pipe2)
++{
++	pipe_unlock(pipe1);
++	pipe_unlock(pipe2);
++}
++
+ static struct page *anon_pipe_prealloc_pop(struct anon_pipe_prealloc *prealloc)
+ {
+ 	if (!prealloc->count)
 diff --git a/fs/pipe.h b/fs/pipe.h
-new file mode 100644
-index 000000000000..3035206c703f
---- /dev/null
+index 3035206c703f..dbb4f2b666e6 100644
+--- a/fs/pipe.h
 +++ b/fs/pipe.h
-@@ -0,0 +1,9 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _FS_PIPE_H
-+#define _FS_PIPE_H
-+
-+#include <linux/pipe_fs_i.h>
-+
-+void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
-+
-+#endif /* _FS_PIPE_H */
+@@ -5,5 +5,6 @@
+ #include <linux/pipe_fs_i.h>
+ 
+ void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
++void pipe_double_unlock(struct pipe_inode_info *, struct pipe_inode_info *);
+ 
+ #endif /* _FS_PIPE_H */
 diff --git a/fs/splice.c b/fs/splice.c
-index fd21231193f1..455c4e33ae82 100644
+index 455c4e33ae82..104573339537 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -38,6 +38,7 @@
- #include <linux/sched/signal.h>
+@@ -1702,8 +1702,7 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 			 * managed to process any buffers.  A zero return
+ 			 * value means EOF, so retry instead.
+ 			 */
+-			pipe_unlock(ipipe);
+-			pipe_unlock(opipe);
++			pipe_double_unlock(ipipe, opipe);
+ 			goto retry;
+ 		}
  
- #include "internal.h"
-+#include "pipe.h"
+@@ -1748,8 +1747,7 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
+ 		len -= o_len;
+ 	} while (len);
  
- /*
-  * Splice doesn't support FMODE_NOWAIT. Since pipes may set this flag to
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index e56d8f264c15..3619f650d1b9 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -315,7 +315,6 @@ static inline int pipe_buf_confirm(struct pipe_inode_info *pipe,
- /* Pipe lock and unlock operations */
- void pipe_lock(struct pipe_inode_info *);
- void pipe_unlock(struct pipe_inode_info *);
--void pipe_double_lock(struct pipe_inode_info *, struct pipe_inode_info *);
+-	pipe_unlock(ipipe);
+-	pipe_unlock(opipe);
++	pipe_double_unlock(ipipe, opipe);
  
- /* Wait for a pipe to be readable/writable while dropping the pipe lock */
- void pipe_wait_readable(struct pipe_inode_info *);
+ 	/*
+ 	 * If we put data in the output pipe, wakeup any potential readers.
+@@ -1827,8 +1825,7 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 			 * linked any buffers. A zero return value means EOF,
+ 			 * so retry instead.
+ 			 */
+-			pipe_unlock(ipipe);
+-			pipe_unlock(opipe);
++			pipe_double_unlock(ipipe, opipe);
+ 			goto retry;
+ 		}
+ 
+@@ -1860,8 +1857,7 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 		i_tail++;
+ 	} while (len);
+ 
+-	pipe_unlock(ipipe);
+-	pipe_unlock(opipe);
++	pipe_double_unlock(ipipe, opipe);
+ 
+ 	/*
+ 	 * If we put data in the output pipe, wakeup any potential readers.
 
 -- 
 2.53.0
