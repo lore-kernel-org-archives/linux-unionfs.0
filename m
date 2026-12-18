@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797622502;
-	b=w5wXvNt6sMouMBA49DzatwL3c/SX6QNhr5bnQl5BrlciQa4ia3JWNrGZByyVW0poigkV
-	 6hK3uWgHYke3zP93RHLAbZhZwD7JPM2pTQSQqBRV3PJTa0u0YS8lki9+4DpnKootZ17md
-	 uvgHqClhDzEd1m+ACT5gq3VvP809nuSFjnQpCdsYoHQRqjvJ/yCf1nn1ghKwAdoyIUbYh
-	 /DDv4v3Rn3CxQiSy6CxH7/B8fhYNRu+01VjaoYd43W95QKSJh510ywA501p8BDTu4IKFx
-	 fXeOyYIaSFm84QPiVlK5z3qGI+N1IpzzEuoXZaUru/54ji2lRf/n4mLdnt6Wn6fL6mg==
+	t=1797624118;
+	b=G+QrrsUlgkA18K3iO3AQ8EnbqnvmPfrDbg9NS5lkSO+X+AnkceSieuaekbSthm+rKz37
+	 vVtbySqLswJMbckgY9DKUmBXhOzifSQeexhzhJFVFw4QlieAw5x9KnLviZM674tswKy3W
+	 xYvX+lWcKuexSTqOQ/Y9B5rc/ZP2H5tesaWisH5V847WdtFpfTPXwFoocz5BbEI6Iiwbe
+	 d6pvOkDEy/MHmpkH1641vaTO0WwBNbIq/vqzRwCM7+JEgzrSbDC7gYAY3+hyOBi3PzD+g
+	 CK8Lz0PYwt+xJEJ4gerBsaHaZM+uEm5F1uIpiK9M0SvIArsZyVo2mJgllFS3DSZLW+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624118;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V8OXj621iPgI286w6mgiQwktkSjyFoRcXj8eHqFIslE=;
-	b=GgMsNYWf5GJmJC570iR8ksmQFJyK/64c1rTcKKu2d+t/0v7IOOSJIbwubJrslgS8/Ljj
-	 2o/eWfYdaKW6CcSjcEi4eme0Q524v6pk94rfdhvP/mSBBWeIXTDS64NqPp8D1tCuXqjV8
-	 T1uGOUlN8lW73znY2Mph7vAW5dNCLjdQ1Uf/cUeC/UJ60u0a5b+64HA0znyQ6QdRYfOqB
-	 sJ420gOzC87IMiM48kr77yIi+MIDZExKYySdeoEY36pJoE77Wi4bnmJ9Hx8LKDZdqy8e/
-	 uL/1X9MQbTFYyjxw42SARLdblfroRIPWkSf8U74ejlcuXzJ3eMO3tzZLdo55kRNDGqQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SpR6UD4t6dmH+/K5HowSlH4vmxFategn+aOP2VTCNkQ=;
+	b=kiD/BPZlc9QwS63N0z8Ym6+V021Htcel+Lw0JzQ61iz4w0vlyoIE22QoeTDYNX5zaM0e
+	 6MpSDLzWZum4agspeKO1mdUC51DK4LYJDPnpdd4Yz1ApW573PXEac9yOT1yy1qP7cGEEr
+	 +JGUoHWeOVVqaE+osh4Mdp5EE5/LUPcObu150AwYBClYjy+2txYtlWuEC4hBicmuTM+fu
+	 3EwSAfXOp+xTO/w2UToUSqFg6tDK8LH8B6fS0xIky0fXiV5OY0uQSAFtoBFROEFH2G/+T
+	 WXraS3wpXzLZKcS1iFWAKPUSrMBRxWcP+a7t9gSSVqYQ/RNbsDlNejb8ckDknrppJ8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGWda75;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCh6xXB4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4ACC606A32E
-	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 19:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4ACC606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C621606A32E
+	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 20:01:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C621606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGWda75
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so2986678a12.1
-        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 11:35:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797622500; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCh6xXB4
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so3479470a12.2
+        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 12:01:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797624116; cv=none;
         d=google.com; s=arc-20260327;
-        b=pRDlpvdu5ACrujksIiwirHV18NPD8L5RY/Y+enYmOMWsrJIPYQtrC8G6OHjwEOC3vU
-         0U/XWhJ3g0Na4PN2fZWK1EtorfKU0TUQ77bv8cHT3aWHWHWQ+yud+t4gcPwCxcJ5FadT
-         W6WZ1J2CyorNZuizwHj+XqTW+r0KQ9Iw8v2vrG+owzv7dArj2riZcBq6IHETFWxdHAOX
-         yQSA2rlYEIRoFnm1m6EjyHZWWbpzo78bYIwUcugNYsC+7yCTA9e60hm2uazgX5p182NF
-         wY6cm/u0vyOkO+jKI7y7TZi5CRBScsof2YRkQ1xlWlk38LjzTdL5Xu5iNB9jZn/YHcAf
-         KFQA==
+        b=WgdqonOHGgYxS+kzguogq569ovkF71pmSaNrfJRyz51UqKUerNUb65YZQA1lFk++Kl
+         F7q1w2DnQx4OtIF9nMd9DraJvcmYNwRsWXjwBeEgOJ8M0XFBD0qW6y9jPLE7o/i9xpw8
+         lkSvJGXXAefT9V0h7RyGDkozfTNleu1HdJ03E2kf3l71gkopSF3lOZK5GifmqUQId/8J
+         OMgFAvy09YgdQe863oVws/Do3O97NmSsK72gFtSbRL9+BVSHguMbgvx8P9/9GDUn1aff
+         EN0lTHxqVTO2y0aiggJfevbCgxMgcAFTAj7SIPOP5y/SYxKNtXICZGZtL6AT5LhuP4DQ
+         qB/Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=V8OXj621iPgI286w6mgiQwktkSjyFoRcXj8eHqFIslE=;
-        fh=Iv2CLsRnW1U9N91G1TdItoV449eVsKGlMpkaStd4SqI=;
-        b=Q6rZE+YHzQpcA4DsQwCAr6lsTTz1Q3RFT+lVuVGH7tPcem408LHoQDjxI5hYemxUyY
-         OIzS2JhplohRDPABWAgQYkbAZhBmVEZd5LFJRvfK4FHtBdNbG6zZLBgEpbD+a1zMKRwh
-         1B9xM8hsFLnmJXc4ClJErDM81jXhr73r2g2rufWK2Ab0C13v1mUtkZ3OyQ7kO8OowIex
-         EdCutwN2suyTXcdffa2tKG/VAX/0cZzGBDYwRTjglWtaMoZy/uAe1FklU8u4UUxq4xsJ
-         y/KfqLariYimFTk1w5xgxmWfPI7rWUaj+cPhm6FNaIW0RFYckxbZ2prsn2Ak7HAbs/sP
-         DF8A==;
+        bh=SpR6UD4t6dmH+/K5HowSlH4vmxFategn+aOP2VTCNkQ=;
+        fh=YmHPVSqwL7yRG+vaGeRbfwg3rdDQReyhoWVukUCLPZk=;
+        b=SUICY+VaxUeoA9Gs3Xmh9qgYXv7FYiU2rNg5ybWqFUtkjAZ/7pQRhxdIbvb6OFyahG
+         2j6JfJmCuWrsp8BqA/wQO4SzzW4TqC/OJyy5OONLst1+jvWqZeyBa/1MXuJc88Im8M4Z
+         Kk1ocX22NS9e04yvWa2hEn2U1dtr+D18J3UepbFy0vHj+zQQoBsGzZXYzv2waa/X43Ph
+         lifPdOvqZDEUuQc6HvuBXOpAaUGlcEt+DoXyZG8veaAX3wR10QU3QnJPoigLKJXLppDh
+         CNvEZny6JP/+VVg+3dznQl+ui0t5N92v2rbYjrBVaq/neqo12U6SK0n3KLrIEmtoAnKD
+         Ku3g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797622500; x=1798227300; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797624116; x=1798228916; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=V8OXj621iPgI286w6mgiQwktkSjyFoRcXj8eHqFIslE=;
-        b=wOGWda75Ero7aD4pa1yq/cgOL7zI3MgAlM1UXK0KQHtjPUqxbPimKKOOtlQLdo64Fm
-         o4gcml65/cBMR7WwVbfYgNP3xAjp8zKEySYk3Rpe33lJm1wqQzmTzr1GTJ33dtAc/yRZ
-         KPxnY6pGKFG52AVJAUIlF8peRy0tpnPW+TNPOGlQAP+xx7z+zZhVMCSp8J6JNnYg8+k2
-         I1CB61Z9HVdckcY5gMZuYvjo1DHLOnOrvNEbJfV37peCxjXeoUy/fl0FV4GgcIjofPQY
-         Iq9P5WbKzDhMnJVl0/pv0PjMsTNev0dt911dv5qVRQMAb/qjey08iNNu+BY6KF6u03YT
-         Y86A==
+        bh=SpR6UD4t6dmH+/K5HowSlH4vmxFategn+aOP2VTCNkQ=;
+        b=dCh6xXB42bO9nOr8rpqiLFdTjBpNI0JSMpYi1qs0R7Y3nUo4GbycX0aWP0HD2/FrZW
+         sHKcQU4eTUj4HY9XKyfuNDn3sKgGFlas2O+QkJofbKPqIuJjweDYsq/f5fKRUbG8Mcvf
+         dzdlwDW19Htp1T4cv8KGeZLmV/hcZaSHhZ8MdarcNO29rqRcQ16vz+zTBEsaA5mHinLx
+         jioBNyB0JQsfLkG5oZ5Z/i8xzfEYzl+/3uff59iNxKVvwyCxWTKp3swSxHilWxijMzE1
+         qpTCF+KUTEz6Wy1PugGzVQCrXJ2qW3vr2s/brTySF9vAS9rDZfzjwfxb8EIIc+U5UBk0
+         166w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622500; x=1798227300;
+        d=1e100.net; s=20260707; t=1797624116; x=1798228916;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V8OXj621iPgI286w6mgiQwktkSjyFoRcXj8eHqFIslE=;
-        b=OAYBarvxKTrOggiuADoSqEcJpw6WnipDt3576AsqT4YR4qc8h/KdGcB6a3FaONMrbk
-         LBxpEEviq/uXVFQwYiYucr0WEfTqmEk5GmLetjc6RGA459qcBqHY4Qwf627ZHcRm3Edp
-         IzAuAqqlYGlWveCzGR5bJOpv0bM4XUxMLcInMPMa9iALuEVYBTklFxJRcMyJ4y421brG
-         sb2oDSY+cAVclG2G4aOMJbjDJBlUPFCtCXTjf3QQ9CSKhD3IcEiMk0XjzvKU2Zxda88Q
-         Y7RH4Aur5dC1O6dYd7ewMe/NUfmhVwstoSjE34z3mV87sfzdP0HR2SmvA96K90rSqqqk
-         HQsw==
-X-Gm-Message-State: AB4q+uG30ANioHWOIGkwpa54XCSrJUDqq+PBDsKmFdLXsHXXmTwA0lty
-	DSfLyJ8N9oiIP6Nm76buoTI1L5uiSOsg6wrA2grkC/Fxuook3FafelAzPIjYqGTJaGBqSq0ot+D
-	5CRjm2q/RqPwEJcSfg+eejNl7XjZJI/Nn6a+ORIRDOg==
-X-Gm-Gg: AZFdTZflKBOlsMSejCDyLGwzKweY3EZSXqzISQXoHcyx/7MDopDxvPZFoD0Vg/0cKCL
-	2mRANDOIr/NlZrqxYzkVzFHVMlC/GEaPeyojWozLKbI+9GKvWPUwMUG16bbwr9mqPTp4wjHADLa
-	QO+jSdZ1hrr2kBn39if8k9wR2g66j9EPV47x8zSyeoaM07nS2hOUNKYNoAGKiSsQWzG8Q+bePGX
-	Ly0soKAYOQtoS+JwC29ab+dgFxAXajw49K0YalNmCXd4mQnqo1qyUdMiubpIxJhcNMUsfbNYZOq
-	FC5d9y15SZAmmNY1d5NJlV9ZrW5xc7RSH4iJb4UtKGkIalaEuo/MCWWGdoXg8BjZZmWlis/bA1p
-	KglcjeoRcyIYwSjhZBOk/a3R1LnKvRZQZWRoq3NdMmka/kFUHn+rB39hjdzLqDsN6j1r+lxxppY
-	J0bt1g2YJ9LmG8y3c=
-X-Received: by 2002:a05:6402:2350:b0:6bd:69a:6276 with SMTP id
- 4fb4d7f45d1cf-6cb2ec50cd1mr4284213a12.0.1797622499967; Fri, 18 Dec 2026
- 11:34:59 -0800 (PST)
+        bh=SpR6UD4t6dmH+/K5HowSlH4vmxFategn+aOP2VTCNkQ=;
+        b=gZ5ik9tR7OimgQZCDhPZGTyX0x11MC5DMwVW6/REJw9xfjqO+sUp6PRPGMG9upkRsc
+         qmfQxdmaH40e+C0lELpLlLtwV2dXuz2zPv6z+xMXL3oAf8NDfDwZZzZWiiJyXvNYzmYD
+         WWQmUdXWCtYRoEAjVsj+dC6HBq3rrpXRQhgVJ7Bie7u9m+XXfCpayaPIg5NlJzLHenTk
+         8WjpxUuK/+u5vh6foHDViPUYf2zf9wQXZZAMCpCCIbzf6pBuBo7Dd/L8g0A4p8XeTcTf
+         SARSjHl91WQePXzzV8sEFNdwiuG5BMUtEwaZARoKYlhJ3YvRzMCMnOeRbvQst/4sqnzR
+         mGFw==
+X-Forwarded-Encrypted: i=1; AL+hErHUN0N1cQChLpsWOAy6iQgmMKBPdjwrKrcS9pGdC32rPjZwouOxd+h1n5k2BC1fUVHIqC1eZBC1/rVxycxK@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs4tiFUlq/zZpl134Ag3+pX5kAoX40CXbcnqBBBjvNn8MlbOO3
+	YKf7LiAKZl81aR8QBKUszW+P4TO+c242Form2ACBSYfyLJagqMQIocLf+aaEusUnnWuvtf1KlGw
+	SGy2PtHmvvwxl8ER4ZsDeiDREVV3dlrs=
+X-Gm-Gg: AZFdTZdogHULJhkrnDmeAMbCL5oSBOfUPMDF9LjQS1E/pmyCiTwWxEZthqJVoJga4+7
+	RfJnWDT6VuyARcGsVsXUdi5BxSdrz+6bimDfXR0XXyr78KalF8RiXD603loQExmktvHQJBVIB5s
+	Jq/72k9yhol+IGIB8tC+Z4gJaj/yWKFkxcYC3ci9md5FN9vsTPfXB60ih0F7eUcWdNHEQAHAI8r
+	3ar9NAdNJ5Ee86G8qviB3gl73eNjXclv6LQUZPU0+awk1zhoXuuSiFt5vH9rSB7c2Ipiia/nejA
+	k8pbIAfj7+Dyz0ga2em9RbjHE+WflderV14HTX76/79s2pw5eKaNG1+NeIUnSuJIWWfYoU8sdz5
+	8Pnbomn45yiAImWEt66dEJUuKJETInUgSho2sf3qbip3WWiRDxzKN8FsSdWR6SEwJCFy+ST2Ahf
+	6IuLM+B9FRdohETKnOCJzz4N0PShfdFCdZNkR7
+X-Received: by 2002:a05:6402:ce48:10b0:6c8:4534:b242 with SMTP id
+ 4fb4d7f45d1cf-6ccaf49830amr1693043a12.13.1797624116096; Fri, 18 Dec 2026
+ 12:01:56 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -104,73 +105,52 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218074239.141064-1-shawnq1@163.com>
-In-Reply-To: <20261218074239.141064-1-shawnq1@163.com>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
+ <ayTp19lVds3Ih1lF@infradead.org> <1797586802.7e8df8ff7dcb51c0@bacik.io>
+In-Reply-To: <1797586802.7e8df8ff7dcb51c0@bacik.io>
 From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 18 Dec 2026 20:34:48 +0100
-X-Gm-Features: Aa3M54o6tBr1aNWjJIgRYmtB9BLZUEOVMcG6bdtzGUYrK0XB6M4FCirJz1xPJ0I
-Message-ID: <CAOQ4uxh6Brq2wc-+PnjAsrBF6zuK+jSJxMfFn4EqsBVQBQCq6A@mail.gmail.com>
-Subject: Re: [PATCH] ovl: enforce immutable on existing writers
-To: Shawn Shao <shawnq1@163.com>
-Cc: linux-unionfs@vger.kernel.org, miklos@szeredi.hu
+Date: Fri, 18 Dec 2026 21:01:45 +0100
+X-Gm-Features: Aa3M54qpixCJHo4zIzUBNoB5hzuXkzwE0ophY3jLl4cfJKzitTkEzf8vmvz9VDQ
+Message-ID: <CAOQ4uxizP9yS=yitNphPYmWLO4VveRMO6rL3FcvQC5JMyk40Aw@mail.gmail.com>
+Subject: Re: [PATCH v8 2/9] ovl: expand fsync mount options
+To: Josef Bacik <josef@bacik.io>
+Cc: Christoph Hellwig <hch@infradead.org>, Miklos Szeredi <miklos@szeredi.hu>, 
+	Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Chris Mason <mason@kernel.org>, Chengguang Xu <cgxu519@mykernel.net>, 
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, linux-unionfs@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 8:42=E2=80=AFAM Shawn Shao <shawnq1@163.com> wrote:
+On Fri, Dec 18, 2026 at 3:30=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
 >
-> ovl: enforce immutable on existing writers
->
-> OverlayFS stores immutable state in the overlay inode while leaving the
-> upper inode mutable. Writes through an already-open overlay file are
-> dispatched to the backing file, and shared writable mappings use backing
-> VMA operations. After FS_IMMUTABLE_FL is set, these paths can still modif=
-y
-> the file through a descriptor or mapping acquired earlier.
->
-> Check the overlay inode flag in write and splice paths. Wrap writable sha=
-red
-> mapping callbacks so page_mkwrite and pfn_mkwrite reject writes while the
-> virtual immutable flag is set. Drain outstanding writes and unmap existin=
-g
-> writable PTEs when setting the flag.
->
-> Fixes: 096a218a588d ("ovl: consistent behavior for immutable/append-only =
-inodes")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> Tested: Full x86_64 QEMU baseline/candidate kernels with ext4 upper and
->     tmpfs lower; unprivileged open-before-immutable pwrite, splice, and
->     shared-mapping tests; ext4 control; scripts/checkpatch.pl --no-tree
->     --strict (one documented warning for the mutable per-VMA
->     vm_operations_struct copy).
-> Related prior art: the 2019 generic immutable/open-fd discussion
->     and October 2026 backing-file discussion are described in the Gist; t=
-his
->     report tests the OverlayFS virtual-flag path.
-> Reproduction material: https://gist.github.com/shaos26/c5adc37c5e16f0fc1f=
-f900b2ae4a194e
+> On Fri, Dec 18, 2026 at 12:07:51AM -0800, Christoph Hellwig wrote:
+> > Leaving the knowlede of file system implementation details that can
+> > change to the users is a horrible interface.  At very least there
+> > should be a file_system_type flag that the auto behavior could be keyed
+> > off on.
 >
 
-Hi Shawn,
+A file_system_type flag would be wrong for example f2fs with checkpoint=3Dd=
+isable,
+whose ->sync_fs() persists nothing, so it needs to be an SB_I_ flag.
 
-  Thanks for the report and the patch.
+> Yeah, we had this conversation a while ago, and sort of ended up with a
+> "play stupid games, win stupid prizes" thing, since encoding "this
+> syncfs does this specific thing" felt kinda silly. But I'm happy to wire
+> that up and we can argue about that first, then come back to this.
 
-  Enforcing immutable on files that are already open for write is not a
-  VFS guarantee. ext4 and f2fs do that, but xfs and btrfs do not, and
-  the 2019 attempt to make it generic was not merged. So overlayfs
-  currently behaves like xfs.
+Josef,
 
-  I do not think that overlayfs should wrap the upper fs vm_ops to get
-  there and it cannot be complete.
-  Sashiko found these and several more paths [1].
+Your analysis of why ext4 nojournal is eligible vs. why ubifs
+is not eligible gives the direction for the name of this sb trait.
+Something like SB_I_SYNCFS_METADATA.
 
-  If you want to pursue this, I would consider a minimal patch that
-  checks IS_IMMUTABLE() under inode_lock in the overlayfs write, splice,
-  fallocate, copy/remap and truncate paths, documenting that existing
-  shared mappings are not revoked.
+Anyway, if we go that route, which sounds wise, you can
+have one patch to add the opt-in flag and fs and let this
+patch use it for auto instead of the RENAME_WHITEOUT
+hack. and then no need for patch 3.
 
-  Thanks,
-  Amir.
-
-  [1] https://sashiko.dev/#/patchset/20261218074239.141064-1-shawnq1%40163.=
-com
+Thanks,
+Amir.
