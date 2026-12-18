@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621744;
-	b=dLvWEJvBQv0qb1EYtdNdOEqEYG64j9snkLHhd+0A4MMNiZNxQyHuPzIcj10hsr7hrKmK
-	 hsq5lPdFIH/3hL0slrNm8upCHxVAi//vbQ0/46M7ly1icnNp7kCKDcSl0zQ7r0bLweCkF
-	 MNXkalFNBRjE5U/R7pa0y8VcRNvxK165dSMw/dLvOxmKQoDHtu8ibkNmKMgiPBo/H9k3M
-	 R2O8fXzwcbINm+1MCl9p6I1jeQxJ9wRdozwBbxDwe/j2U1AG9ASplluJHyLoNRS042TaJ
-	 +eYhdLNfSQOREGoH78ZuM4xX6UsuVRbBO4CmG78wxx2EmAJNzP0HPdEFr7fg4ACSjVw==
+	t=1797621749;
+	b=YNyjorT0PhWZO6bdtb/aB6Q9ZFrDfJjvrCWYE6uvfe03XJz+/gbdP6NjOY9YU6kat340
+	 CWbURewfXeYc6d5B8eN6PRoYdxfvRIg2+KYLCXGtW7m0Oj6R8p4cTQvtmUsGB4K91r7sW
+	 UuOCrS/0u2xPE+IUbNegW8cXcCW5r1RDMscwqccAzwvD841PAPh8jLK7hSHNWQIZMPwQz
+	 1H0YYI/fP8bGuHwuHKbADcPpUtDdYbHSlv95HR7tIaeIRRx5CQE5PJuFsdCg6sqh4qyOa
+	 Sm4pvnISl8pRLGkGxfbfYDz8K1rHXDS3C5DlwzlPd+eJX58u2IrUb3pq5XuDF9Baf5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621749;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+WJ6mPmnQtL0dIHl2zpzXoqhCvGXCx7rUWIsY/FBaoY=;
-	b=hzZb66f7DQTk/KObWn/korBRVpQGy9wLEnj8dXw9VE3G/4s4lvj6ZZW2PCzhiPOwMwh0
-	 MVCJWa29tLA3xQ+/rPJNutsq2iH9r1DHJb+Ol+9UbbSS9runEe+wo7/es+J/GWe4CTXio
-	 EFPgATmuXYLrRzJrawcdWbDA8DbnN1oUm6eEsHJH1xB37OzEujZF2xQXahQPUqi17Qld+
-	 5KB6xmeEpjYb4azJmFBHCcxRM8pNlrZKhu3pgjyi9tBZL9NSJm9sVHittsMGfGCrJMaWt
-	 pWMtn7WSwvw/JOmnw1EmIBCzMMlaM0G39gtiX5gJLBK/N7SM6qphTW5TqfJz1hvTbGg==
+	bh=x88g70YyESwdFxdXTHekoRXd/JvEhC5s+Df3MHvVssA=;
+	b=JO6iHlJGm9/COHNjqWbymg6LYIR/T8YHfh9FHeLqUQNtZPvPdxugjSiQK6SKOfS7e9QJ
+	 hJRphPZwzB9bITiVRMGk+A1IzKDA2/VlkNiFUrFwXsulCBrHy0nCwgLPKTxNM5GSiGwCs
+	 mQY2RnboBRjoZ6/WUGUOqnXEeImENd1nx6XCEwRd3p3VFWNuyG00K1bwIvAhrRDUxy799
+	 XrydbVrw/rk1v2VH7tdYTtlTX8chWCzKrkJznSAeAkeCKbCwpC2WvsxWNzbQIhlKjPcHQ
+	 BuHOqMuqLGHZlWhaxSjZ9TMGpPsVh/nvYIuJ1P1zeFwztmkAAJRt2X4uQwp1ep+czYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjhoQrjY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2H54J8S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908A4606D8DD;
-	Fri, 18 Dec 2026 19:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6360A606A6A0;
+	Fri, 18 Dec 2026 19:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjhoQrjY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9B91F000D9;
-	Fri, 18 Dec 2026 19:22:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2H54J8S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13A11F000DA;
+	Fri, 18 Dec 2026 19:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621744;
-	bh=+WJ6mPmnQtL0dIHl2zpzXoqhCvGXCx7rUWIsY/FBaoY=;
+	s=k20260515; t=1797621749;
+	bh=x88g70YyESwdFxdXTHekoRXd/JvEhC5s+Df3MHvVssA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LjhoQrjYL+xszVnTnnYUkc5PP9Wvk/jJht0+rDBgdxcjGUN1m0yKJ9Jc1ChwizKg1
-	 zPLnYENBpV56Y4BMfLoX6Z0SYAMjwpitamv0uEyoZU919dZ3bBHPyGiaOC4F/0Ml2q
-	 6NBUQbLOQSfTCmGakshxxnGYAU1/ri7KC9wBo2/AFy6OWJdaqXUwSxyU4lSQv4DfOj
-	 Rv+OvXf7kJMweE7qRUiWsyE9PvEGOVxUzlOjuQ8EhNY7KFzMRmZnNuBoh8vjCvIppW
-	 8JUuy7A5N0YGpfoY8hT07fjhddq505KdsNK+hKiAOjTHKGPRR4snfeYXDTMNG3T1VM
-	 +KbuBZwigFwPw==
+	b=D2H54J8ShsWUBCXMUKhXX5ikgrdaZbxed00LNkt3CT8LHK3CRfsm02sMEmf8A7wUQ
+	 qeOe0DCy3yhszGGIgdcq18NSuqiqOxVEthfNnRr4EjMKSahhQakXIm6BxKzNieXlTd
+	 fOEOYazwHvmSLU78QXv2zkjGII6HI0g0rNayXZKgqm2asveVD8rzmdlNrvnTqdDp96
+	 2SFOV4XMShFqmBtBpqGoad4Q6s/hvl/BmEwnfnOjvIcLls5fSXcm85cspDK1ooPk9i
+	 VzBqkbHJoPUMYMwjTFuzxHOz9Av6Dmk3wEWmeXYbdwUwo3S8Ye1fGHuWYw4cqHsotU
+	 iJrgoET9CPHHQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:38 +0100
-Subject: [PATCH RFC 40/83] splice: don't hold the pipe lock across
- sock_sendmsg()
+Date: Fri, 18 Dec 2026 20:16:39 +0100
+Subject: [PATCH RFC 41/83] splice: update comments about the pipe lock
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,8 +53,8 @@ List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-40-363587629cf2@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-41-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -69,156 +68,67 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
  Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, 
- =?utf-8?q?Ahelenia_Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4280; i=brauner@kernel.org;
- h=from:subject:message-id; bh=MAN88PqKMQtkTpli4xaKu3R7ungcPlPfddH8pF0h5HM=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbeLyYFlHVCazkQvw8NfdpAVbwmz1hJUibrl
- yi8W2MScYKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG3gAKCRCOsFbVPuyx
- LeaWD/9t1eS4jtOYxoWDIVcq8SuiD/pUMMhq9fy6oeRIG2gN6ljYQhn4ZWlvfGFgj9TsQ9VbYpG
- FJwifS1zFhYbg3k3AgRK2NtcBlA2hsAjN8XK0mvsBYbs+g5Jw0nxLq0S/0EZAkxlh+TLitKBAz8
- +Q6cdWIpGOl8w8tFZwoCqqfiDuLh581DagnI1GzLOiPkPBilu9umEOoJx95jhVoNGb0yzuS3wdr
- b3plt4Bmw2LUYL4issH1qa39+9DT5db+6OLtk4I/q1QZO5+fcf+EqP04oVy6hjlqHveuQngoyK6
- FP4mftGXkRV+ESzZMZqSvteyrfdVo8KsOvVB/jchZY7i+BwfBZpSmOc1apDzGw+IJBgDmBeAkg6
- Sk8Q3He+SwH0h1jR6b418HTj0N/1yv4X536XqJnwdtCYLrJScIo9us0sSvKnFQfL7eXvDtoQg4b
- ixSPnGi5XvAs+i8ROenj140nWzZ/SDYDSmKBm/b/arn/Zccbj0CngIpR4krTP/6tbaw/MoFHsUd
- h5WEtP95NA3cp055fZwKMy8x3gC1ZolARzPud7ArSAIPtiaTW1CMoUnbB6MzOtjzWV6HRXjbR0Q
- qHLTaZrOvmkN06RE+21Eax05SGq1qylgGM7AtFjxEbs4MRzEEKICzgQWD8mxeZnWVSucjeqP+V+
- oZ9g6elym6awGsw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1776; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=sxL4HIzFqY+2y1ukijgND3pQBmaVYorAurVro0AfLog=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbgmPTHNIHsH5YgW9DbnPic17T2s4QBrbjvU
+ bfv2jfDHkOJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG4AAKCRCOsFbVPuyx
+ LRUGEACfFsqv6MwG1xbMoF5sHduz1WJVJSM+YVfMmUdEHEpbOcCXfhuGo3a2+3iRp+7oFuWcR5B
+ 1k2AMAi2367ssuwI9haORvRyBbnzuLi6yO39Gx5p569UMZi1FxfvbkmeiGbl1oiAa+oy/X92k+k
+ nOw5/8MqZu0re0BlNv9dbVVgzww3eZvLB7YUOiIaQ7GUK3LsCcmdQWvUiJljPSvaSv6X3E4isOs
+ uBGKIlFPKoi+WDDHXzFbrktcEx12NwEzkWTMo+ZgM77999BxXH+FtN4Uzi9qFsSB7LY1EuImUyW
+ YxNDK0zjwqIvBkULrPEprHV6qZWDFIFMeOg/gdrLhf+pjVqOQwbTGhYo5RzJfHgMcXdncbLVWK7
+ FJvZUhu1+ZrW2iZaic0AQ/BcySya1GN/9BzVavV27ip5giO+jSfw+5cdvmpDFdKJB7G2of0l5aj
+ SqxH3OBzJaeavJ6EmLqt6lkKwdKDU6IZT64aF6bixvlnJ4U74cSxMear4NBDEvfPYIvuJMe2dX9
+ Y7VnekYtl6IPH2xWUXII6bBud/IIpOwG0KSWY5/JSuaOlKI9RHp6sNa+qeDQ3JVhZJG8aZ1OXck
+ iHVoUb3nvurVUiRrGHdlN6Ixhr/Tc+tkM0020cir9CJRskE2qkiHZ5AuGMOkC4desGaxq9/iii+
+ r/O/7n7utkHmMRA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-splice_to_socket() sends with the pipe locked. If the socket is full the
-splice sleeps there until the other side makes space (cf. [1]). A reader
-behind a splice() into a unix socket that no one reads from:
+->splice_read() isn't called with a pipe locked that others can see
+anymore and ->write_iter() isn't called with the pipe locked at all.
+Update the comments that say otherwise.
 
-  anon_pipe_read+0x14d/0x1040
-  vfs_read+0x7e5/0xb20
-  ksys_read+0x1b0/0x250
-
-  sock_alloc_send_pskb+0x50f/0xa70
-  unix_stream_sendmsg+0xbaf/0x1140
-  sock_sendmsg+0x316/0x3c0
-  splice_to_socket+0x94f/0x1190
-  do_splice+0x92b/0x2100
-  __do_splice+0x273/0x2a0
-  __x64_sys_splice+0x15a/0x260
-
-Do what iter_file_splice_write() does. Claim the buffers that are sent,
-drop the pipe lock for sock_sendmsg() and take it again to remove what
-was sent. splice_unlock() and __pipe_consume_claimed() do that for a
-socket as well.
-
-Note that the tail of the pipe now moves with every buffer that is
-released like for a splice to a file. So far splice_to_socket() moved it
-once per send. A task that looks at the pipe without the pipe lock like
-poll() does sees the space a bit earlier.
-
-Writers can fill the pipe again during the send and keep the splice
-going without a scheduling point. So we only let it take what was in the
-pipe when it started, as it did with the pipe locked. Like a splice to a
-file it ends at the head that it saw when it started.
-
-Nothing changes for the socket. Whether the send blocks is still up to
-O_NONBLOCK on the socket and SO_SNDTIMEO, MSG_MORE is still set under
-the same conditions and a short send still leaves the rest in the pipe.
-
-[1]: https://lore.kernel.org/r/b169b3bb105b4691b778ccb991f58853c95d106c.1703126594.git.nabijaczleweli@nabijaczleweli.xyz
-
-Reported-by: Ahelenia Ziemiańska <nabijaczleweli@nabijaczleweli.xyz>
-Closes: https://lore.kernel.org/r/b169b3bb105b4691b778ccb991f58853c95d106c.1703126594.git.nabijaczleweli@nabijaczleweli.xyz
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 46 ++++++++++++++++++++--------------------------
- 1 file changed, 20 insertions(+), 26 deletions(-)
+ fs/overlayfs/file.c | 6 +-----
+ fs/splice.c         | 4 ++--
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
+diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+index 7433220d4ad6..eaf4f22f97a4 100644
+--- a/fs/overlayfs/file.c
++++ b/fs/overlayfs/file.c
+@@ -400,11 +400,7 @@ static ssize_t ovl_splice_read(struct file *in, loff_t *ppos,
+ }
+ 
+ /*
+- * Calling iter_file_splice_write() directly from overlay's f_op may deadlock
+- * due to lock order inversion between pipe->mutex in iter_file_splice_write()
+- * and file_start_write(realfile) in ovl_write_iter().
+- *
+- * So do everything ovl_write_iter() does and call iter_file_splice_write() on
++ * Do everything ovl_write_iter() does and call iter_file_splice_write() on
+  * the real file.
+  */
+ static ssize_t ovl_splice_write(struct pipe_inode_info *pipe, struct file *out,
 diff --git a/fs/splice.c b/fs/splice.c
-index 29b3f80c9211..c912a9167c93 100644
+index c912a9167c93..7d080567a45a 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -781,17 +781,16 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 
- 	splice_from_pipe_begin(&sd);
- 	while (sd.total_len) {
--		unsigned int head, tail, bc = 0;
-+		unsigned int tail, bc = 0;
- 		size_t remain = sd.total_len;
- 
- 		ret = splice_from_pipe_next(pipe, &sd);
- 		if (ret <= 0)
- 			break;
- 
--		head = pipe->head;
- 		tail = pipe->tail;
- 
--		while (!pipe_empty(head, tail)) {
-+		while (!pipe_empty(sd.end, tail)) {
- 			struct pipe_buffer *buf = pipe_buf(pipe, tail);
- 			size_t seg;
- 
-@@ -822,43 +821,38 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		msg.msg_flags = MSG_SPLICE_PAGES;
- 		if (flags & SPLICE_F_MORE)
- 			msg.msg_flags |= MSG_MORE;
--		if (remain && pipe_occupancy(pipe->head, tail) > 0)
-+		if (remain && pipe_occupancy(sd.end, tail) > 0)
- 			msg.msg_flags |= MSG_MORE;
- 		if (out->f_flags & O_NONBLOCK)
- 			msg.msg_flags |= MSG_DONTWAIT;
- 
- 		iov_iter_bvec(&msg.msg_iter, ITER_SOURCE, bvec, bc,
- 			      sd.total_len - remain);
-+
-+		/*
-+		 * The socket can take a long time so don't keep the pipe locked
-+		 * for it.
-+		 */
-+		pipe_claim(pipe, tail - pipe->tail);
-+		splice_unlock(pipe, &sd);
- 		ret = sock_sendmsg(sock, &msg);
--		if (ret <= 0)
-+		pipe_lock(pipe);
-+
-+		if (ret <= 0) {
-+			pipe_unclaim(pipe);
- 			break;
-+		}
- 
- 		sd.num_spliced += ret;
- 		sd.total_len -= ret;
--		tail = pipe->tail;
--		while (ret > 0) {
--			struct pipe_buffer *buf = pipe_buf(pipe, tail);
--			size_t seg = min_t(size_t, ret, buf->len);
- 
--			buf->offset += seg;
--			buf->len -= seg;
--			ret -= seg;
--
--			if (!buf->len) {
--				pipe_buf_release(pipe, buf);
--				tail++;
--			}
--		}
--
--		if (tail != pipe->tail) {
--			pipe->tail = tail;
--			if (!pipe_is_private(pipe))
--				sd.need_wakeup = true;
--		}
-+		/* Take out what was sent. A short send leaves the rest. */
-+		if (__pipe_consume_claimed(pipe, ret))
-+			sd.need_wakeup = true;
-+		pipe_unclaim(pipe);
- 	}
- 
--	pipe_unlock(pipe);
--	splice_from_pipe_end(pipe, &sd);
-+	splice_unlock(pipe, &sd);
- 	return sd.num_spliced ?: ret;
- }
- #endif
+@@ -929,8 +929,8 @@ static ssize_t do_splice_read(struct file *in, loff_t *ppos,
+  * @flags:	Splice modifier flags (SPLICE_F_*)
+  *
+  * Splice the requested amount of data from the input file to the pipe.  This
+- * is synchronous as the caller must hold the pipe lock across the entire
+- * operation.
++ * is synchronous.  If other tasks can see @pipe the caller must hold the pipe
++ * lock.
+  *
+  * If successful, it returns the amount of data spliced, 0 if it hit the EOF or
+  * a hole and a negative error code otherwise.
 
 -- 
 2.53.0
