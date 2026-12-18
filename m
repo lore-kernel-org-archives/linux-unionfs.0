@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797620236;
-	b=upQJy2YLYXjnzAjq2L3TL+xbSu0hMT2AZt4ZfOpgP8H+W14iSsrhuDtaLv5jp4VWhMPK
-	 8DHmHL/nFPL52kc4cbeCbbPBEOLygFenMgumPk55ffWFHJIpRAFJnXfnf+d7I3po7TQGe
-	 xuPnUvP1i5JqBA1tfUIMIz7eG2bdjpEegm07I8w0gH5HBtSMhYEXfioTGND6wUlOmSBj1
-	 gqrfgKfxkV5R6Wxd8arLDWu/GvcgnD8+DJAEzeaWatB6u24luypVxCWoLH4vDQdBSu6KJ
-	 /PA3QvLs1w6UpLwYKaqZ0QVSlNS6v0QYO2wO47Y5EVdr0BxIvOJgrlRmTlaQEr6GfFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eNWCrrdF78Iby4XxCzDleuCxEKW3WL1ukRjCBarUZLY=;
-	b=SRzPYvVEMmI1Y+3bkRhvLMAR7rDi7mGq65++wt33ugf5mpObqfqgs3uHSA22yx1W0a46
-	 U8O4XGOjp78q/jANhvKu8gH8y3m6M/gNZqO11RFtBk0+OXM1C/EhFYGtJGBFb+lqxau6d
-	 wX59eOuvEgWoXAf8RNlvPE1OhFw5lSckvRht89y0ajUMRBKa1Q6aQcixoCmuVVOFbVe+D
-	 KZh+hVAxkfQoHtJsrByKSqoqfrQ+kutdyPr4CeUw+Z0r/b/OyVfFcgT47KY6G/unYNKlD
-	 beKMw+ktc1mRyaL4Pohi2ie7Hz1M+qWjUu8kP1By1yjeucBOOHvtfMRhQs55JTAL2YQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUH4ACsh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797621556;
+	b=WmgdDvYAd+OUSLk1xJ1rERfZhtAEmEvKzRBelJSu/5HtaU2IQGwSwLy7+A4Q8+MUCnEW
+	 ZhtJwXMD079BKmuJZJ9TV0OLby6DYbR7SIWxc4nDyRqhi5SlSzGnd/GRiFghcukKyevku
+	 eTDUH3nPaZeP7JzRaTWPgMC3jh3Bkqb+Wie7XdnmXv7vJDtWmzLGCDQzxz4MoZxESIZCE
+	 BvGvYUgNWkydwfKinw4Ek6Q4mmvWvPIYDHct1G/Oq2SRjVsU3JT4F3bJw/VisCnO9hlIy
+	 8EsZqe+lSXI6igOIjVddkhPG0KeCjjaS6aN1FzHWVRMQbhJgJDQO+7d6ZSrwX/95y/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621556;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
+	b=0oI1ZCjiUzfVuyRSIjlDU9OfAKmwb+LPed4MV8PegdTqVKQTfbnCEL+OCYAj2FdfJNdh
+	 IWFTkou/gcpBosRPIoN7+z1s85M8AAbauxXQ07Vlf3gQsv1myZ+7mwO5ocgQqXgTSaGZB
+	 NKTyNoLQuXfNsnsHJr/BUHLW58jom2K3j1AF7gNq2Byd7slj0v0OGyYDsPz04GKvwjTve
+	 1D65K3y35rTdXxwsS/Dy4ZFI7yu9D4/nCqBHe7cPcU/HJrt1Kr9JthDXs+TUZUiN7FTDp
+	 WcecrJSOzcVlB4AcMjlfA7ejEXAT6HgWbydCeY3Gkd8aa/Ys2+FMm5JeP/T6CRdlpTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A4A606A684
-	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 18:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A4A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B78D606A337;
+	Fri, 18 Dec 2026 19:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUH4ACsh
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so2475979a12.1
-        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 10:57:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797620235; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g76yY6q7qKR65GcNeUnzfWcOwa9DGdTiBnaeDlv4DVsDvyaKZARHhXlKm9QDkmkS4k
-         KRqA8ANLtNAHoSqA01YyauRnduTScCzkPBDDu3t0W009bjsApZh9ilNSLwQODX6B0aQW
-         TzCeFrrIMVoOXWIdmQJ9q6AuP+fMTvxqvsh4v0HflTU3NauuI4dffEuoQJRxtonGdtpS
-         M17HpoCA0dR1LuJ2itXWl5lk1qxf0PC7kdSFiWyuRzPSqKRls+PYnLeeU7VXBeqWItrR
-         tWl2pg73YiRyYZ7JUPV03jZFx+RdH9Jn0CRRmQwhX8OsqGnjtScZAmtlWQPkoOoL+QMd
-         /Jxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eNWCrrdF78Iby4XxCzDleuCxEKW3WL1ukRjCBarUZLY=;
-        fh=RaLraw+MDwG9ZyZbB9tvtAveyHaCLU6AKQBldb5Vr/E=;
-        b=TzNwwSnbqW8j+iyndv1Vk+GIDttSUjcEDy199u4UOUeN9h8OA9i1yffscmErZsmP7y
-         B/at9YqfnlAsgz8aIU9tEpKntgjuykVGEeXNH6CRw0MckRZpQ9cNMNz4SesLxaKlXATZ
-         8v/z3PizBNaB8uBSztc8yv7/4oYEu0hGTpvpa6LxUEA8DfDAIyKfqWDUXKKeIDGgVAeK
-         iUZ94lOh4xpALcWn8HGyXVD3FxBE1G3dVsbNIl8lSVJsB9WwzUvDQy0LdsU+5yHX+5T7
-         YmycpqJiVNz4WLWfWWiMlRqXQYsyyXG3oFmSi7ECmfQhfmXkR+hth4208P0dzr98RBfQ
-         AFDQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797620235; x=1798225035; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eNWCrrdF78Iby4XxCzDleuCxEKW3WL1ukRjCBarUZLY=;
-        b=RUH4ACshLsJ06N1Br/qiDBnuCCOATOcERYmc6FBwtnX47IlE1MC//vDNLRq3bKN+Ue
-         SdzY4WkJK2bN7sr6WGkMiYJh2MHOhTT3HOrCBiGb9Hvdl2NKro+NHhJP/L0DoIPvC3Wf
-         WiKluqJQbBnaQWfajPXZVQTG9riqIn8KcMJQZF/UJia8lSmhzwYXXlyVfnCwYltP+b1e
-         lH44C1JxY4PVh20CuoMQ91XmTEPWPu7frjFQ5YJvhRa5My0ExwHxROA3Zmw9J8ge28n/
-         +VyOovknYWTCsMs6mf+GmpjrThMx4LUqPyFkMX6M8J6mbdg9VUGcyPV9CzK7xA/4CroH
-         bIrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620235; x=1798225035;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eNWCrrdF78Iby4XxCzDleuCxEKW3WL1ukRjCBarUZLY=;
-        b=kSGbqjAS2ajIV0c5TGeUyjnlhdSW40RIqTdHVNeA9QhMIdVEvuz910pT7vk+mfFYBo
-         eJm5Lxy4XH62FhvG04SjYhhVxGw85wOEZVaupC29YSk+O0ILxBUy1P6qeDwWC+yRn9ek
-         JL0+dKAHX5/bM7Eq3F+kkpUDhnVqjGXp8GmsxCuBtJIZTN8Wgzp0nwYg4m0CzVieFenY
-         zq0GVmtA5fKohNeCQl0kIsB1uLMi03icutrhviwz4v1abu1ViZsd1M9FfTzUZ9XZ07nc
-         eWkYqinLwZaXktj/5b2QoxqvuoM3oXOpeUm6gV+3gGeGJxVEJTPGWRbqfrTmtaiFH5JP
-         d6Tg==
-X-Forwarded-Encrypted: i=1; AL+hErH46CVTqmwCd9K8A+LxEwxR7xcbPV/hNUjSTbpMsxoNxlEV6u4pHIjj71pPNvk46M0drh+LTC5sj/22Q6+N@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzUJiA7/sn9KBpd2GbKcoOlkeqHJqgpQBucWvB4k24ZJjnOQnh
-	wWo8ZaEomhqrStRlK5XgZY4eE1iRvWYy4YrAU7/L//Ente8aBg4Tk1wFmAmnJDPTVS78BqHKOeI
-	HeeorlmN4iLMv8Fn5/X4+NT/lFneePi8=
-X-Gm-Gg: AZFdTZdPBJBhoHg95UNTT0XxKYJ+rgAKWSVQXumttw9fF2Dz/sdGfYwhwU664p4qP83
-	iSoXJN5s0C61iIXmYNLtSxfBWPHwT4EXRlMz2BbvETxmfAd8MXyVVQGToIQGZMRD6lfVXEU8iHN
-	IdutpUrDObgIY+7maTZfNF55i872mavPf4AZfdSctKJXKqeQSYzV7ph1jZhQ+HxSwPYvSXGaZdl
-	OV3wHpJcYRxFhXHDUyvdfnN+v3TpqWJ34JzKmLzdZj3+Sm/G07/pKde4FYOqv6qK43xURrqtELL
-	6DR5AZH8xUFS3GmXXRnUZx8yZgEW2/y8t+v3fff/g+tZyHNPKLetHuHhNJ8UAN7VTu3RRfK9jfl
-	pa3/bbq1FKr92YqrsYwUbqBC8NUCYml1AKp73R/GgKIr23fbsnK8Iowz/qvBXq8wxSbcjOuTTou
-	5YgkDwG/T6LIykwtA=
-X-Received: by 2002:a05:6402:a2cb:20b0:6ca:3d42:f063 with SMTP id
- 4fb4d7f45d1cf-6cb350a21cbmr3414057a12.24.1797620234496; Fri, 18 Dec 2026
- 10:57:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC8C1F000DA;
+	Fri, 18 Dec 2026 19:19:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797621556;
+	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=VkJ71Ql+e+wP2GsVBSrd6inv5mMgaOMXBvLTGWUM4GurJzTzSdtxyVRR/1PZ4vS4W
+	 S9Vz0+zU4y1GrbxF7hSgFjQPoJC2QBOnIuSzPXUknIgkcwSA+ybBP4zdbZVXHh38w3
+	 sG+JQ2ApBxlDKsXUMZ2612IIvpXRUZ/7/jJIAzYd09in7DtKc8EwpP3m49TfKNioUg
+	 921tQpg6xPeOXP00jDq2oKgtSQoL6CI7QKCipMxHaOADlsno0WrbwVLm9VuDjt4Lpz
+	 vvaJHRT/GnylHkprn4h/Y3JNrSehTUV14r/A0r4GAtv63dPEnscmbWJScaD5xVslZk
+	 fOWpiwzOGGJEw==
+From: Christian Brauner <brauner@kernel.org>
+Date: Fri, 18 Dec 2026 20:15:59 +0100
+Subject: [PATCH RFC 01/83] net/smc: don't look at the buffers of a
+ connection that was freed
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,114 +53,167 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218112032.4010454-1-amir73il@gmail.com> <94d1fa3b92a60cdb317efd610935d81845ff3bd4.camel@amutable.com>
-In-Reply-To: <94d1fa3b92a60cdb317efd610935d81845ff3bd4.camel@amutable.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Fri, 18 Dec 2026 19:57:03 +0100
-X-Gm-Features: Aa3M54pPiia88Ut2wnGK7QV3UNlB1aQD5zxatPFibY1ViGrOeeHuoxb4UM7_dJs
-Message-ID: <CAOQ4uxgvR8BFUC26pJrRoH2YV6PmYfzZZ4CkCFCx=+QrJABEEQ@mail.gmail.com>
-Subject: Re: [PATCH] ovl: check ownership before changing system.* xattrs
-To: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+ Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
+ Jens Axboe <axboe@kernel.dk>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-61706
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5229; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=matwArYUoB+rxUphU6ZuQd6Fk7X+kRKC4MV6jwtXsyo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaf1JERmveBfkyZvEFgamSWQ4vYvkzfOcaHd
+ yE2t83THhCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGnwAKCRCOsFbVPuyx
+ LcuZD/4nuNhB+/KjVHrwH/aydZW376Pfrs5US7x0tvXr69PRTSvqv/5Ybw18tAeFzOF5h3HY7Ep
+ QoK64gLpDkO25SjR9uH+TlGJmG71XBkyVt515te0MiUfHGWP3uyj5yGLDd8A4Is3Cp50X0AeK8a
+ 8xfBdZaNmf4Sf+LYqHLsWl09/fVS15RhDJYfzqpl1J/dkttKCwWvSVewiD7dv+W6g1FhCADeStb
+ 8gjiRVmqLOkfzF0PZEz6MMHpomu3GQCPg71Aop+RJsW4ER67jxX5x8G9ilqd//jugMSykP4z4ko
+ /3Sex+TWcYd2C1GKhQby2mFM40POIie6bM8ZOz6Dh6Ln1R0YDEscmmU3JlzT68iyp8EVzjOzGAL
+ a3DcJHiA3dcCRftAoZizdrN/Y6VmDyqAhJHvJNNFkye+hHCIPG42QCId/EUfEUQSPyfnN0WO0pC
+ UuOk0Lbvng+DV1gXepK/KxpmL4y9fFLkw0TLTdGGGniZH2Z4BrKMiTv+eDNICQNV2+8W+ggYGlQ
+ 40/MBFyCMRdSCHAIY3tTWSksQF90brOXVvS0IIQzb2G16WgZy0szpqbWAOqIdAsOtllnZZuyHW0
+ l/yk8uQ3IVjWmViXdV7hCo+SUZB00q3K5DMivPIToxRouig7DRBMrRZI+ln8jBzCi/2ja3ZUvtv
+ 4FwgAwqmvS/814A==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Fri, Dec 18, 2026 at 3:32=E2=80=AFPM Alexander Mikhalitsyn <alex@amutabl=
-e.com> wrote:
->
-> On Fri, 2026-12-18 at 12:20 +0100, Amir Goldstein wrote:
-> > From: Chris Mason <mason@kernel.org>
-> >
-> > A missing permission check for system.* xattrs can let a task copy up
-> > files that it doesn't own, and change xattrs that the upper fs
-> > reserves
-> > for the owner.
-> >
-> > overlayfs works on the layers with the mounter's creds, so it has to
-> > check the caller on the overlay inode first. But xattr_permission()
-> > leaves system.* names to the filesystem, and only the POSIX ACLs get
-> > a
-> > check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
-> >
->
-> Hi Amir,
->
-> >     vfs_setxattr()
-> >       xattr_permission()                  0 for system.*
-> >       ovl_other_xattr_set()
-> >         ovl_xattr_set()
-> >           ovl_copy_up()                   as the mounter
-> >           ovl_do_setxattr()               as the mounter
-> >             f2fs_xattr_advise_set()
-> >               inode_owner_or_capable()    tests the mounter
-> >
-> > The copy up stays even if the upper fs doesn't support the name.
->
-> nit: Isn't this something we want to fix too? For example, by doing
-> probing via vfs_getxattr() before going with ovl_copy_up().
->
-> We already have "if (!value && !upperdentry) {" case in ovl_xattr_set()
-> to fail early with ENODATA (I guess for this :-)), right? We can catch
-> EOPNOTSUPP the same way to avoid useless copy up, no?
->
+smc_conn_free() gives the buffers of a connection back to the link group
+or frees them if their registration failed. It is called with the socket
+lock held. Two readers of conn->rmb_desc don't take the socket lock:
 
-The ENODATA check is for removexattr of an xattr that does not exist
-in lower, so there is nothing to remove. Whether the upper fs supports
-a name cannot be answered by lower and there is no upper inode to ask
-before copy up. This is also not specific to system.* - setting user.*
-on an upper fs that does not support it also copies up first.
-After this fix only the owner can get to this copy up and the owner can
-copy up the file anyway, so it is not a concern IMO. Not stable material
-in any case.
+- smc_cdc_msg_recv() processes a CDC message of the peer with only the
+  spinlock of the socket held. This doesn't protect against a task that
+  holds the socket lock. If a CDC message for the connection comes in
+  while it is freed smc_cdc_msg_recv_action() still reads the length of
+  the receive buffer and the urgent byte through conn->rmb_desc.
+- __smc_diag_dump() walks the sockets with the lock of the hash table
+  held and reads the sizes of both buffers and the token of the receive
+  buffer for a netlink dump.
 
-> >
-> > The fix used here is to require the owner or CAP_FOWNER on the
-> > overlay
-> > inode first, as ovl_set_acl() does.
-> >
-> > Other tasks can no longer set or remove these xattrs on a fuse or
-> > NTFS
-> > upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
-> > EOVERFLOW, they now fail with EPERM.
-> >
-> > Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in
-> > mounter's context")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Chris Mason <mason@kernel.org>
-> > Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-> > ---
-> >  fs/overlayfs/xattrs.c | 8 ++++++++
-> >  1 file changed, 8 insertions(+)
-> >
-> > diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-> > index acc54f6138ef5..8f3d3f51fbeeb 100644
-> > --- a/fs/overlayfs/xattrs.c
-> > +++ b/fs/overlayfs/xattrs.c
-> > @@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct
-> > xattr_handler *handler,
-> >                              const char *name, const void *value,
-> >                              size_t size, int flags)
-> >  {
-> > +     /*
-> > +      * The VFS leaves system.* to the filesystem, and the real
-> > filesystem
-> > +      * only gets to check the mounter's creds.
-> > +      */
-> > +     if (strncmp(name, XATTR_SYSTEM_PREFIX,
-> > XATTR_SYSTEM_PREFIX_LEN) =3D=3D 0 &&
-> > +         !inode_owner_or_capable(idmap, inode))
-> > +             return -EPERM;
->
-> just in case: For XATTR_SECURITY_PREFIX we just want to rely on
-> security_inode_setxattr(), right?
->
+Both can end up with a descriptor that was freed or with a buffer that
+already belongs to the next connection.
 
-Right. It's just system.* that is not checked by vfs.
+Set conn->freed with the spinlock of the socket held before any buffer
+is given back and let both readers check it under that spinlock. A
+reader that got the spinlock first is done before smc_conn_free() goes
+on and any later one doesn't look at the buffers anymore. We can't
+sleep with the lock of the hash table held so the dump couldn't take the
+socket lock anyway.
 
-> Despite these 2 questions this LGTM. Please feel free to add:
->
-> Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+We don't need more than that for the tasklet of SMC-D. smc_conn_free()
+prevents the device from scheduling it and waits for it with
+tasklet_kill() before it gives the buffers back.
 
-Thanks for the review!
-Amir.
+I noticed this while looking at what happens to a receive buffer when
+its connection is freed. I don't have a reproducer for it as it takes a
+message of the peer or a dump in a window of a few instructions.
+
+Fixes: 69cb7dc0218b ("net/smc: add common buffer size in send and receive buffer descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ net/smc/smc_cdc.c  |  4 +++-
+ net/smc/smc_core.c |  8 ++++++++
+ net/smc/smc_diag.c | 18 ++++++++++++++----
+ 3 files changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..9f9bd51fdea2 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -428,7 +428,9 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+ {
+ 	sock_hold(&smc->sk);
+ 	bh_lock_sock(&smc->sk);
+-	smc_cdc_msg_recv_action(smc, cdc);
++	/* the buffers of a freed connection may be gone or in use again */
++	if (!smc->conn.freed)
++		smc_cdc_msg_recv_action(smc, cdc);
+ 	bh_unlock_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* no free sk in softirq-context */
+ }
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..ce2d96d7bdef 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1276,6 +1276,7 @@ static void smc_buf_unuse(struct smc_connection *conn,
+ /* remove a finished connection from its link group */
+ void smc_conn_free(struct smc_connection *conn)
+ {
++	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 	struct smc_link_group *lgr = conn->lgr;
+ 
+ 	if (!lgr || conn->freed)
+@@ -1284,7 +1285,14 @@ void smc_conn_free(struct smc_connection *conn)
+ 		 */
+ 		return;
+ 
++	/*
++	 * smc_cdc_msg_recv() processes a CDC message under this lock. A message
++	 * that came first is done now and any later one is ignored so nothing
++	 * looks at the buffers when they are given back below.
++	 */
++	spin_lock_bh(&smc->sk.sk_lock.slock);
+ 	conn->freed = 1;
++	spin_unlock_bh(&smc->sk.sk_lock.slock);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+ 		 * link group.
+diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
+index 15485a08d9a0..8203cde0dba1 100644
+--- a/net/smc/smc_diag.c
++++ b/net/smc/smc_diag.c
+@@ -112,9 +112,6 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 		struct smc_connection *conn = &smc->conn;
+ 		struct smc_diag_conninfo cinfo = {
+ 			.token = conn->alert_token_local,
+-			.sndbuf_size = conn->sndbuf_desc ?
+-				conn->sndbuf_desc->len : 0,
+-			.rmbe_size = conn->rmb_desc ? conn->rmb_desc->len : 0,
+ 			.peer_rmbe_size = conn->peer_rmbe_size,
+ 
+ 			.rx_prod.wrap = conn->local_rx_ctrl.prod.wrap,
+@@ -143,6 +140,16 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 			.tx_fin.count = conn->tx_curs_fin.count,
+ 		};
+ 
++		/* smc_conn_free() gives the buffers back or frees them */
++		spin_lock_bh(&sk->sk_lock.slock);
++		if (!conn->freed) {
++			if (conn->sndbuf_desc)
++				cinfo.sndbuf_size = conn->sndbuf_desc->len;
++			if (conn->rmb_desc)
++				cinfo.rmbe_size = conn->rmb_desc->len;
++		}
++		spin_unlock_bh(&sk->sk_lock.slock);
++
+ 		if (nla_put(skb, SMC_DIAG_CONNINFO, sizeof(cinfo), &cinfo) < 0)
+ 			goto errout;
+ 	}
+@@ -181,7 +188,10 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 		copy_to_smcdgid(&smcd_gid, &smcd->dibs->gid);
+ 		dinfo.my_gid = smcd_gid.gid;
+ 		dinfo.my_gid_ext = smcd_gid.gid_ext;
+-		dinfo.token = conn->rmb_desc->token;
++		spin_lock_bh(&sk->sk_lock.slock);
++		if (!conn->freed)
++			dinfo.token = conn->rmb_desc->token;
++		spin_unlock_bh(&sk->sk_lock.slock);
+ 		dinfo.peer_token = conn->peer_token;
+ 
+ 		if (nla_put(skb, SMC_DIAG_DMBINFO, sizeof(dinfo), &dinfo) < 0)
+
+-- 
+2.53.0
+
