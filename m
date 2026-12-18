@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621941;
-	b=T9/VuN07guWxvkMd5qA8VIfhNwdudRnLCOXFjmvbx5TaKEPdRrxF3JekCB6tUO88xM5+
-	 zMyNHVmUSojZlmjDjkEczadVvFPXjgUOpzla7PFi9MHLM4RTVAXiIqNqBy5DlWpgqRfpy
-	 yXuf+m2VJ6t+qkYN01x21xWQO7rPWchGHOh3JzQxfIQqDbac3d+YcXf4ZOlLu/H7GchLo
-	 ISpMYo3kl+5XW2yAI3prtmm8HtMImw4r27sL3ZGdU+XkfHJVG+AfZwjkU9/tAD7ZDIQJO
-	 Z7A4YWPwwTwUuZwXUAUIr2PaZg9YkS1uA+7TQjQzDjG0MB2wnnaQovJr+Yxfhn5Icbg==
+	t=1797621946;
+	b=Q2SBEb4I9Y/VP+q7GEers6KQm72g3NSx3bfMQuYBAPhnQhq0MWpgINvdp9pUnoOttUTT
+	 FnLDCWi5F/ADHy/HaPDkQjrY0NNc2PYv4KjCMiVyDs/pc9LJcTWFGhZh8dfQvBsI3Ybda
+	 hqugnmxLJxS06aEImUxx0KOCkRf9Y3eLWrzCxqsgqULeJMZPS5C8lRYhdQp4zeYn6nt7u
+	 FrI5KY8dOMvVu31oNN/dAzEtaU4crmi2KbpUB0gaTeoG04kcM+iDVzP7N58lHLYkC0k/B
+	 olpXrvXyUakxL5SPgUKZL1z4V6/czZybvv1rohQulhzxM11oU6H+q2yAYNFniUnyKmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621946;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GxYdWJEdHQWyT8jxte2DxWUVt2/Gw6F9uOk7tOxpf0o=;
-	b=0cAaFScgUDdAj3X8upJ44wKVuWJjSvbmZgt2eS/NY2080NHGsi7f7HnhpMSL06mYUMbn
-	 KyMvJ5WcLNuR6CWIXzvy5gVipQvsrKk+P8ALO/F+tD/kJHJB+pHDgvjMK1XSW3lDLbXnH
-	 5HWnS8xf0XVAR8yBlboovwv2mGWaOkIkH0ArWNFF8ec4w/qEPGsv/4yriR+YJmAmlqIVK
-	 PYMhu2bMKgezgr1yhCpBgRHifC/a/S+3Li/GGFbfYEkH+azk+zJjhD3G2zIaDT5fsJWut
-	 SFJzwRvnl0AiDekefwYiOW8e6/MYfVvmMT0c1JIlU8JhqRMYVNbgxFnQdSqhEjaZLtg==
+	bh=vssdZV8yp4nWkIHgujmLY2f2iVPOZ1rZ2B9X4LT6K0E=;
+	b=kX17A4MgRUQpJVAsx696rjaoP1aQL6bd9LzAGHBx0lk0fRMvMOMOfDlEP7JX9LzsRDp2
+	 2k8YwruPUmhZ/dGQpFQ8vVY45qRHOGYAhrZSMHk5L8WmxmUqvnSek1+sjtreltnSJbAL6
+	 xI9kvoZ1Mjaru3D6gh7/MACNN5B+lCB+iVZylIpTQdTOVIiJMwnpk1rJzSvf3TGTmlUQc
+	 D1jVwajB1gB+j8oIOjfkLYGUR8oZv/zJDXuZ7C3yu02qzxoEp+YCqE/Gw3WthYeeRAZAV
+	 GInkGfF+PFpKEzGQGhHUvv3u4nA3m++OiKD+pvuan4ND/W4LKltqK9l4OWU8ykBbNwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbMTx2S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvoYk+tT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F85E60740BD;
-	Fri, 18 Dec 2026 19:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F0C606C688;
+	Fri, 18 Dec 2026 19:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbMTx2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800D91F000D9;
-	Fri, 18 Dec 2026 19:25:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvoYk+tT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A931F000DB;
+	Fri, 18 Dec 2026 19:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621941;
-	bh=GxYdWJEdHQWyT8jxte2DxWUVt2/Gw6F9uOk7tOxpf0o=;
+	s=k20260515; t=1797621945;
+	bh=vssdZV8yp4nWkIHgujmLY2f2iVPOZ1rZ2B9X4LT6K0E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=NYbMTx2SPaqwTJNcOLj9vacXvnXNk/fEuhFbvOf9Uf0HiJY6r39FqAP2L//VoXnHg
-	 L9jzDRwN8Y9uk8b42Y6H4KwLG5FF5jAoYjmhTAqLC8TETm8CjpurPxGra2jZvMAaD7
-	 OE/p8LF3z6/IO1yV/gVcUoCNjtnMbkUFntX3FnZXl6Z3XJEqXLW6VeIrM+Nz1myNYP
-	 wHDU7e78kEj7GO/KdNQMCHZ/1RmSEtb2zyZgLjXtUeAV3IkLYWrc5zgRWprgbE49kl
-	 f+18p30jlT0f4Hcn6BXm0uFCvFESz8HPOKFxzrfaIIjwYPbY+VAtIO5lK0fRvqFstU
-	 j9kc9SXOMGuSw==
+	b=mvoYk+tT/7IbVw2c/B6vaoAVq8TMx/tfX+sLXPd0jkj5V14T7glknePbPVSplR4E/
+	 HcIGBJ+Ea3DnK1MstcaT3R7MFq/roGqxMjH/OPNGOldPKf5UMs/8gP2N5r2rAvHfxu
+	 +N3Js/fO72jl+NVIMjL0UfG3T9nEe+fn0b7C6hhvJQbO57wu1faEXIOo/YGUcy3EjQ
+	 s8pZMU803DF7G7GejESlFCWZrezcMVZN6YapylLKWHXeezG/FEO9cHXjkxXwm1Df1V
+	 kbKE7QmkuMXQUuayxBXziV4aWBJzstfkaCIQRIme34vZnbGBsAKQ37IrnsF1lxqa/f
+	 Uq0hD+g4IulDA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:19 +0100
-Subject: [PATCH RFC 81/83] selftests/pipe: test the bounds of a lock hold
+Date: Fri, 18 Dec 2026 20:17:20 +0100
+Subject: [PATCH RFC 82/83] selftests/pipe: test splicing big replies into
+ /dev/fuse
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-81-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-82-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,540 +71,422 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15274; i=brauner@kernel.org;
- h=from:subject:message-id; bh=f28iTm0YSSAR3pSOMBGcg+ERcI0TkOSW6imu4gDYN/I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYchgXHpGNuQufNPSAL/34TOJP3mhHwHgGE8t
- XKVnPHuqKyJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHIQAKCRCOsFbVPuyx
- LUmKD/4oJoBN9HSh/k+uHkYCl1H+LIdzDhHYEBjc9iAYC3KoJ7tB0jE0k4Go8s2k7XSJZIc18s9
- 8bH9RhdtV29OEFjXTZ0Eb9V2I24LYMVgmAgey91aUzxSIMAZQczVojRYezu/9mfEbismGI/bztZ
- DC/9IwOB/KvOO5CfQn+4ZSsUOcJiDFUIzKx+V3u2/JwEBbCbV6VGOwKwSwq1c0i9em3IouXa5uQ
- jGTNbz8kyUNRnA7WPm0NuHCySvop+1CMr/0dMafW0pkoGik7klEpJLNKnXLnd325y8d+ffI5Ci0
- FMIsoX2bp5FNFe2G4p6XlcldPyXdXxz9KLHEuCSg4x+in0P6tB8ghEzbKuHi1HMOVGnzhxzXud0
- K0apxC+MUFOhIgKYxNS42wdcpvww8TjsMbKSrp1iKHmgzl8up7vV6VOvvQPWF+d/zzdbTKKT3qx
- 6CV0Se9RzmBS4oxXj5ORO/haXK0nyp1YWeSJWU6r1Tsq6MiYaGRV07n6fBAj3k778Zu+bmJoYJn
- SCFcATFQeIYi/zK0w68JXH0W54bEUIEPS3UJuzFIRy0HyAtTNVFQV+d3N4jlPzTIQEutwc3IQ20
- pbfnUQ0O4GyF69J8W6Dsp3YCqbFkqmiTgzfmUvtZeMZpIqwQ5o9x+CKRqLhnJRugFj2lRGeK/V1
- 8qn1gZSarbjSLyQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12219; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=8EiZWcrz5kJYbhs+Cxz0FCs1yt1AouR+eX5PYp++qOU=;
+ b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhyOhOppug5g6ALvB8pcvi5JK9hBT/T4qLry92A42y7lio
+ 4kCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYcjAAoJEI6wVtU+7LEtaRcQAJoj
+ OVRCTEe0/jzTKBFyiw6vr+nzec63M35Q3EVB1+zd6v/qDtYBCc1/MY57dwt+XEiZZrATGm3GUv6
+ awZAibsHonKqDb1ETg1pSeHVjdRAu665WNjcUr6S3l9+609xg63R1cwRYxCdfOdpc6Xc8ywIPNI
+ OuGTw/orkmq6GultniEP5BEsWHYrJfR2dydis5r/M6FshLIbYe76gbgAk0H8uNF4NoDXDCgC36e
+ +xL8zDGvoL+ZN7nQYZqPTre01GR2gAP7SjZJoL654DReQU1w0qO2qmaLtmOZIzWtY+KeAXXCrUZ
+ /2B+sjSmDovQElU96cxo5MbyMh9p148LGHNv/1vsfepiYCzJaFpVE5gebctMi+ye9L57SqBw9HC
+ 3wqqMCHBLzS3sjf405t72xCai8cmVAbxPU+Pn942U6+z5TnJ4bx8jgbwutQhUZxrk7BbAV1ih3G
+ gdLDERihNKBuXbRfeLHloMzibKTXXVbaSmy8p9hpsldHROfjPwzVQ28rZmR+D7UmcaH2FJL8L8G
+ 1PLbbPEECknv6O23OKyVWswONZ5D0RE8fjamN/d+Kpl3Qykmi/GQHgk+hVBvDQfajVTGCRNVxzA
+ ub4bLmrFgjQ/2h6b0lMOb1ELeZEBN3kl2Hb6L7oaOwgaesgW/pa6Yt+vgwxNuH7oSy9MrZUnTOk
+ tQyMq
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Test what userspace sees of calls that take more than one lock hold:
+Verify that a reply with more buffers than one lock hold looks at (more
+than 256) is received as a whole and that a reader that waits behind the
+splice only gets what follows it. A pipe that holds less fails with
+EINVAL and keeps its data and a writer that waits on a full pipe is
+woken.
 
-- a read() of more than 64 KiB with another reader next to it
-- a write() of more than 64 KiB that fits, showing up whole
-- a write() that needs more pages than the pool of the pipe has, showing
-  up whole and still adding to the last buffer
-- a write() of more than 256 pages into a bigger pipe, showing up
-  256 pages at a time
-- a splice() out of a full pipe with a writer that waits for space,
-  taking only what the pipe held
-- tee() and splice() between two pipes with more than 256 slots
-- RWF_NOWAIT on a pipe after splice() and vmsplice()
-
-The tests with big pipes need CAP_SYS_RESOURCE.
+Also verify that a splice() to a file that writes more buffers than one
+lock hold releases keeps the rest of them to itself.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/pipe/.gitignore  |   1 +
- tools/testing/selftests/pipe/Makefile    |   2 +-
- tools/testing/selftests/pipe/pipe_hold.c | 446 +++++++++++++++++++++++++++++++
- tools/testing/selftests/pipe/pipe_util.h |   6 +
- 4 files changed, 454 insertions(+), 1 deletion(-)
+ tools/testing/selftests/pipe/pipe_fuse.c | 362 ++++++++++++++++++++++++++++++-
+ 1 file changed, 361 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/pipe/.gitignore b/tools/testing/selftests/pipe/.gitignore
-index 4396dd6946ce..a4241fa6c916 100644
---- a/tools/testing/selftests/pipe/.gitignore
-+++ b/tools/testing/selftests/pipe/.gitignore
-@@ -1,6 +1,7 @@
- pipe_bench
- pipe_fault
- pipe_fuse
-+pipe_hold
- pipe_integrity
- pipe_splice_users
- pipe_user_limits
-diff --git a/tools/testing/selftests/pipe/Makefile b/tools/testing/selftests/pipe/Makefile
-index 9c3d97381bdc..dac3793030e4 100644
---- a/tools/testing/selftests/pipe/Makefile
-+++ b/tools/testing/selftests/pipe/Makefile
-@@ -4,7 +4,7 @@
+diff --git a/tools/testing/selftests/pipe/pipe_fuse.c b/tools/testing/selftests/pipe/pipe_fuse.c
+index ce460c40c049..c3027aea9450 100644
+--- a/tools/testing/selftests/pipe/pipe_fuse.c
++++ b/tools/testing/selftests/pipe/pipe_fuse.c
+@@ -2,7 +2,9 @@
+ /*
+  * Test that a FUSE server that doesn't answer can't keep a pipe to itself
+  * as the source or the sink of a splice() or as what backs the memory that
+- * a read() or a write() uses.
++ * a read() or a write() uses. Also test that a reply that is spliced into
++ * /dev/fuse is taken out of the pipe as a whole no matter how many buffers
++ * it has.
+  */
+ #include "fuse_stall.h"
  
- CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
+@@ -13,6 +15,7 @@
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/syscall.h>
++#include <sys/xattr.h>
  
--TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_integrity
-+TEST_GEN_PROGS := pipe_bench pipe_fault pipe_fuse pipe_hold pipe_integrity
- TEST_GEN_PROGS += pipe_splice_users pipe_user_limits
- LOCAL_HDRS += pipe_util.h
- LOCAL_HDRS += fuse_stall.h
-diff --git a/tools/testing/selftests/pipe/pipe_hold.c b/tools/testing/selftests/pipe/pipe_hold.c
-new file mode 100644
-index 000000000000..088493282d14
---- /dev/null
-+++ b/tools/testing/selftests/pipe/pipe_hold.c
-@@ -0,0 +1,446 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * The pipe lock is a spinlock and what is done under one lock hold is
-+ * bounded. Up to 64 KiB are copied and up to 256 buffers are walked. What is
-+ * longer than that is done in pieces and userspace must not see more of that
-+ * than it is told:
-+ *
-+ * - a read() of more than 64 KiB still gets one piece of the stream even
-+ *   with another reader next to it
-+ * - a write() of more than 64 KiB that fits still shows up as a whole
-+ * - so does a write() that needs more pages than the pool of the pipe has
-+ *   and its first bytes still go behind the data in the last buffer
-+ * - a splice() out of a pipe drops the pipe lock after 32 buffers and still
-+ *   only takes what the pipe held when it started
-+ * - on a pipe with more than 256 slots tee() and splice() between two pipes
-+ *   return after 256 pages and a write() of more shows up in pieces of 256
-+ *   pages
-+ * - RWF_NOWAIT works on a pipe that splice() or vmsplice() was used on
-+ *
-+ * The big pipes need CAP_SYS_RESOURCE. With 4 KiB pages one with 256 slots
-+ * doesn't.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <poll.h>
-+#include <pthread.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/ioctl.h>
-+#include <sys/mman.h>
-+#include <sys/types.h>
-+#include <sys/uio.h>
-+#include <sys/wait.h>
-+
-+#include "../kselftest_harness.h"
-+#include "pipe_util.h"
-+
-+#ifndef RWF_NOWAIT
-+#define RWF_NOWAIT 0x00000008
-+#endif
-+
-+/* A pipe of the default size */
-+#define PIPE_BYTES	(16 * page_size)
-+/* Maximum number of buffers that one lock hold walks */
-+#define HOLD_PAGES	256UL
-+#define HOLD_BYTES	(HOLD_PAGES * page_size)
-+
-+/* A pipe of @size bytes, -1 if we may not have one that big. */
-+static int big_pipe(int p[2], size_t size)
-+{
-+	if (pipe(p))
-+		return -1;
-+	if (fcntl(p[1], F_SETPIPE_SZ, size) == (int)size)
-+		return 0;
-+	close(p[0]);
-+	close(p[1]);
-+	return -1;
-+}
-+
-+/* Word @i of the stream is @i. */
-+static void stream_fill(uint64_t *buf, size_t words, uint64_t first)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < words; i++)
-+		buf[i] = first + i;
-+}
-+
-+struct reader {
-+	int fd;
-+	size_t size;
-+	uint64_t bytes;
-+	int torn;
-+};
-+
-+/* Read until EOF. Each read() needs to return one piece of the stream. */
-+static void *long_reader(void *arg)
-+{
-+	struct reader *r = arg;
-+	uint64_t *buf = malloc(r->size);
-+	ssize_t n;
-+	size_t i;
-+
-+	if (!buf) {
-+		r->torn = -1;
-+		return NULL;
-+	}
-+	while ((n = read(r->fd, buf, r->size)) > 0) {
-+		if (n % sizeof(*buf))
-+			r->torn++;
-+		for (i = 1; i < n / sizeof(*buf); i++) {
-+			if (buf[i] != buf[i - 1] + 1) {
-+				r->torn++;
-+				break;
-+			}
-+		}
-+		r->bytes += n;
-+	}
-+	free(buf);
-+	return NULL;
-+}
-+
-+/*
-+ * Two readers take 64 pages at a time out of a pipe of 256 pages that a writer
-+ * keeps full. Make sure that what each read() returns is in one piece.
-+ */
-+TEST(read_long_contiguous)
-+{
-+	const size_t chunk = 32 * page_size, total = 16384 * page_size;
-+	struct reader r[2] = {};
-+	pthread_t th[2];
-+	uint64_t *buf;
-+	size_t done;
-+	int p[2], i;
-+
-+	if (big_pipe(p, HOLD_BYTES))
-+		SKIP(return, "no pipe of 256 pages: needs CAP_SYS_RESOURCE");
-+	buf = malloc(chunk);
-+	ASSERT_NE(buf, NULL);
-+
-+	for (i = 0; i < 2; i++) {
-+		r[i].fd = p[0];
-+		r[i].size = 64 * page_size;
-+		ASSERT_EQ(pthread_create(&th[i], NULL, long_reader, &r[i]), 0);
-+	}
-+	for (done = 0; done < total; done += chunk) {
-+		stream_fill(buf, chunk / sizeof(*buf), done / sizeof(*buf));
-+		ASSERT_EQ(write(p[1], buf, chunk), chunk);
-+	}
-+	close(p[1]);
-+	for (i = 0; i < 2; i++)
-+		pthread_join(th[i], NULL);
-+
-+	EXPECT_EQ(r[0].torn, 0);
-+	EXPECT_EQ(r[1].torn, 0);
-+	EXPECT_EQ(r[0].bytes + r[1].bytes, total);
-+	free(buf);
-+	close(p[0]);
-+}
-+
-+struct sampler {
-+	int fd;
-+	int stop;
-+	unsigned int seq;	/* odd while a write() into the empty pipe runs */
-+	unsigned long step;
-+	unsigned long odd;
-+	unsigned long seen;
-+};
-+
-+/*
-+ * Call FIONREAD over and over while a write() runs. Only multiples of @step
-+ * may be in the pipe then.
-+ */
-+static void *fionread_sampler(void *arg)
-+{
-+	struct sampler *s = arg;
-+	unsigned int seq;
-+	int count;
-+
-+	while (!__atomic_load_n(&s->stop, __ATOMIC_RELAXED)) {
-+		seq = __atomic_load_n(&s->seq, __ATOMIC_ACQUIRE);
-+		if (!(seq & 1) || ioctl(s->fd, FIONREAD, &count))
-+			continue;
-+		if (__atomic_load_n(&s->seq, __ATOMIC_ACQUIRE) != seq)
-+			continue;
-+		s->seen++;
-+		if (count % s->step)
-+			s->odd++;
-+	}
-+	return NULL;
-+}
-+
-+/* Write @size bytes @rounds times into the empty pipe and take them out. */
-+static int write_and_drain(struct sampler *s, int rd, int wr, char *buf,
-+			   size_t size, int rounds)
-+{
-+	size_t left;
-+	ssize_t n;
-+
-+	while (rounds--) {
-+		__atomic_add_fetch(&s->seq, 1, __ATOMIC_RELEASE);
-+		n = write(wr, buf, size);
-+		__atomic_add_fetch(&s->seq, 1, __ATOMIC_RELEASE);
-+		if (n != size)
-+			return -1;
-+		for (left = size; left; left -= n) {
-+			n = read(rd, buf, left);
-+			if (n <= 0)
-+				return -1;
-+		}
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * A write() of 128 pages into an empty pipe of 256 pages fits. Make sure
-+ * that we see either all or nothing of it in the pipe.
-+ */
-+TEST(write_long_whole)
-+{
-+	const size_t size = 128 * page_size;
-+	struct sampler s = { .step = size };
-+	pthread_t th;
-+	char *buf;
-+	int p[2];
-+
-+	if (big_pipe(p, HOLD_BYTES))
-+		SKIP(return, "no pipe of 256 pages: needs CAP_SYS_RESOURCE");
-+	buf = malloc(size);
-+	ASSERT_NE(buf, NULL);
-+	memset(buf, 'w', size);
-+
-+	s.fd = p[0];
-+	ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
-+	EXPECT_EQ(write_and_drain(&s, p[0], p[1], buf, size, page_rounds(2000)), 0);
-+	__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
-+	pthread_join(th, NULL);
-+
-+	EXPECT_GT(s.seen, 0);
-+	EXPECT_EQ(s.odd, 0);
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+/*
-+ * Writes of 9 and 16 pages into an empty pipe of 16 pages need more pages
-+ * than the pool of the pipe has. Make sure that we see either all or nothing
-+ * of each write in the pipe.
-+ */
-+TEST(write_past_pool_whole)
-+{
-+	const size_t sizes[] = { 9 * page_size, 16 * page_size };
-+	unsigned int i;
-+	char *buf;
-+	int p[2];
-+
-+	ASSERT_EQ(pipe(p), 0);
-+	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-+	buf = malloc(PIPE_BYTES);
-+	ASSERT_NE(buf, NULL);
-+	memset(buf, 'w', PIPE_BYTES);
-+
-+	for (i = 0; i < sizeof(sizes) / sizeof(sizes[0]); i++) {
-+		struct sampler s = { .fd = p[0], .step = sizes[i] };
-+		pthread_t th;
-+
-+		ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
-+		EXPECT_EQ(write_and_drain(&s, p[0], p[1], buf, sizes[i],
-+					  page_rounds(10000)), 0);
-+		__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
-+		pthread_join(th, NULL);
-+
-+		EXPECT_GT(s.seen, 0);
-+		EXPECT_EQ(s.odd, 0);
-+	}
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+/*
-+ * A write() of 15 pages and 100 bytes behind 100 bytes in a pipe of 16 pages
-+ * only fits if those 100 bytes go to the last buffer. Make sure that it
-+ * still goes in whole even though it needs more pages than the pool has.
-+ */
-+TEST(write_past_pool_merges)
-+{
-+	const size_t len = 15 * page_size + 100;
-+	uint64_t *buf, *in;
-+	int p[2], count;
-+
-+	ASSERT_EQ(pipe(p), 0);
-+	ASSERT_EQ(fcntl(p[1], F_SETPIPE_SZ, PIPE_BYTES), PIPE_BYTES);
-+	ASSERT_EQ(fcntl(p[1], F_SETFL, O_NONBLOCK), 0);
-+	buf = malloc(PIPE_BYTES);
-+	in = malloc(PIPE_BYTES);
-+	ASSERT_NE(buf, NULL);
-+	ASSERT_NE(in, NULL);
-+	stream_fill(buf, PIPE_BYTES / sizeof(*buf), 0);
-+
-+	ASSERT_EQ(write(p[1], buf, 100), 100);
-+	ASSERT_EQ(write(p[1], (char *)buf + 100, len), len);
-+	ASSERT_EQ(ioctl(p[0], FIONREAD, &count), 0);
-+	ASSERT_EQ(count, len + 100);
-+	ASSERT_EQ(write(p[1], buf, page_size), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	ASSERT_EQ(read(p[0], in, len + 100), len + 100);
-+	ASSERT_EQ(memcmp(in, buf, len + 100), 0);
-+	free(in);
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+/*
-+ * Test that a write() of 512 pages into an empty pipe of 1024 shows up 256
-+ * pages at a time because one lock hold doesn't add more.
-+ */
-+TEST(write_bigger_in_pieces)
-+{
-+	const size_t size = 2 * HOLD_BYTES;
-+	struct sampler s = { .step = HOLD_BYTES };
-+	pthread_t th;
-+	char *buf;
-+	int p[2];
-+
-+	if (big_pipe(p, 4 * HOLD_BYTES))
-+		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
-+	buf = malloc(size);
-+	ASSERT_NE(buf, NULL);
-+	memset(buf, 'w', size);
-+
-+	s.fd = p[0];
-+	ASSERT_EQ(pthread_create(&th, NULL, fionread_sampler, &s), 0);
-+	EXPECT_EQ(write_and_drain(&s, p[0], p[1], buf, size, page_rounds(500)), 0);
-+	__atomic_store_n(&s.stop, 1, __ATOMIC_RELAXED);
-+	pthread_join(th, NULL);
-+
-+	EXPECT_GT(s.seen, 0);
-+	EXPECT_EQ(s.odd, 0);
-+	free(buf);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+/*
-+ * tee() and splice() between two pipes of 1024 pages keep both locked. So
-+ * they stop after 256 pages and the caller comes back for the rest.
-+ */
-+TEST(two_pipes_bound)
-+{
-+	const size_t size = 2 * HOLD_BYTES, bound = HOLD_BYTES;
-+	int a[2], b[2], c[2], count;
-+	char *buf;
-+
-+	if (big_pipe(a, 4 * HOLD_BYTES))
-+		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
-+	ASSERT_EQ(big_pipe(b, 4 * HOLD_BYTES), 0);
-+	ASSERT_EQ(big_pipe(c, 4 * HOLD_BYTES), 0);
-+	buf = malloc(size);
-+	ASSERT_NE(buf, NULL);
-+	memset(buf, 't', size);
-+	ASSERT_EQ(write(a[1], buf, size), size);
-+
-+	EXPECT_EQ(tee(a[0], b[1], size, SPLICE_F_NONBLOCK), bound);
-+	ASSERT_EQ(ioctl(a[0], FIONREAD, &count), 0);
-+	EXPECT_EQ(count, size);
-+
-+	EXPECT_EQ(splice(a[0], NULL, c[1], NULL, size, SPLICE_F_NONBLOCK), bound);
-+	EXPECT_EQ(splice(a[0], NULL, c[1], NULL, size, SPLICE_F_NONBLOCK), bound);
-+	ASSERT_EQ(ioctl(a[0], FIONREAD, &count), 0);
-+	EXPECT_EQ(count, 0);
-+	ASSERT_EQ(ioctl(c[0], FIONREAD, &count), 0);
-+	EXPECT_EQ(count, size);
-+
-+	free(buf);
-+	close(a[0]); close(a[1]);
-+	close(b[0]); close(b[1]);
-+	close(c[0]); close(c[1]);
-+}
-+
-+/* Keep the pipe full until its read end is closed. */
-+static void *page_writer(void *arg)
-+{
-+	char *buf = calloc(1, PIPE_BYTES);
-+	int fd = *(int *)arg;
-+
-+	while (buf && write(fd, buf, PIPE_BYTES) > 0)
-+		;
-+	free(buf);
-+	return NULL;
-+}
-+
-+/*
-+ * A splice() out of a full pipe of 256 pages drops the pipe lock after every 32
-+ * buffers and the writer that waits for space gets to add every time. Make sure
-+ * that no splice() takes more than the pipe held when it started, i.e., never
-+ * more than 256 pages.
-+ */
-+TEST(splice_takes_what_was_there)
-+{
-+	ssize_t n, most = 0;
-+	pthread_t th;
-+	int p[2], null, count, i;
-+
-+	signal(SIGPIPE, SIG_IGN);
-+	if (big_pipe(p, HOLD_BYTES))
-+		SKIP(return, "no pipe of 256 pages: needs CAP_SYS_RESOURCE");
-+	null = open("/dev/null", O_WRONLY);
-+	ASSERT_GE(null, 0);
-+	ASSERT_EQ(pthread_create(&th, NULL, page_writer, &p[1]), 0);
-+
-+	for (i = 0; i < page_rounds(1000) && most <= (ssize_t)HOLD_BYTES; i++) {
-+		do {
-+			ASSERT_EQ(ioctl(p[0], FIONREAD, &count), 0);
-+		} while (count < HOLD_BYTES);
-+		n = splice(p[0], NULL, null, NULL, 64 * HOLD_BYTES, 0);
-+		ASSERT_GT(n, 0);
-+		if (n > most)
-+			most = n;
-+	}
-+	EXPECT_LE(most, (ssize_t)HOLD_BYTES);
-+
-+	close(p[0]);
-+	pthread_join(th, NULL);
-+	close(p[1]);
-+	close(null);
-+}
-+
-+/*
-+ * splice() and vmsplice() used to take FMODE_NOWAIT away from a pipe because
-+ * they could sleep with it locked. Nothing does anymore.
-+ */
-+TEST(nowait_after_splice)
-+{
-+	static char page[4096];
-+	struct iovec iov = { .iov_base = page, .iov_len = sizeof(page) };
-+	int p[2], null;
-+
-+	ASSERT_EQ(pipe(p), 0);
-+	null = open("/dev/null", O_WRONLY);
-+	ASSERT_GE(null, 0);
-+
-+	ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
-+	ASSERT_EQ(splice(p[0], NULL, null, NULL, sizeof(page), 0), sizeof(page));
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), sizeof(page));
-+	ASSERT_EQ(vmsplice(p[0], &iov, 1, 0), sizeof(page));
-+
-+	EXPECT_EQ(preadv2(p[0], &iov, 1, -1, RWF_NOWAIT), -1);
-+	EXPECT_EQ(errno, EAGAIN);
-+	EXPECT_EQ(pwritev2(p[1], &iov, 1, -1, RWF_NOWAIT), sizeof(page));
-+	EXPECT_EQ(preadv2(p[0], &iov, 1, -1, RWF_NOWAIT), sizeof(page));
-+
-+	close(null);
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/pipe/pipe_util.h b/tools/testing/selftests/pipe/pipe_util.h
-index f64caf05de95..dfe0fa6c8288 100644
---- a/tools/testing/selftests/pipe/pipe_util.h
-+++ b/tools/testing/selftests/pipe/pipe_util.h
-@@ -33,6 +33,12 @@ static void __attribute__((constructor)) init_page_size(void)
- 	page_size = sysconf(_SC_PAGESIZE);
+ #include "../kselftest_harness.h"
+ #include "pipe_util.h"
+@@ -1832,4 +1835,361 @@ TEST_F(fuse, dev_splice_uring)
+ 		SKIP(return, "no io_uring");
  }
  
-+/* Return how many rounds move as much data as @nr rounds with 4 KiB pages. */
-+static inline int page_rounds(int nr)
++/* Buffer that we read requests into when we serve a FUSE device ourselves. */
++static char dev_buf[2 * FUSE_MIN_READ_BUFFER];
++
++/*
++ * Serve @dev until a request with @opcode comes in and return its unique id,
++ * or 0 if none came in time. FUSE_INIT is answered, everything else fails
++ * with ENOSYS.
++ */
++static uint64_t dev_wait_request(int dev, uint32_t opcode)
 +{
-+	return nr * 4096UL / page_size;
++	struct fuse_in_header *ih = (void *)dev_buf;
++
++	for (;;) {
++		struct pollfd pfd = { .fd = dev, .events = POLLIN };
++
++		if (poll(&pfd, 1, OP_TIMEOUT_MS) != 1 ||
++		    read(dev, dev_buf, sizeof(dev_buf)) < (ssize_t)sizeof(*ih))
++			return 0;
++		if (ih->opcode == opcode)
++			return ih->unique;
++		if (ih->opcode == FUSE_INIT) {
++			struct fuse_init_in *ii = (void *)(ih + 1);
++			struct fuse_init_out io = {
++				.major = FUSE_KERNEL_VERSION,
++				.minor = ii->minor < FUSE_KERNEL_MINOR_VERSION ?
++					 ii->minor : FUSE_KERNEL_MINOR_VERSION,
++				.max_write = 4096,
++			};
++
++			fuse_stall_reply(dev, ih->unique, 0, &io, sizeof(io));
++			continue;
++		}
++		fuse_stall_reply(dev, ih->unique, -ENOSYS, NULL, 0);
++	}
 +}
 +
- static inline long long now_ms(void)
- {
- 	struct timespec ts;
++/* More buffers than one lock hold looks at. */
++#define REPLY_BUFS	300
++
++/* Word @i of the data of a reply. */
++static uint64_t reply_word(int i)
++{
++	return 0x7069706500000000ULL | i;
++}
++
++/*
++ * Put a reply to @unique into the pipe @wr: the header and then @nr words,
++ * each with its own vmsplice() so that it gets its own buffer. The memory
++ * stays as it is, the pipe refers to it. Returns the length.
++ */
++static ssize_t queue_reply(int wr, uint64_t unique, int nr)
++{
++	static struct fuse_out_header oh;
++	static uint64_t data[REPLY_BUFS];
++	struct iovec iov = { .iov_base = &oh, .iov_len = sizeof(oh) };
++	int i;
++
++	oh.len = sizeof(oh) + nr * sizeof(data[0]);
++	oh.unique = unique;
++	if (vmsplice(wr, &iov, 1, 0) != sizeof(oh))
++		return -1;
++	for (i = 0; i < nr; i++) {
++		data[i] = reply_word(i);
++		iov.iov_base = &data[i];
++		iov.iov_len = sizeof(data[i]);
++		if (vmsplice(wr, &iov, 1, 0) != sizeof(data[i]))
++			return -1;
++	}
++	return oh.len;
++}
++
++/*
++ * getxattr() on the root of the FUSE mount at @dir in a child which closes
++ * @dev. It exits with 0 if it got the @nr words of a reply.
++ */
++static pid_t start_getxattr(const char *dir, int dev, int nr)
++{
++	static uint64_t got[REPLY_BUFS + 1];
++	pid_t pid = fork();
++	ssize_t n;
++	int i;
++
++	if (pid)
++		return pid;
++	close(dev);
++	n = getxattr(dir, "user.pipe", got, sizeof(got));
++	if (n != nr * (ssize_t)sizeof(got[0]))
++		_exit(1);
++	for (i = 0; i < nr; i++) {
++		if (got[i] != reply_word(i))
++			_exit(2);
++	}
++	_exit(0);
++}
++
++/* Splice @len bytes of the pipe at @path into @dev in a child. */
++static pid_t start_reply_splicer(const char *path, int dev, size_t len)
++{
++	pid_t pid = fork();
++	int in;
++
++	if (pid)
++		return pid;
++	in = open(path, O_RDONLY);
++	if (in < 0)
++		_exit(3);
++	_exit(splice(in, NULL, dev, NULL, len, 0) == (ssize_t)len ? 0 : 1);
++}
++
++/*
++ * Read the pipe at @path in a child which closes @wr and @dev. It exits with
++ * 0 if it got a page of 't' and nothing else.
++ */
++static pid_t start_page_reader(const char *path, int wr, int dev)
++{
++	char buf[2 * CHUNK];
++	pid_t pid = fork();
++	int in, i;
++
++	if (pid)
++		return pid;
++	close(wr);
++	close(dev);
++	in = open(path, O_RDONLY);
++	if (in < 0)
++		_exit(3);
++	if (read(in, buf, sizeof(buf)) != CHUNK)
++		_exit(1);
++	for (i = 0; i < CHUNK; i++) {
++		if (buf[i] != 't')
++			_exit(2);
++	}
++	_exit(0);
++}
++
++/*
++ * A splice() into /dev/fuse takes a reply as a whole. One lock hold looks at
++ * up to 256 buffers. So a reply with more is claimed and taken out of the
++ * pipe in pieces. No other task gets any of it in the meantime so a reader
++ * that waits behind the splice only gets what follows the reply.
++ */
++TEST_F(fuse, dev_splice_whole)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX", page[CHUNK];
++	pid_t getter, splicer, reader;
++	int dev, status, avail = -1;
++	uint64_t unique;
++	ssize_t len;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only for a splice() that writes the pipe out");
++	if (fcntl(self->wr, F_SETPIPE_SZ, 1024 * CHUNK) != 1024 * CHUNK)
++		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
++
++	dev = mount_fuse_dev(dir);
++	ASSERT_GE(dev, 0);
++	getter = start_getxattr(dir, dev, REPLY_BUFS);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++
++	/* Behind the page that the holder works on: the reply and a page. */
++	len = queue_reply(self->wr, unique, REPLY_BUFS);
++	ASSERT_GT(len, 0);
++	memset(page, 't', sizeof(page));
++	ASSERT_EQ(write(self->wr, page, sizeof(page)), sizeof(page));
++
++	/* Behind the holder: first the splice, then a reader. */
++	splicer = start_reply_splicer(self->rd_path, dev, len);
++	ASSERT_GT(splicer, 0);
++	ASSERT_EQ(wait_asleep(splicer), 0);
++	reader = start_page_reader(self->rd_path, self->wr, dev);
++	ASSERT_GT(reader, 0);
++	ASSERT_EQ(wait_asleep(reader), 0);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(waitpid(self->holder, &status, 0), self->holder);
++	ASSERT_EQ(wait_exit(splicer), 0);
++	ASSERT_EQ(wait_exit(getter), 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	ASSERT_EQ(ioctl(self->rd, FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++}
++
++/* Mount a FUSE device that we serve ourselves, see mount_fuse_dev(). */
++static int mount_own_fuse_dev(char *dir)
++{
++	if (become_mounter())
++		return -1;
++	/* Keep the mount to ourselves. */
++	mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL);
++	return mount_fuse_dev(dir);
++}
++
++/*
++ * Test that a splice() into /dev/fuse of more than the pipe holds fails with
++ * EINVAL and leaves the pipe as it was even if it had to claim what it looked
++ * at to find that out. The reply can be spliced afterwards.
++ */
++TEST(dev_splice_short)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX";
++	int p[2], dev, avail = -1;
++	struct pollfd pfd;
++	uint64_t unique;
++	pid_t getter;
++	ssize_t len;
++
++	ASSERT_EQ(pipe(p), 0);
++	/* Before a user namespace takes CAP_SYS_RESOURCE away. */
++	if (fcntl(p[1], F_SETPIPE_SZ, 1024 * CHUNK) != 1024 * CHUNK)
++		SKIP(return, "no pipe of 1024 pages: needs CAP_SYS_RESOURCE");
++	dev = mount_own_fuse_dev(dir);
++	if (dev < 0)
++		SKIP(return, "can't mount a FUSE filesystem");
++
++	getter = start_getxattr(dir, dev, REPLY_BUFS);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++	len = queue_reply(p[1], unique, REPLY_BUFS);
++	ASSERT_GT(len, 0);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len + 1, 0), -1);
++	ASSERT_EQ(errno, EINVAL);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, len);
++	/* Nothing is claimed anymore, a claimed tail wouldn't be readable. */
++	pfd = (struct pollfd){ .fd = p[0], .events = POLLIN };
++	ASSERT_EQ(poll(&pfd, 1, 0), 1);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len, 0), len);
++	ASSERT_EQ(wait_exit(getter), 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++	close(p[0]);
++	close(p[1]);
++}
++
++/*
++ * A splice() into /dev/fuse that takes a reply out of a full pipe makes
++ * space. Make sure that the writer that waits for it is woken.
++ */
++TEST(dev_splice_wakes_writer)
++{
++	char dir[] = "/tmp/pipe-fuse-dev-XXXXXX";
++	pid_t getter, writer;
++	uint64_t unique;
++	int p[2], dev, nr;
++	ssize_t len;
++
++	dev = mount_own_fuse_dev(dir);
++	if (dev < 0)
++		SKIP(return, "can't mount a FUSE filesystem");
++	ASSERT_EQ(pipe(p), 0);
++	/* The header and the words of the reply fill the pipe. */
++	nr = fcntl(p[1], F_GETPIPE_SZ) / CHUNK - 1;
++	if (nr < 1)
++		SKIP(return, "pipe too small");
++
++	getter = start_getxattr(dir, dev, nr);
++	ASSERT_GT(getter, 0);
++	unique = dev_wait_request(dev, FUSE_GETXATTR);
++	ASSERT_NE(unique, 0);
++	len = queue_reply(p[1], unique, nr);
++	ASSERT_GT(len, 0);
++
++	writer = fork();
++	ASSERT_GE(writer, 0);
++	if (!writer) {
++		/* Without readers the write fails once we are gone. */
++		close(p[0]);
++		close(dev);
++		_exit(write(p[1], "w", 1) == 1 ? 0 : 1);
++	}
++	ASSERT_EQ(wait_asleep(writer), 0);
++
++	ASSERT_EQ(splice(p[0], NULL, dev, NULL, len, 0), len);
++	ASSERT_EQ(wait_exit(writer), 0);
++	ASSERT_EQ(wait_exit(getter), 0);
++
++	umount2(dir, MNT_DETACH);
++	close(dev);
++	rmdir(dir);
++	close(p[0]);
++	close(p[1]);
++}
++
++/* Splice @len bytes of the pipe at @path to the file at @file in a child. */
++static pid_t start_file_splicer(const char *path, const char *file, size_t len)
++{
++	pid_t pid = fork();
++	int in, out;
++
++	if (pid)
++		return pid;
++	in = open(path, O_RDONLY);
++	out = open(file, O_WRONLY);
++	if (in < 0 || out < 0)
++		_exit(3);
++	_exit(splice(in, NULL, out, NULL, len, 0) == (ssize_t)len ? 0 : 1);
++}
++
++/*
++ * A splice() to a file writes a batch of more buffers than one lock hold
++ * releases. It takes them out of the pipe in rounds and keeps the rest of the
++ * batch claimed in between. Make sure that a reader that waits behind it
++ * while the server stalls the write only gets what follows the batch.
++ */
++TEST_F(fuse, splice_to_file_rounds)
++{
++	const int nr = 64;
++	char page[CHUNK], path[64];
++	pid_t splicer, reader;
++	int p[2], i, avail = -1;
++
++	if (!self->mounted)
++		SKIP(return, "no FUSE mount");
++	if (variant->kind != HOLDER_SPLICE_TO_FILE)
++		SKIP(return, "only when the server sits on writes");
++
++	ASSERT_EQ(pipe(p), 0);
++	if (fcntl(p[1], F_SETPIPE_SZ, 256 * CHUNK) != 256 * CHUNK)
++		SKIP(return, "no pipe of 256 pages");
++	/* A buffer for each page, then a page that isn't part of the batch. */
++	memset(page, 'b', sizeof(page));
++	for (i = 0; i < nr; i++)
++		ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++	memset(page, 't', sizeof(page));
++	ASSERT_EQ(write(p[1], page, sizeof(page)), sizeof(page));
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", p[0]);
++
++	splicer = start_file_splicer(path, self->fs.file, nr * CHUNK);
++	ASSERT_GT(splicer, 0);
++	ASSERT_EQ(wait_asleep(splicer), 0);
++	reader = start_page_reader(path, p[1], -1);
++	ASSERT_GT(reader, 0);
++	ASSERT_EQ(wait_asleep(reader), 0);
++
++	fuse_stall_release(&self->fs, 1);
++	ASSERT_EQ(wait_exit(splicer), 0);
++	ASSERT_EQ(wait_exit(reader), 0);
++	ASSERT_EQ(ioctl(p[0], FIONREAD, &avail), 0);
++	ASSERT_EQ(avail, 0);
++
++	close(p[0]);
++	close(p[1]);
++}
++
+ TEST_HARNESS_MAIN
 
 -- 
 2.53.0
