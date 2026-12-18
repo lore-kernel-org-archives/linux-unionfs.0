@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621801;
-	b=mFP47wudq10tqUA2ZtkvYy0TqwmdzEEsZh8JXPtktht7zBnNVq89n1uX9ssXpZfvK4zo
-	 8xl6yMOZEny08RlBZN1eO4KPu4fHN2Un9s8cK6H+liLTJrSlDwrJaMM6Ii60sHdVs/yht
-	 GsR9M5+s+1hmskCYifYvYBtenIXC2w5CLJr+AqLS3jOX+tATwWIg972YHWk3hmQ2sgsDb
-	 hW9h7Y0ezMIJA2G5wm3ew6fi2H5/DkBM5bukyi9AyLpRuJ6q78g9bmijPpmrU1nY/VW05
-	 RIs5RVpYiS/Own3Edru7LXET+RmFL/D+Lu/MjrzKE+wNb/qvLfmC0EANiOXWZzDX8lg==
+	t=1797621806;
+	b=oAbvyhpu8qRLob7IP3aYVIZtgqQB4r/7MdMOGEPN7xEbnh2aClTPIfwYu2Yk56646OuH
+	 7k/dgYlOskDqJFH+PL93InY66qQLntBF0jyHz5tAMPyouo5sQeHhtbscr6XayFHSV9lpY
+	 D+hdEgpqdl0vP/9e8kiiwZqyod5ssacfXCliu1M1Vv8/yidRpzUnO565sh4ixb8VAF8uJ
+	 M1jWHa2vmzz/rmuPV5xqWr99xwcvVu0Om/HhJKDSmrSzrkjljz7qghS34f7QiCb37tSFp
+	 YQdTRo3RLpI8omotXkKmzx5wl9GczKUzlRMomUnhHfwtLJ0nj3ps4UnYsH65763Fpvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621806;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=L++mPzAKvuIaDqsAwwHVc78Sk0IpBQfK6n8B8gzf3k0=;
-	b=pdL6ienYqoykv0o/x1XjEeyiVr3NhL1uwxF1d2uJEKScKKWuzZ+73Ix7TSV3LWeacrqo
-	 mVvXwPq8bvmLewFtAcUaaJ60uvPPZwq/HTh5Gcka2Zmy7SNgnZ/X5UsrU1Ln208jf7IMe
-	 0LAz/HYEYOgbKRA4UxxX8PMbIRzXRHNDka1Tdwv6WlgRZR/IHNcT2aEVxkXnVGfb8znns
-	 vMxqkb12jqauYRdu7qCmrG2Ny3iS4ezz13HEsJ7jGs6v0MMkuGjdsqDxEScGN1HIqu0z5
-	 dgjhayMGwtM6ffnhVh+jZ4iDQRw8f0OuXarCazjIbooB+Iryr48XnG5YlxTH+bNz1cg==
+	bh=YwGFEI+hxDfV34NAwnFjhrrhsbCFR8K4m/fg0T209Hw=;
+	b=MO2yW1I6ytKFpXbLZ0BWQvLImoTCaMxbe4QK0+07LQCJHEJ6/MV2BqGAG3pVjpm/h22Y
+	 jXt2Wuzi6o9YHDzkwfQTH7LUrlaxCABL9wUg0cb7k0ztZireZrah68u/oIFoTQUTmNKX2
+	 POomkm1CZtHqQEZNx/qQ3zuNQN/HRBBpb/QJuwSvldhuW4ZaGtKqb7lYjVTm5S/4YKeq3
+	 s2hEaD5r/ph12j8qWpSurGnNNHcosWIZfF6CiBFmE7J8EXvRDQfihtKjTdtGvzIyk1BiP
+	 tJisZeCwErcdpXtehhvNiFQyKpKuUfxipsbBm1EOQz3VUCS5iixk/Cqti9S0kgzEf3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MheLLSoJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlMvesZP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585DC606A6B2;
-	Fri, 18 Dec 2026 19:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64774606B256;
+	Fri, 18 Dec 2026 19:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MheLLSoJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056FA1F000DA;
-	Fri, 18 Dec 2026 19:23:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlMvesZP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF461F000D9;
+	Fri, 18 Dec 2026 19:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621801;
-	bh=L++mPzAKvuIaDqsAwwHVc78Sk0IpBQfK6n8B8gzf3k0=;
+	s=k20260515; t=1797621806;
+	bh=YwGFEI+hxDfV34NAwnFjhrrhsbCFR8K4m/fg0T209Hw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MheLLSoJx4LGBdzT+Frn1yDYHQm7d9egdhVrjmribbBEexmkztDhjVzz0k15CRIw7
-	 GTjbfs0jGeBPy31bY5lupnBRx6m4ESLK4AdJunbVyPYqrQAtj7uQRX0smYUkgt5BtG
-	 V9JFqnNZcrxor3qtwmULWV6MYzcNAMMUKLGrg7e1VtJ2+9LbDekG553eDmLYEkkgaG
-	 K1nFL/AKz0irgdM+8sNMQ62icf3ps2IpVHJlctxT3w4oI307YhoP8nzUwni+8kO6Lt
-	 +ZdJSo/lZ6Mw/zzYSjxb7n7Vur9QWkPhdOUwPxwkLABpKEMwhIZi0wSMddVq1/oquF
-	 YbmCWmoQzRUew==
+	b=nlMvesZPn53kEgncUnNnIfYzZA9jdJ5MasDKW0JdqUUFkWDGr/HyzFyBQ+G3mEph0
+	 xYU0EH70g4DjFgnXVCPa7ttMntqbJ57pt0U9PeWVFSpHbHWqXnhEKLva/5PVyF9uz6
+	 +Af5TpLK7+t/duIj5QPo0V2faYuh5aesthudKVS6jnrcX5hSxmA34X7KDZsLtmWGO0
+	 meVTO2kzd/ofcYv4YpeQG5WChbgADQAKEjePrHZY25kMt7KlESl0mCksKLYmhckjrm
+	 RM9FIhiuVdxTXow3nrzZgUw/EQQkC6/ATswziiCDKx984shjjFut7UoyNHZMNcG8Kx
+	 rEl2dlwtKk8lA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:50 +0100
-Subject: [PATCH RFC 52/83] pipe: don't sleep for pages with the pipe locked
- when writing
+Date: Fri, 18 Dec 2026 20:16:51 +0100
+Subject: [PATCH RFC 53/83] pipe: add pipe_buf_try_confirm()
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-52-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-53-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,151 +70,100 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5719; i=brauner@kernel.org;
- h=from:subject:message-id; bh=PzRor3DeetR7NY7fqUHz7gn1pHsHWFbNFh0N6wJttvg=;
- b=kA0DAAoBjrBW1T7ssS0ByyZiAGslhvKhLcQQGJ0xrd9W4pIqnym96KVteyFaD7pctz5n0RiLm
- okCMwQAAQoAHRYhBO27a3LjkS29V1IRMI6wVtU+7LEtBQJrJYbyAAoJEI6wVtU+7LEtm+oP/3F5
- U3+cxhYkOD1VoiIzHyLjCQMwWkvd6SmHRLw1sMbOdyEuqB4dCKxHJSlG7CzdyeDGmN2Vx3fLBs8
- oVIu9mPe3FxJLm5MqyAgVA14aiuj1aXHISkLdMkaqsyAxu3NNNBCECul8hBvlZ220HmeLthHCBH
- EQrIeMOzue1quOyYo3ZWTfWSgY8uPA1P6HZZ/44TgtG3u+Cdh9F787xmXeYG12cuwS9YZq+Ag/i
- bwb9w8fScCcA7HXS89zXfR71zsRk1qNtbLdWNYTg3kG6SUBu1u2UexeEBLuh0iF8MZeOv0gGFxp
- 5leGCRF3ihG8ZG/leOGrB0NiO1lP2M3far9n4HN/tQP22xYSUA9zvcUWQr9s3GIyJrBasUaUgAi
- tg9n260qjX4W4PHQgSuZE5dmowhGVUdBsg2r/QrvJyRQUt+y7YnTPmmD4mj+txlteyzlulDYyFy
- 0uTlpq+VLbN8a3jL76jB1BAWuJB33NgZtcXIcGC2hQ57l6k/D0A+TfztrFPoAP3apC/ykLMmWmq
- IcF1QGS/CSQBD13mvV7WgrRqjxd1hH7EJGBxsP1N/G1KDE037HULyKo/hCmSi1a8bV0xxLS15+F
- 1tVqZZbsSbtA0PsLwfug3v1HpbxpmsL3G3RXaumwCwMaCgFmGQHTW6YAYXdo1CMeter889Zk+zK
- PNwup
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2810; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=IMpSTjRC7iXYuPw8jAeOxyXVak9XgZtrHrKLvrYmvgs=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbz8Bc7/alg1u1SmUcQ2XvZR8SFbL25Hl5OK
+ MgbU9hRcaSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG8wAKCRCOsFbVPuyx
+ LbKsD/4ovDVCskCI+ku1ZgWTt+hVad4THe6BuO7w9IMjnBz5CO/FevhrwM7KMGHN9ABXW7jjQFc
+ oFexhqRynSIkP+LpQZYJjzzNSyjPMFMm0idEb6crvxiQ8XnM0zf7dJkGwHr+mwdRZvuc6HBqm7q
+ D8v/LNZqrEU63gEmFxFY3+s8wkNP/RFachU8Hnh2sAqzeegXr1I5bKuujurjAvKApstcfc9YoCT
+ oJBlHuE7SD/xFkXm7za9XpCGoJDKb1hB8b8uLXPOMdmIzX1If7NX1vZ4eoxUyoEy/q0nC4K2/oq
+ W+o7EbwELN9F1ByPn58e3eiv2xhqcHOqfs3KxSp3zOEDZwtakuKwIeXrbElu4M6AtonH6xc1zCE
+ BvE3HFBc8FDs7tmGzyLz0VOLudNUVJ/u1GnDhdJqRsHBtf8JDab8lffjJgeZM3FSbtw6MBG8L/J
+ RfnQPv7RNrqL7+uZDixne+M6kXgTNbXNdHNE1jZemQjQHDMFZ4kLP/pAxEU3iuuv5A2BvZPFoPL
+ FS/UJCPNkrYy6D+zmunijd4rd5Hw9IJuuJjIvUGc38Lz7T5sa7jIzvu/CKfnQRKd5soiL7TsUmX
+ y7YXGwB80s0uC1fcgZ5H7y0kPg2VSkRqh3R7JgsPDaz2ynywCC/YFCR5y0bgQJvchfhrhS/OOWN
+ y7lc3C8IUApfnBw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-A write() fills the pool of the pipe before it takes the pipe lock but
-the pool only holds eight pages. Every page after them is allocated with
-the pipe locked and that allocation can enter reclaim or be throttled
-for seconds in a memory cgroup that is over memory.high. All other tasks
-that want the pipe wait for that too. A FIONREAD waits behind such a
-write():
+pipe_buf_confirm() on a page cache buffer whose folio isn't uptodate
+waits for the folio lock for as long as the task that holds it takes.
+Callers that hold the pipe lock shouldn't wait for that.
 
-  __mem_cgroup_handle_over_high+0x57a/0x7c0
-  try_charge_memcg+0xb87/0x1100
-  __memcg_kmem_charge_page+0x1dd/0x610
-  __alloc_frozen_pages_noprof+0x6af/0x30b0
-  alloc_pages_noprof+0x12/0x90
-  anon_pipe_write+0xb1d/0x1f50
-  vfs_write+0xa68/0xf90
+Pass a nonblock argument to ->confirm() and add pipe_buf_try_confirm()
+which returns -EAGAIN where pipe_buf_confirm() would wait.
 
-So don't let these allocations sleep. With the pipe locked we still take
-the pages of the pool first but allocate the rest without direct
-reclaim. A memory cgroup that is over memory.high then throttles the
-task when it returns to userspace. If such an allocation fails the write
-goes on as if its memory needed a page fault. It can sleep for the pages
-there. This is what xas_alloc() does with the xa_lock held and
-xas_nomem() once it is dropped. As long as memory isn't tight nothing
-changes for a write.
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 51 +++++++++++++++++++++++++--------------------------
- 1 file changed, 25 insertions(+), 26 deletions(-)
+ fs/splice.c               |  4 +++-
+ include/linux/pipe_fs_i.h | 23 ++++++++++++++++++++---
+ 2 files changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/fs/pipe.c b/fs/pipe.c
-index ced7239ca1bc..4c3da5eb2416 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -50,8 +50,10 @@
+diff --git a/fs/splice.c b/fs/splice.c
+index 90455a090d34..a385e6756cde 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -61,12 +61,14 @@ static noinline void pipe_clear_nowait(struct file *file)
+  * is a page cache page, IO may be in flight.
   */
- #define PIPE_MIN_DEF_BUFFERS 2
- 
--/* The pages of a write(). */
-+/* The pages of a write(). With the pipe locked we don't do direct reclaim. */
- #define PIPE_PAGE_GFP		(GFP_HIGHUSER | __GFP_ACCOUNT)
-+#define PIPE_PAGE_GFP_NOWAIT	((PIPE_PAGE_GFP & ~__GFP_DIRECT_RECLAIM) | \
-+				 __GFP_NOWARN)
- 
- /*
-  * The max size that a non-root user is allowed to grow the pipe. Can
-@@ -215,10 +217,9 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
- 
- /*
-  * Top up the pipe's own pool, then take pipe->mutex and return with it held.
-- * The shortfall is allocated outside the lock; the push and the caller's write
-- * then run under a single lock acquisition, avoiding a separate prefill
-- * lock/unlock cycle. anon_pipe_get_page() drains the pool instead of allocating
-- * under the lock.
-+ * With the pipe locked a write takes its pages from the pool first so this is
-+ * where we allocate them, before the lock is taken. What the pool is missing
-+ * then is allocated with the pipe locked, without sleeping.
-  */
- static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
+ static int page_cache_pipe_buf_confirm(struct pipe_inode_info *pipe,
+-				       struct pipe_buffer *buf)
++				       struct pipe_buffer *buf, bool nonblock)
  {
-@@ -279,19 +280,6 @@ static void anon_pipe_trim_and_unlock(struct pipe_inode_info *pipe)
- 		put_page(excess[--nexcess]);
+ 	struct folio *folio = page_folio(buf->page);
+ 	int err;
+ 
+ 	if (!folio_test_uptodate(folio)) {
++		if (nonblock)
++			return -EAGAIN;
+ 		folio_lock(folio);
+ 
+ 		/*
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index f0dcd89d32f8..269efb73a831 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -160,9 +160,11 @@ struct pipe_buf_operations {
+ 	 * and that the contents are good. If the pages in the pipe belong
+ 	 * to a file system, we may need to wait for IO completion in this
+ 	 * hook. Returns 0 for good, or a negative error value in case of
+-	 * error.  If not present all pages are considered good.
++	 * error.  If not present all pages are considered good.  With
++	 * @nonblock it returns -EAGAIN instead of waiting.
+ 	 */
+-	int (*confirm)(struct pipe_inode_info *, struct pipe_buffer *);
++	int (*confirm)(struct pipe_inode_info *pipe, struct pipe_buffer *buf,
++		       bool nonblock);
+ 
+ 	/*
+ 	 * When the contents of this pipe buffer has been completely
+@@ -340,7 +342,22 @@ static inline int pipe_buf_confirm(struct pipe_inode_info *pipe,
+ {
+ 	if (!buf->ops->confirm)
+ 		return 0;
+-	return buf->ops->confirm(pipe, buf);
++	return buf->ops->confirm(pipe, buf, false);
++}
++
++/**
++ * pipe_buf_try_confirm - verify contents of the pipe buffer without waiting
++ * @pipe:	the pipe that the buffer belongs to
++ * @buf:	the buffer to confirm
++ *
++ * Return: what pipe_buf_confirm() returns, or -EAGAIN if that would wait.
++ */
++static inline int pipe_buf_try_confirm(struct pipe_inode_info *pipe,
++				       struct pipe_buffer *buf)
++{
++	if (!buf->ops->confirm)
++		return 0;
++	return buf->ops->confirm(pipe, buf, true);
  }
  
--static struct page *anon_pipe_get_page(struct pipe_inode_info *pipe)
--{
--	struct page *page;
--
--	/* Drain the prealloc pool before allocating. Called with mutex held. */
--	page = anon_pipe_prealloc_pop(&pipe->prealloc);
--	if (page)
--		return page;
--
--	/* FWIW: This is called with pipe->mutex held */
--	return alloc_page(PIPE_PAGE_GFP);
--}
--
- static void anon_pipe_put_page(struct pipe_inode_info *pipe,
- 			       struct page *page)
- {
-@@ -1242,10 +1230,10 @@ static bool anon_pipe_add_merge(struct pipe_inode_info *pipe, struct file *filp,
- /*
-  * Add what @pipe has space for under this lock hold. The first @merge bytes go
-  * to @mbuf, the last buffer, and the rest into pages of the pool. If the pool
-- * runs out we allocate the pages here. We copy with page faults disabled and no
-- * one sees the new buffers before the head is stored at the end. Returns false
-- * if the memory needs a page fault or a page can't be had. Nothing went in
-- * then.
-+ * runs out we allocate the pages here, without sleeping. We copy with page
-+ * faults disabled and no one sees the new buffers before the head is stored at
-+ * the end. Returns false if the memory needs a page fault or a page can't be
-+ * had without sleeping. Nothing went in then.
-  */
- static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 						   struct pipe_buffer *mbuf,
-@@ -1265,10 +1253,20 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
- 	}
- 	while (iov_iter_count(from) &&
- 	       !pipe_full(head, pipe->tail, pipe->max_usage)) {
--		struct page *page = anon_pipe_get_page(pipe);
-+		struct page *page = anon_pipe_prealloc_pop(&pipe->prealloc);
- 
--		if (unlikely(!page))
--			goto undo;
-+		if (unlikely(!page)) {
-+			/*
-+			 * The pool is empty. Allocate with the pipe lock held
-+			 * but don't sleep for it, like xas_alloc() does with
-+			 * the xa_lock held. If that fails the write goes on
-+			 * by reservation where it may sleep for the memory,
-+			 * like xas_nomem() does once the lock is dropped.
-+			 */
-+			page = alloc_page(PIPE_PAGE_GFP_NOWAIT);
-+			if (unlikely(!page))
-+				goto undo;
-+		}
- 		len = min_t(size_t, PAGE_SIZE, iov_iter_count(from));
- 		copied = copy_folio_from_iter_atomic(page_folio(page), 0,
- 						     len, from);
-@@ -1427,7 +1425,8 @@ static bool anon_pipe_write_commit(struct pipe_write_state *wr,
-  * The write goes on without the pipe lock. We reserve the slots that the rest
-  * needs, copy into our own pages and add them in one go, the first @merge bytes
-  * to the last buffer if it still takes them. We do that for memory that needs a
-- * page fault, after anon_pipe_write_locked() put nothing in.
-+ * page fault and for pages that can't be had without sleeping, after
-+ * anon_pipe_write_locked() put nothing in.
-  */
- static noinline int anon_pipe_write_unlocked(struct pipe_write_state *wr,
- 					     size_t merge)
+ /* Differs from PIPE_BUF in that PIPE_SIZE is the length of the actual
 
 -- 
 2.53.0
