@@ -1,67 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581273;
-	b=IRXP5Br5KlZObEpAcLH0cim9cQZ57oElgK5yd8BDjRI3g+loyGqbeJrUhNGgPUAV277q
-	 r7P6H/A3Vdcaz348AROhF19YUihlBalGUp5FiCGaY9s/QGF6c1eEMMmNbZMvEawkktXLF
-	 qH224pVLyFuOz3U29Zuh4yWIJKF7bms1AQagIuAOb7kjSqVvO3HMNvPrPz3n7c6b/W0Ps
-	 zP0gjPM9OK6tRdNPYv4Mk7DzUgLesOiZM3klPeDdm7tIGgoyaJAVRrEY6BBoaS+IDqbi6
-	 dclgU1G8JQIcAplYXTkbrJ9PkiLvzIjFp1DtnV5QmQbupttPrInk3KIo0W7YTbetIbQ==
+	t=1797592836;
+	b=TaaDYHBuIRNK0S400kVwqA1Qn34OAteGjlC1ArMjU3UpGGozC5t+VQz1/j59EicQScTM
+	 36RNoujXxI5Rcl1UEJVgF/40ILFZdwPIScZ4sXQf2/94JgN8bC7KzSqYCpbgx27uHxn65
+	 lLC1qFQmZuRg5mOzYPfWLcFxW9Yc1finqUEqYFqIHQpklBq77Pi9jcfl7fcKujy29s/Qr
+	 MFZXmOj1is6Ixuq1trfQCoKmextrfKCjTtejiUIdtV0epbhXPjXmRujsBeLBA1ggKdlKw
+	 +QhvBcO3Y9byG82+fHKvbvOxJNTJH+FEazBJR/x2mO5qKCB/YdTzS4c4ki6Xf7QSIAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581273;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=gjKv6OJTZy+J5SPzuPklQ0Skg6/mwxfwSUXJozYemRg=;
-	b=FjWxBMkHlXlsyw5JF0qujTHPv/0DHEIRjGvHuNI/C3N7zWpMV3+4X7D0SkY3tD/bN/vv
-	 E7O6U7fb00OKMPmxiSgWwdaGps8B+zUYkZIhdX9ftQW7ZM1zs5Pm6IzA92ePEL3N2vXlO
-	 S/ve5eyODENS05QljdJuLnSAadK1HNnSlU30SEoblNy47b6kO8gl5tC/zXG6in2+/A7ih
-	 mdmf0ejRfE0U9L8jOkYqsrnrDSGqRSvSNv+mjfvFFsTP4oJaTlUXh/KiANN/5PHCToT/l
-	 LsyE5aWetlLi/yJXOYKa77qwL+jtHIHecap7fGIrl/KZSiWEWJbFogyx9gZGLHV2D8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+	b=I5kuGdpntGtAMcufP8FvaGBYvPuU/om5LJYICdmG4dnS5kug9C432xgCuqNMm48dQgRr
+	 3vPa+PIYjbBpPaA6YzV51aJwTBItb2tBAh9hTLpj4HkVwmA2FDgHxnWQ7BUbzDnkcWVw8
+	 IKL0dnUaDZmKR8Uf6qYyRF5g5cTDBIvuwOPOTbGFxEVUUoyw4M9PI8+kodDh7BRaUszzY
+	 08pUdXGE9GCggdGgOKdlzksLmEHBy8ltnAGBQ70QfedyVFA+Y67bmwgqE5w0jWZ2TkEqc
+	 MUWn4B4V5fOwTjzUkTgkP8vC0ZL3chroNbg6FOQcl6xspPLH4ynSlKbj6x7NtGt0qTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ma40BUC3;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WDL/3A/b";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C994606A32D;
-	Fri, 18 Dec 2026 08:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C994606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D43BF606A32D
+	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 11:20:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D43BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ma40BUC3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=gjKv6OJTZy+J5SPzuPklQ0Skg6/mwxfwSUXJozYemRg=; b=ma40BUC3bn8y26U5jQiNCTQ/z/
-	VplSbpukReLDJAsOSHvBXouczfZSeUvDGyUUW0tNBZ0H8eEVtYI/6O7vtG3ByDmwht2BW8VE4hc7S
-	rcBKy52PjEmJfx1NAV+wg0UA3yzwp9B6KSLaqNhNHTQIm07yW412EUyb+AQIrNB7bGgjAMU02dTqp
-	B9nkiTq1lKJ3zJnFT6B05tNFSJyyQPOF5nl5tGRM56blcV0gXInA8T49uZHOlhdctyyfY/IGQOT67
-	WaipdtPvkXCLFzd2LOfeBepQRxxxcHURMxDdf4fvg7fkoSA7avBeB5OOkoConqoxR4PYxojtxf/lf
-	rkmAIqgg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeT0J-00000001Xo4-220A;
-	Fri, 18 Dec 2026 08:07:51 +0000
-Date: Fri, 18 Dec 2026 00:07:51 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Christoph Hellwig <hch@infradead.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDL/3A/b
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so13406555e9.3
+        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 03:20:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797592834; x=1798197634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+        b=WDL/3A/bU5CcHDvygLSW7J3nSxs38QCcR++ylz9sI2F8XLk49PBn3JGAosw27bywgu
+         dx+qVdf++eY0Rzbg8SmMNiO7lpPpijIUGuw8AD6k1gTnnGSvitclzm6KTZ+JrSSZGtcz
+         6B6Tej0kp0HQxsszpQG35xNXmQeli8QZ9uj94fR5ItsD2uJ9yZ6VyIOJ80085+Fg4TaM
+         7GLTbgI0vH/BFB+kKW/XuJJYt9eJCnFlNjwqtTL5CqpPwNtXaD3sbUhhYBMYm+uLz77t
+         up4N3rU/CKg24CEyTnwmoMIY2acVDXdBPlR2udo1bKrBbCv99Qib7g5C8xdtyA4P1MRe
+         wfLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592834; x=1798197634;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
+        b=FQ9D2elIwrplBWmgLMKEfJ9Ekwioen0JIWLx4JJd69oTV/BWs28bFtduwE/194tnUq
+         OVMI9qvpHHzJbPnBJpnbZbWvd9TRfN7pRRf7YW37qahL5avpNWxSIdG9dq8W4dOG5z70
+         QOozT39+hpJ56NdjISPl57TAKIYVSDOqWNYgdTnYMXZ7UHpgG8jRvY8XBuThHTXTAQdk
+         XPjTEVYL5CcnAUXnyKYyjFivGjIo0Sn0bSBBSzyVucGJ6aYs8zbSKSD1yFbCgCz7KQbE
+         DavitKysLPLS2zTWJ8H9rMwvlBbmZhlzC5AYA45MXgRmYpBXH0DPYW88JEve/YRDuRww
+         i0Vg==
+X-Forwarded-Encrypted: i=1; AL+hErF11ky8xOdJ6f6N67UaW2zZidwHTSvNsgQkYXVGBhFfBmFosg4h/84VPihvCFY6dCJ/5BmqbnBzw2QrXRLD@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3bxFEjp7Bl4uyLtfr7nS4slqBPZrr01Cd2sOf19NLt5QoBTbx
+	J15dtUyD+rlKw4e0+7jppxIVUUNcIvnuTWqYzRxU6YeoV4+kJXCaMD2P
+X-Gm-Gg: AZFdTZfu8MUurDrZk4fl1jvWxi9+eYJK/0+JupQrGr/L3BSNrqzD12BEF9gLCgJnlsg
+	9u87O7JW1DtRgeTlZ8lG8TvMIahQYyQJyOO1DPZzKWMaKkIoiV55mwGotHjzUdVXHDCu8a7r5Xu
+	5jg3zo+bclps4tnYWm++B771Vt8jUbs8lRc5RXgmfu+QLmKxIU8opMt/wDtT7Fh0t6LrK2eT4pm
+	dJyREYoYkyGoZCdcYypkafsIiS9l/HjYhHV3uiUhqwmbA+b+HDj6zv+iZYiy21wnAQTXqIZERaT
+	GKe10vCISnFtVldISRlH6KPo0WxLRjEgU4Rtjo+uf9SbWdUGhS5iF+4unD9PPo77YGk45LUBSf6
+	uJMeGvI270zX0r+w3t/0hZ4N/PvOok5YVg6sUmN+azQ/eXepcaF/DTI4kGWnCo693qKVTZ7jgCJ
+	GYc9+INMtwX8/3y0cMUmqNU3WD/au740NB5G0v2bHYwrkbD9cmZpchkmblhFb9eYwtInWhJmrPa
+	D8lEt+8i838cKu2LmDIHVnH1mHDMoZQDUbqoz2CdQuMmKGSEVX5kFZKyOLtAKfRvRk14GWw+V4P
+	UUPAG1dfqztlk0rZOkT0by/g4nrPo1Jggy9XrEcrtwCVKweXWa3AlYJV+sbInY8EGuM/dkzSogV
+	HYo5X1fkk65w72Imxqw==
+X-Received: by 2002:a05:600c:3510:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd9e0ced10mr92754775e9.23.1797592834036;
+        Fri, 18 Dec 2026 03:20:34 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm288433705e9.9.2026.12.18.03.20.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:20:33 -0800 (PST)
+From: Amir Goldstein <amir73il@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-unionfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
 	Chris Mason <mason@kernel.org>,
-	Chengguang Xu <cgxu519@mykernel.net>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 2/9] ovl: expand fsync mount options
-Message-ID: <ayTp19lVds3Ih1lF@infradead.org>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
+	stable@vger.kernel.org
+Subject: [PATCH] ovl: check ownership before changing system.* xattrs
+Date: Fri, 18 Dec 2026 12:20:32 +0100
+Message-ID: <20261218112032.4010454-1-amir73il@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -71,85 +98,64 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 11:13:17AM -0500, Josef Bacik wrote:
-> From: Amir Goldstein <amir73il@gmail.com>
-> 
-> The fsync mount option currently accepts three values:
-> "volatile", "strict" and "auto".
-> 
-> All other "enum" mount options have "on" and "off" values and this is
-> used by the generic _check_overlay_feature helper in fstests to probe
-> for support for enabling overlayfs features.
-> 
-> This commit adds support for values "on", "off" and "relaxed" and makes
-> the value of "auto" depend on a kconfig/module option fsync_auto.
-> 
-> The value of "off" behaves almost the same as "volatile", not
-> persisting changes to upper layer, but it does not create the directory
-> "$workdir/work/incompat/volatile", which prevents a mount cycle of a
-> volatile overlayfs. Some users requested to opt-out of this guard rail.
-> 
-> With upperdir on tmpfs, overlayfs now falls back to "fsync=off", because
-> the other fsync modes are futile on tmpfs.
-> 
-> The new value "relaxed" is a preparation for not syncing the entire
-> upper fs on syncfs(2) and unmount and instead tracking and syncing only
-> the upper inodes modified by this overlayfs.
-> 
-> The value of "on" is the traditional overlayfs behavior and it behaves
-> the same as the current value "auto", releasing the value of "auto" to
-> differ by the kconfig/module option fsync_auto.
-> 
-> By default, with kconfig/module option fsync_auto=Y, the meaning of the
-> value "auto" is that filesystems that support RENAME_WHITEOUT default to
-> "relaxed" and filesystems that do not support RENAME_WHITEOUT default to
-> the traditional "fsync=on".
-> 
-> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  Documentation/filesystems/overlayfs.rst | 36 +++++++++++++++++++++----
->  fs/overlayfs/Kconfig                    | 21 +++++++++++++++
->  fs/overlayfs/overlayfs.h                | 24 ++++++++++++++---
->  fs/overlayfs/params.c                   | 18 ++++++++++---
->  fs/overlayfs/params.h                   |  2 ++
->  fs/overlayfs/super.c                    | 22 +++++++++++++--
->  6 files changed, 109 insertions(+), 14 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/filesystems/overlayfs.rst
-> index 235dc06c83a3c..00ad301a1addd 100644
-> --- a/Documentation/filesystems/overlayfs.rst
-> +++ b/Documentation/filesystems/overlayfs.rst
-> @@ -836,27 +836,53 @@ The fsync during copy up only guarantees that if a copy up is observed
->  after a crash, the observed data is not zeroes or intermediate values
->  from the copy up staging area.
->  
-> +Traditionally, syncfs(2) and unmount of an overlay sync the entire upper
-> +filesystem, including the dirty data of other overlays that share it.
-> +Overlayfs can be told to only write back the files that were modified
-> +through the overlay, and then ask the upper filesystem to commit its
-> +metadata.
-> +
->  On traditional local filesystems with a single journal (e.g. ext4, xfs),
->  fsync on a file also persists the parent directory changes, because they
->  are usually modified in the same transaction, so metadata durability during
-> -data copy up effectively comes for free.  Overlayfs further limits risk by
-> -disallowing network filesystems as upper layer.
-> +data copy up and the persistence of other upper changes such as whiteouts
-> +effectively come for free.  Other filesystems (e.g. ubifs) require an explicit
-> +fsync(2) on the copied up files and directories to persist their metadata.
->  
->  Overlayfs can be tuned to prefer performance or durability when storing
->  to the underlying upper layer.  This is controlled by the "fsync" mount
->  option, which supports these values:
+From: Chris Mason <mason@kernel.org>
 
-Leaving the knowlede of file system implementation details that can
-change to the users is a horrible interface.  At very least there
-should be a file_system_type flag that the auto behavior could be keyed
-off on.
+A missing permission check for system.* xattrs can let a task copy up
+files that it doesn't own, and change xattrs that the upper fs reserves
+for the owner.
+
+overlayfs works on the layers with the mounter's creds, so it has to
+check the caller on the overlay inode first. But xattr_permission()
+leaves system.* names to the filesystem, and only the POSIX ACLs get a
+check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
+
+    vfs_setxattr()
+      xattr_permission()                  0 for system.*
+      ovl_other_xattr_set()
+        ovl_xattr_set()
+          ovl_copy_up()                   as the mounter
+          ovl_do_setxattr()               as the mounter
+            f2fs_xattr_advise_set()
+              inode_owner_or_capable()    tests the mounter
+
+The copy up stays even if the upper fs doesn't support the name.
+
+The fix used here is to require the owner or CAP_FOWNER on the overlay
+inode first, as ovl_set_acl() does.
+
+Other tasks can no longer set or remove these xattrs on a fuse or NTFS
+upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
+EOVERFLOW, they now fail with EPERM.
+
+Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+---
+ fs/overlayfs/xattrs.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
+index acc54f6138ef5..8f3d3f51fbeeb 100644
+--- a/fs/overlayfs/xattrs.c
++++ b/fs/overlayfs/xattrs.c
+@@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct xattr_handler *handler,
+ 			       const char *name, const void *value,
+ 			       size_t size, int flags)
+ {
++	/*
++	 * The VFS leaves system.* to the filesystem, and the real filesystem
++	 * only gets to check the mounter's creds.
++	 */
++	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
++	    !inode_owner_or_capable(idmap, inode))
++		return -EPERM;
++
+ 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
+ }
+ 
+-- 
+2.56.1
 
