@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621882;
-	b=mZhCEq9Xtix+bFvtdndHVFYsXRLUctZpHj28o0alonfs/wS6yyWD0NCZ4HiWxFtjFo0Y
-	 w1qgZTwhC2V26C+20E0x0u3tYiWte7ZLdaOa2YM81RPmXvnwP0gvUj+keaQ2+bxpC/SMO
-	 uP8wYtldyfjbUb7DzAN60Bgi1eYuUG7xEvUnBX2LiSV+yTlR5cTixs7+spdIxHuAPmrjK
-	 DhYLFkZUTSkbOtOP0Zqwz+MgLyMDOL/vrvh8HklYMYGyEgq1/5JfeWv5ToI0LIMA6x4bO
-	 6i8DpPmbnVk7VDbbDFYwaSxng9CXKItjCKQNTyzRvtM+8TvLajvbY6mKtsuHnoY77ww==
+	t=1797621887;
+	b=BRbp2cDb6JD9h2hXB5xhkpheqcmO4DDxJdw6ojo75ChTYPduNEwEtvVVCGlZbbFJVWb2
+	 WOBP6gJt+Ln8aFZokPqqwOE1DWupkmu/7AbRnNZiMjRNVmZK/I7N8bsRMoAX895nCdwfw
+	 TwpBGjl9f3HEBLo5z5lZFeElHWWgcvCPlGPSE2AjFuI5SybOEhDlTeP0QF3Idxs6JAwz3
+	 PU6ph2THFSy0OZtM2tqV2syHB3CzeklRBpTKp4PxulkNEhLjJt75r3sQIiDAeEuT9WCGQ
+	 ThFXA3KAnF4I/QtsqlHm40+p2KmtuYhuvTvRr829Xdn3RMrt9wTf9T1yn+CvNrdSxrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621887;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qA34m6K1xF4COeDh8hslZa4QNAMlmyIN1tesH93MWMI=;
-	b=Cp7w/nPDzl7xq4MMr2Afb7Db5dcyEW+OexOr0e9dLi7ZkAH2OgBN3WIIA+nt6yqUTIz7
-	 w2Rueo1YKTr337f05jHJ1n6HV6pCLW6qLbFgRspCsJvfqG8EcaZw9b7NPDRjBavmPPBqK
-	 apHpRY4pD0YEO4zNA4EADhC9wbqT7M47Ib3VMloGO+ciGwPuzk+tI8xGRiY/AfUloW1EE
-	 b39VL/HtmIvHUV7lV6xlR7EtvlsK6dA2LrRtUUVXDRcpLVcrMfgNPBct14IWprBcJHutq
-	 6/rHhl/TZYZdHVkcMb9M8fLxAiiVd1gwC/AFtxLmyxyH1kodwjB3+B3nkLevxuD2Fuw==
+	bh=+zE6D2/j3O4f8UeZxmdSYABEj6MoPSmZ1LUS4X+svN0=;
+	b=xFfSkQh9cCEoR8l6QSHVVMz7dPSRtjFVgsftsdXfKl+a3UqGll9mVO+76wBywClcpDWy
+	 5b/aFMP2Q02I27IesEHGXiK7/ILyfdWn3SRtRv/6vEhRv3763Z95T4GfwWjV57+pVs066
+	 bTztSVorExYZGN5BiwExqgYG3a98AmBzw+i3zSwmRyx32xHD2hHbwwWI/pFOdv2NiXzgH
+	 JrRGP+DzBUbiWhez19JKIa3skXjLuY6K7wDmIZSiDqk4ZxItUfvdu+ncbCm+HPSRgD/YN
+	 lE7cvf4QlQw+HfTEQyuW/XLkwEm+wVaFBuJKbAdE7YhFpC3I/w5xX9Y5pQjjsUehSlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsyQrghQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwGhi2dL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B52D60720A8;
-	Fri, 18 Dec 2026 19:24:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211D4606BF5F;
+	Fri, 18 Dec 2026 19:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsyQrghQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6F41F000DA;
-	Fri, 18 Dec 2026 19:24:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwGhi2dL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7895F1F000DC;
+	Fri, 18 Dec 2026 19:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621882;
-	bh=qA34m6K1xF4COeDh8hslZa4QNAMlmyIN1tesH93MWMI=;
+	s=k20260515; t=1797621886;
+	bh=+zE6D2/j3O4f8UeZxmdSYABEj6MoPSmZ1LUS4X+svN0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=nsyQrghQFw8+OSdrWlsxIrtZaszIcb3wamiEsnAg3k3hMUIOhu04gvWybngJE0WaQ
-	 KUXFgadJ6pyiZo/ADyOA6ZClxfHHGUtdenf+npYKj9tgc0uGUAhq5+EUlbEEqsm9Qm
-	 XSthkoPws5LdxEiUYYvHiHMuokZSYIHtXMJS41shKZ5fG7hv56jzIHWZl2O4fg58zZ
-	 7io7HpovMpVYtiaUOOiBhigO1+LOwhyf6Itj8njVB0Ek6OO6mzHlNgotLwhLnbv9eq
-	 OLVQ4WbJXnX6XLGEFBh+jgokwHY9sdHvX8NxDDFMhDFsxDc8+0FFt6YGNT2Ce7+ZqC
-	 QKppyxuBahxAw==
+	b=nwGhi2dLGvlGFtkLVuc1UyRWVZgciny8zmoLHxeZvHAAglwabUM+k6AIJllawnMEd
+	 v2Ckr8yV4kcRLOqMy3zTKbrCJtmjFonfU4eKIu3PnLRFMv/H9cAlrn75tuI3m7b9tE
+	 52pPsxaEhAM0e1U6lpwRvWoMaTffxxGYpZqZd+Y7e7D8yQ/3a7sLb5A0ERZyX7+i1u
+	 7weGwUb7hkTVIcUCwNLeFkzMnMFXoX0gD1VfTmvdLD0CaN06QY8OisyRefoBpE0eze
+	 105o0mNho5ZsjO/AcP8k6BAmigbl0H4JTOz1ue9Slf+P/Lq3c3KzJ0Jpf2IOnPBfUM
+	 5BYnH8hz7nRSg==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:07 +0100
-Subject: [PATCH RFC 69/83] pipe: reorder struct pipe_inode_info for the
- spinlock
+Date: Fri, 18 Dec 2026 20:17:08 +0100
+Subject: [PATCH RFC 70/83] pipe: skip the copy with the pipe locked if it
+ keeps failing
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-69-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-70-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,205 +71,290 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7760; i=brauner@kernel.org;
- h=from:subject:message-id; bh=9/3XhOOd6JTch941KuvCC8LpTYKgR0PpMJVFFQNnDE0=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcOdtl+janSaIROQ/tNrWi4WUWCLhGEh5jvE
- XefxbXN6lGJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHDgAKCRCOsFbVPuyx
- LU4PD/9zrFz9lpXYp7ZLCKfdjpIFyrxrVvJbxbjsyXyeP4qD+rKgvhsVRUZ7ulgDarDpZ95eU3O
- Xgv7CAklZdSpZjB6A2psfMM9/xUOvATKOENgcWM+fL5ALyfPl4fCVxRm1qo0fj1xpa4uCiQChwJ
- rHM1u21OJglF+CVVi+cBml2wG7zOkJz+SG6v8vmAkO/ijV49VEWrIMPfM7ITqTQNS3u2Fh0Urbs
- kgtPCchTy12TMSP7sskbvWrToo1rF6hzdZx1Ikv0KxwTqXBb2KSKf2156s5vXezvYSrywZo9hym
- RzCD3i9YK0xsNgg8gHl7kTuHQFshvACafpTraqYQT/sxAns/LNZFE6yvpPyTcFnS99JlJUNMQjg
- FK85LV620xzMwbeeu8p/lgfaOGE6RK5nByGuMoONkXiMXVyZVCi0gAIJSIHQkZ/1gm0GCbgKX9F
- Qayrig/PNJtlIWDP9KnchRgtjAS8mC6kExdKUIVYRz1LqKmLlTGwHm9m3nAXR3n8IxlW+ku+6PD
- vMM1e9P0+jsoyXDU9X8Z9/rZ80tPM0uT/ItgaY4hdZs2/5MVw9KjQAGOtb2b1X8lMUMcGeKupRW
- TNOPqC4HLZS89fYiKfqiwGjekJa+QA5T60XS6tzTI7EP1rVVifE/r/NNZxwGnBR7jiFL+niD9er
- 8Rea6zMrKJPALuA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10726; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=/WwetSj2PDRP0AqrKXpLkI9ISE/QabBSg02u8G6p0rY=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcP5iY8SAZQNMgou8Qec5qkw4RO+Dqt0IGZG
+ Ss2X5cM3riJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHDwAKCRCOsFbVPuyx
+ LV/zEAC5J7bB7r0td07Lebt/aJ3qBDIVCTfsqnsuHvAK5q/a4TM5NukcInrMCXEMl9LMS/B72a6
+ P3ppr4L2JwGt1oTOQwIaGO6XmTtOWNKx/2gyzR3VnR+kTCXsNV/iIK3VKExqNHd3YW1fYS4ohpM
+ 2bIFOtMWnysUYbX5q0IjKoifnYg566PBuBwSADCLDA2nx7TA4sAt/HYLMnBK3Xtt5J/gFqzUw6V
+ 7XyfYeEzJgu8G6P8wuJlES8bJg4OP742or51r6c7BSjZgzoms1XL68/tbVCMtTr4DkDQEn5YGwT
+ RWRLTdfuBNFP6q8XNiuSHKMxAuzcUphyotTdbRzJixYxN4tu3kiL14R/LQNMZkGz0c4uB7LMS6v
+ 9s05DzrYvljYvozjvxEnfnAQFwy4RyWfbLW/TG4tMjms4SZtOTjOqaV6h+oi758q9XVajEPIsV/
+ 6qCuQaazhwZwInI/nAxSSHpRtegp6gXVqTtJIEWuX6xK5ZakbAE8JWZwkvSetPSAbCwZs80sese
+ 8J2mlLACunyZO1ZtZujYqPrujm0GQMioxzy2lbA0O0Qyv8GazVyD7vOBGTjiQFFJCqto8b0xFqJ
+ 4BcyO04hXqfnh5B+XvIegajsuktQ5BQYP8ycB5FTi0tbcI9sylkYWVpoO+7zbQBzzMYRZndhuag
+ 88KP0Omu3NLh8hA==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The pipe lock is the first member of struct pipe_inode_info and as a
-spinlock it is 16 bytes smaller. All members behind it moved up and
-head and tail are on the cacheline of the lock now. Readers write to
-tail and writers to head with the pipe lock held and every task that
-spins on the lock reads that cacheline. That's pointless cacheline
-ping-pong.
+read() and write() copy with the pipe locked and page faults disabled.
+If the memory needs a page fault that copy comes up short and the call
+copies again without the pipe lock where it takes the page fault. A
+buffer that is touched for the first time does that once per page and
+that's fine.
 
-So we group the members by who uses them:
+But some callers bring new memory with every call. For example,
+Python's subprocess.run() reads the output of a child with one os.read()
+after the other and each of them gets a new buffer. Such a caller has a
+copy that comes up short with every call.
 
-- The lock and the wait queues. pipe->user fills what is left of their
-  cacheline. It is only used when a pipe is allocated, when its size is
-  changed and when it is freed.
-- What a read or a write looks at or changes with the pipe locked. This
-  starts a cacheline of its own. The count of the page pool is behind it
-  on the same cacheline, where it was before. A read or a write changes
-  head or tail and takes a page from the pool or puts one back.
-- What every read and write looks at and only fcntl() and ioctl()
-  change. These are pipe->bufs, the fasync pointers and the watch queue.
-- nr_accounted, r_counter and w_counter. Reads and writes don't use
-  them.
+So we count for each side of a pipe how many consecutive calls had a
+copy with the pipe locked that came up short. After two of them the next
+call doesn't try and immediately copies without the pipe lock. A buffer
+that is touched for the first time and a page that was reclaimed make
+one copy come up short and the next call finds the memory there. Two
+consecutive ones tell us that the caller brings new memory with every
+call.
 
-pipe->wake_pending and pipe->note_loss would fit into the hole behind
-the lock. But then the task that holds the lock writes to the cacheline
-that all other tasks spin on. So we keep them behind pipe->flags.
+We can't tell when the memory is there again so a call has to try from
+time to time. The first one tries after one call that didn't. Every time
+that comes up short again twice as many calls don't try, up to 64. A
+copy with the pipe locked that goes through ends all of it.
 
-pipe_struct_check() checks at build time that the members stay in their
-groups like tcp_struct_check() does it for struct tcp_sock.
+This is similar to how tcp_fastopen_active_should_disable() gives up on
+TCP Fast Open for longer and longer after each failure and it limits
+that to 2^6 as well. This way a caller that keeps bringing new memory
+only has the failed copy once in 65 calls. Once the memory is there
+again up to 64 calls copy without the pipe lock that didn't have to.
+
+A read() counts once. After a copy that came up short it doesn't try
+again. A write() counts every time it takes the pipe lock to copy.
+Kernel memory needs no page fault. A copy to or from it is always tried
+and doesn't reset the count.
+
+The counts are two bytes for each side in struct pipe_miss. They go into
+the group of fields that a read or a write looks at or changes with the
+pipe locked. It is 54 bytes instead of 50 now.
+
+On a machine with two EPYC 9965 a write() of 4 KiB and a read() of it
+into memory that was never touched take 1330 ns without this series,
+1757 ns without this change and 1359 ns with it. Python's
+subprocess.run() takes 538, 558 and 528 us per MiB that it reads from a
+child. A call whose memory is there checks two more bytes and the cases
+that read and write such memory are level.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c                 | 49 ++++++++++++++++++++++++++++++++++++++++++++++-
- include/linux/pipe_fs_i.h | 33 +++++++++++++++++++++++++------
- 2 files changed, 75 insertions(+), 7 deletions(-)
+ fs/pipe.c                 | 95 ++++++++++++++++++++++++++++++++++++++++++++---
+ include/linux/pipe_fs_i.h | 13 +++++++
+ 2 files changed, 102 insertions(+), 6 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index 3ce7a79ab4e4..a3156a4c43e1 100644
+index a3156a4c43e1..7f722732d3e2 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -2685,10 +2685,57 @@ static const struct ctl_table fs_pipe_sysctls[] = {
- };
- #endif
+@@ -734,6 +734,58 @@ void pipe_wake_writers(struct pipe_inode_info *pipe)
+ 	kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
+ }
  
 +/*
-+ * The fields of struct pipe_inode_info are grouped by who uses them, see there.
-+ * If you move one you have to say so here.
++ * A copy with the pipe locked comes up short if the memory needs a page fault.
++ * Each side of a pipe counts the consecutive calls that this happened to in
++ * pipe->read_miss and pipe->write_miss. From PIPE_MISS_SKIP of them on the next
++ * call copies without the pipe lock immediately. The call after it tries again,
++ * and every time that comes up short twice as many calls don't try, up to 1 <<
++ * PIPE_MISS_SHIFT. A copy that goes through resets the count.
++ *
++ * A read counts once as it doesn't try again after a copy that came up short. A
++ * write counts every time it takes the pipe lock to copy. See "Page faults" in
++ * Documentation/filesystems/splice.rst.
 + */
-+static void __init pipe_struct_check(void)
++
++/*
++ * How many consecutive calls have to come up short before we skip the copy.
++ */
++#define PIPE_MISS_SKIP	2
++
++/*
++ * We skip up to 1 << PIPE_MISS_SHIFT calls before we try again.
++ */
++#define PIPE_MISS_SHIFT	6
++
++/* Should a call try to copy to or from @iter with the pipe locked? */
++static __always_inline bool pipe_try_locked(struct pipe_miss *miss,
++					    const struct iov_iter *iter)
 +{
-+	/* The lock and the wait queues. */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, lock);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, rd_wait);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, wr_wait);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_wait, user);
-+
-+	/* What a read or a write looks at or changes with the pipe locked. */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, head_tail);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, max_usage);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, ring_size);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, readers);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, writers);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, files);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, claimed);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, reserved);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, space_waiters);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, flags);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, wake_pending);
-+#ifdef CONFIG_WATCH_QUEUE
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, note_loss);
-+#endif
-+	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_rw, 50);
-+
-+	/* Read by every read and write, changed by fcntl() and ioctl() only. */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, fasync_readers);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, fasync_writers);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, bufs);
-+#ifdef CONFIG_WATCH_QUEUE
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, watch_queue);
-+#endif
-+	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_read_mostly, 32);
-+
-+	/* Reads and writes don't use these. */
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, nr_accounted);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, r_counter);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_cold, w_counter);
-+	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_cold, 12);
++	/* Kernel memory needs no page fault. */
++	if (likely(!miss->skip) || !user_backed_iter(iter))
++		return true;
++	miss->skip--;
++	return false;
 +}
 +
- static int __init init_pipe_fs(void)
- {
--	int err = register_filesystem(&pipe_fs_type);
-+	int err;
++/* A copy with the pipe locked came up short. */
++static noinline void pipe_copy_missed(struct pipe_miss *miss)
++{
++	if (miss->streak < PIPE_MISS_SKIP + PIPE_MISS_SHIFT)
++		miss->streak++;
++	if (miss->streak >= PIPE_MISS_SKIP)
++		miss->skip = 1 << (miss->streak - PIPE_MISS_SKIP);
++}
++
++/* A copy to or from @iter with the pipe locked went through. */
++static __always_inline void pipe_copy_hit(struct pipe_miss *miss,
++					  const struct iov_iter *iter)
++{
++	/* A copy to or from kernel memory says nothing about the next call. */
++	if (unlikely(miss->streak) && user_backed_iter(iter))
++		miss->streak = 0;
++}
++
+ struct pipe_read_state {
+ 	struct pipe_inode_info *pipe;
+ 	struct iov_iter *to;
+@@ -978,6 +1030,8 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 		.to		= to,
+ 		.total_len	= iov_iter_count(to),
+ 	};
++	/* The last copy of this read with the pipe locked went through. */
++	bool hit = false;
  
-+	pipe_struct_check();
-+	err = register_filesystem(&pipe_fs_type);
- 	if (!err) {
- 		pipe_mnt = kern_mount(&pipe_fs_type);
- 		if (IS_ERR(pipe_mnt)) {
+ 	/* Null read succeeds. */
+ 	if (unlikely(rd.total_len == 0))
+@@ -1022,11 +1076,21 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 			 * buffer to be confirmed with the pipe locked, and we
+ 			 * copy up to PIPE_HOLD_BYTES. Memory that needed a page
+ 			 * fault once likely needs more so we don't even try
+-			 * then.
++			 * then, and neither if the reads before this one kept
++			 * coming up short.
+ 			 */
+ 			if (likely(!rd.unlocked && rd.ret < PIPE_HOLD_BYTES &&
+-				   !pipe_buf_try_confirm(pipe, buf)))
++				   pipe_try_locked(&pipe->read_miss, to) &&
++				   !pipe_buf_try_confirm(pipe, buf))) {
+ 				written = pipe_buf_copy_nofault(buf, chars, to);
++				/*
++				 * A copy that comes up short is the last one
++				 * with the pipe locked.
++				 */
++				hit = written == chars;
++				if (unlikely(!hit))
++					pipe_copy_missed(&pipe->read_miss);
++			}
+ 			if (unlikely(written < chars)) {
+ 				/*
+ 				 * Copy this buffer and more without the pipe
+@@ -1088,6 +1152,8 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
+ 		rd.wake_next_reader = true;
+ 		__pipe_lock(pipe);
+ 	}
++	if (hit)
++		pipe_copy_hit(&pipe->read_miss, to);
+ 	if (!pipe_has_data(pipe))
+ 		rd.wake_next_reader = false;
+ 	/* Consumed buffers may have refilled the pool; trim it and unlock. */
+@@ -1261,7 +1327,7 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
+ 						    mbuf->offset + mbuf->len,
+ 						    merge, from);
+ 		if (unlikely(bytes < merge))
+-			goto undo;
++			goto missed;
+ 	}
+ 	while (iov_iter_count(from) &&
+ 	       !pipe_full(head, pipe->tail, pipe->max_usage)) {
+@@ -1285,7 +1351,7 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
+ 		bytes += copied;
+ 		if (unlikely(copied < PAGE_SIZE && iov_iter_count(from))) {
+ 			anon_pipe_put_page(pipe, page);
+-			goto undo;
++			goto missed;
+ 		}
+ 		anon_pipe_buf_init(pipe_buf(pipe, head++), wr->filp, page, copied);
+ 	}
+@@ -1295,8 +1361,12 @@ static __always_inline bool anon_pipe_write_locked(struct pipe_write_state *wr,
+ 	if (head != pipe->head)
+ 		pipe->head = head;
+ 	wr->ret += bytes;
++	if (bytes)
++		pipe_copy_hit(&pipe->write_miss, from);
+ 	return true;
+ 
++missed:
++	pipe_copy_missed(&pipe->write_miss);
+ undo:
+ 	/* No one has seen it so the pages go back to the pool or are freed. */
+ 	while (head != pipe->head)
+@@ -1433,6 +1503,16 @@ static bool anon_pipe_write_commit(struct pipe_write_state *wr,
+ 	return true;
+ }
+ 
++/* pipe_try_locked() for a write. A full pipe only takes the merge bytes. */
++static __always_inline bool pipe_write_try_locked(struct pipe_write_state *wr)
++{
++	struct pipe_inode_info *pipe = wr->pipe;
++
++	if (likely(!pipe->write_miss.skip) || pipe_is_full(pipe))
++		return true;
++	return pipe_try_locked(&pipe->write_miss, wr->from);
++}
++
+ /*
+  * The write goes on without the pipe lock. We reserve the slots that the rest
+  * needs, copy into our own pages and add them in one go, the first @merge bytes
+@@ -1534,7 +1614,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 	for (;;) {
+ 		int error = 0;
+ 
+-		if (unlikely(!anon_pipe_write_locked(&wr, mbuf, merge)))
++		if (unlikely(!pipe_write_try_locked(&wr) ||
++			     !anon_pipe_write_locked(&wr, mbuf, merge)))
+ 			error = anon_pipe_write_unlocked(&wr, merge);
+ 		mbuf = NULL;
+ 		merge = 0;
+@@ -2709,10 +2790,12 @@ static void __init pipe_struct_check(void)
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, space_waiters);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, flags);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, wake_pending);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, read_miss);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, write_miss);
+ #ifdef CONFIG_WATCH_QUEUE
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_rw, note_loss);
+ #endif
+-	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_rw, 50);
++	CACHELINE_ASSERT_GROUP_SIZE(struct pipe_inode_info, pipe_rw, 54);
+ 
+ 	/* Read by every read and write, changed by fcntl() and ioctl() only. */
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct pipe_inode_info, pipe_read_mostly, fasync_readers);
 diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 95c04ec2a508..ecb72b86958a 100644
+index ecb72b86958a..bae5e938dfd0 100644
 --- a/include/linux/pipe_fs_i.h
 +++ b/include/linux/pipe_fs_i.h
-@@ -99,6 +99,7 @@ enum pipe_flags {
+@@ -94,6 +94,16 @@ enum pipe_flags {
+ 	PIPE_CLAIM_WAITERS,
+ };
+ 
++/**
++ * struct pipe_miss - copies with the pipe locked that came up short
++ * @streak: how many consecutive calls had one
++ * @skip: how many calls don't try before the next one does
++ */
++struct pipe_miss {
++	u8 streak;
++	u8 skip;
++};
++
+ /**
+  *	struct pipe_inode_info - a linux kernel pipe
   *	@lock: spinlock protecting the whole thing
-  *	@rd_wait: reader wait point in case of empty pipe
-  *	@wr_wait: writer wait point in case of full pipe
-+ *	@user: the user who created this pipe
-  *	@pipe_index: the pipe indeces
-  *	@note_loss: The next read() should insert a data-lost message
-  *	@max_usage: The maximum number of slots that may be used in the ring,
-@@ -112,46 +113,66 @@ enum pipe_flags {
-  *	@claimed: number of buffers at the tail that a consumer has claimed
-  *	@reserved: number of free slots that are reserved
+@@ -115,6 +125,8 @@ enum pipe_flags {
   *	@space_waiters: number of tasks that sleep for space
-+ *	@flags: PIPE_* bits, see enum pipe_flags
+  *	@flags: PIPE_* bits, see enum pipe_flags
   *	@wake_pending: wakeups to perform when the pipe is unlocked
++ *	@read_miss: the reads that couldn't copy with the pipe locked
++ *	@write_miss: the same for writes
   *	@r_counter: reader counter
   *	@w_counter: writer counter
-- *	@flags: PIPE_* bits, see enum pipe_flags
   *	@fasync_readers: reader side fasync
-  *	@fasync_writers: writer side fasync
-  *	@bufs: the circular array of pipe buffers
-- *	@user: the user who created this pipe
-  *	@watch_queue: If this pipe is a watch_queue, this is the stuff for that
-  **/
- struct pipe_inode_info {
-+	/* The lock and the wait queues. */
-+	__cacheline_group_begin(pipe_wait);
- 	spinlock_t lock;
- 	wait_queue_head_t rd_wait, wr_wait;
-+	/* Cold. It fills what is left of the cacheline of the lock. */
-+	struct user_struct *user;
-+	__cacheline_group_end(pipe_wait);
- 
-+	/*
-+	 * What a read or a write looks at or changes with the pipe locked. It
-+	 * starts its own cacheline so head and tail aren't on the cacheline of
-+	 * the lock.
-+	 */
-+	__cacheline_group_begin(pipe_rw) ____cacheline_aligned;
- 	union pipe_index;
- 
- 	unsigned int max_usage;
- 	unsigned int ring_size;
--	unsigned int nr_accounted;
- 	unsigned int readers;
- 	unsigned int writers;
- 	unsigned int files;
- 	unsigned int claimed;
- 	unsigned int reserved;
+@@ -149,6 +161,7 @@ struct pipe_inode_info {
  	unsigned int space_waiters;
--	unsigned int r_counter;
--	unsigned int w_counter;
  	unsigned long flags;
  	u8 wake_pending;
++	struct pipe_miss read_miss, write_miss;
  #ifdef CONFIG_WATCH_QUEUE
  	bool note_loss;
  #endif
-+	__cacheline_group_end(pipe_rw);
-+
-+	/* Its count is on the cacheline of head and tail. */
- 	struct anon_pipe_prealloc prealloc;
-+
-+	/* Read by every read and write, changed by fcntl() and ioctl() only. */
-+	__cacheline_group_begin(pipe_read_mostly);
- 	struct fasync_struct *fasync_readers;
- 	struct fasync_struct *fasync_writers;
- 	struct pipe_buffer *bufs;
--	struct user_struct *user;
- #ifdef CONFIG_WATCH_QUEUE
- 	struct watch_queue *watch_queue;
- #endif
-+	__cacheline_group_end(pipe_read_mostly);
-+
-+	/* Reads and writes don't use these. */
-+	__cacheline_group_begin(pipe_cold);
-+	unsigned int nr_accounted;
-+	unsigned int r_counter;
-+	unsigned int w_counter;
-+	__cacheline_group_end(pipe_cold);
- };
- 
- struct pipe_buf_operations {
 
 -- 
 2.53.0
