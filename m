@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629077;
-	b=3/117fB3vNfcdzjiyvFlVu4O1s8mYAdoc5/qpbpA6eahK7to0cmXJ1/Dy17GZ7smpP3G
-	 0mpZP2PwW6GByXNLzOfqgirIv/vNE/iJ+84dF9mEWFbBy9yq8GDF4ZCnSMOelZ2TuAedS
-	 VV6ahwbDHI4znLBiaeoUF4et1I6aYUS/OxsVWhb0Uqq7XLe16hctmW67sxtcIq1aoxyUG
-	 8oNqAv+vf7Foz1Xa1V+fvhaAM1EfbAnj50tF8XeXUbR6ZfM59BIclIk34btdjj7jav1AX
-	 ejstHLBpOcaD4cO027ijhxpZdkIGTOz6VKHit4mk5hYx0FUIk++YpQeMlA6buISwb4Q==
+	t=1797654466;
+	b=kbDzKVnov4SlzM7cgZ8LHx5hOjZ+4DBzbycM0/o/N243f9COgscOq0AcdDFTbULp0qhq
+	 1GWjLWepAjAZaqulPv8ebnkL2WzoORVZbTnVEKgUKNT/VPyrmdajTBF4mRmP3FfdMZHbA
+	 sBxsIqRa0W/eDBJCiCO7D0QkRDhfPYUIyyy+2YgfpOQ7P8p1J+hIQ3NzpclikRBsqvuhl
+	 UYaiUETD+p+Y3IDO4pKPhxfze7E7yyYSPasJXVeFIdqRls63l4IpzD3m/jqJjCaP33xja
+	 YCSsFRqCEijHLjokvXMjlWMxUQud5yuYwgms/CVWRG3+sP1FKbCt1bmyPLfIK8B28rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-	b=dbvS+++UNjdckB/8DiQ6gXTYvVQOgacWW4tbFZ9l4K4Si2gIH+ox43N15Pdcm8C/kEt3
-	 pDuqWt0987KfVyMUX34grGFlTuy27e/Ae5MXzmoirZ483LctEe6GcGKIB5z2BtW2loY25
-	 xoI9JQJOWJScoLlRIE0JIQxGJd2eXBSdu/tUAIu3RG4MvLF64m//4du3w4uGigyEGkfFl
-	 2Adg3TEM2PIg5e2et1ksbmJtZhq0btOK6yABQPeweQYiyD/KJYfWg5i5N+b3KalFPEnpn
-	 2iVvSgV3ZLoNNZc8bwPhnKAicnaNhgoAFK7REzi6CEqSa5cFvHPNc7y6srbwZXWA0kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654466;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=;
+	b=TTcfzsyPj9klYxZzKCyWy0A68AYTiIbI2PQe3yueBnI8IhPqhm66yOXLfmENVQjrd+PG
+	 pJh9j8SSidLZsWM6lnPJf79KPe7wV1nrPmQAIJ6OeoLRyRE8d4fyCDUYr39sfLccg29k0
+	 xiloqJO7X7lzW9s286g7ejaY/d2G1qeV6TPymqv9Dpw2HoL4Dw9fsayZZ00Sa4LdJBFOb
+	 ieSjMoJbAERkpdPUl73FWqJouco6eojYjIiTsVSL3SkxewBvLVI/Al4qnEl6Ryq+83fXK
+	 kC3JRN/8D1CAH1G0XI2nmW7XW4skxUMk/MT3jxZDd2nDrHu7xLZ5Goa5grblny4QgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69177606A32E
-	for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 21:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69177606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A3F606A32D;
+	Sat, 19 Dec 2026 04:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A3F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5552e47aa3so341260466b.3
-        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 13:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797629075; x=1798233875; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=R3ZVvfnzO8qAdsDwYtQLOCKmepXLXuxppSujctg9C2vt4l+RGKkWKcx7DGZky1Vyk+
-         u479fpcylMFOePyYaL6ouwEF5J+v5Fjk3tQBVrF8DjtmDSc9laUlrzMi8qaDPx3CK6N3
-         C3q9gu/JyrmCa4n1iMTu5DA09mbMC3a97kAT0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629075; x=1798233875;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=q0vZKs28JY2KxBJS65T5e5gZmTkbpnYCSpDuuwmZxnxB5uE0Z1ZMoNDFRBVEX8eiQU
-         JtxTGX/lLoEaYKoQEDwF26BGah/S8+7a96Phdsuar+/yalFmlwUXXnQbTHv9DLmSWPSC
-         VVWDCFj1i6ZcWaAY3xpJZME8lt+wBRTXskQ2pKqIL+FJ/R2UC+hDJGDVcr5RGUX8AcHk
-         6t2Nh35qji7iiMm+/8XiFbFaBSJ/rZyfgiG3ZnvjykYTH+PkQhgPd54HQOx33u5mf40j
-         xZsHMJxnaSbuRvnocXGmKoOABhQOKvA6G50pmg3qZSnj247ukjoy39UZY2i9k6wr+fBJ
-         ECxw==
-X-Forwarded-Encrypted: i=1; AL+hErG4TFtebWJd+tlqrwKpArAt9yH+YQDPdEn1dMGV+f4Xq9Hha0O/1KBPZtknoFDtKmdH7YVrQ8BPnHZOlSxZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4jpmNrnspKdfGij65nQqibsl7AayTHIjHbtnaHr9e235FL25/
-	NqZRYcw7DBiAqwYkthmPjilTFyGz3hMI+fQOCibtnLdPbKSVMJagzMxKRF69QX9m2fOcpPlRt+R
-	CSb0NPK0=
-X-Gm-Gg: AZFdTZdeoaRDgd+hU3cccs55ddQRYAYvzr1C5x48xopUSJYJt3OmJ9ML3+56eACYaqO
-	6jW5s9elq/esIrL4mtW8dB8V2YNjw7GQ9084LkmkeZAbVqU+ymW/xvideMvI+Yyq5STvMO8MPhw
-	qrUJZQXY60OKftFhDr4aCTodCp+A+AeINBWSfYYJTxkDuBYcwj4SdrasimpbFNs+gPwFcZLFlcI
-	NLL8bHJqJyo+kkN+7EKt0EZYJR6NhAtXkooMezCTmpD97/m2GUntimpHa09S/VlcKPLaYzTHmYD
-	swa+4XQI2dYuaR7ArhbdBRjwQ29RlWEgHvWjOSDJMN+s8kf6/SejXVzEPW4MBmvQ6CExSUdCO1Y
-	pndWq/l6QRpP4OACNOQDYKiRfVGwlrZdkaxP4tex5M6gZWpaEc6qRUyRbcCNRV+mfv4Q8RC92pD
-	tdYuCdFmC0XlO5TtjNvkpYCypYbaPWItMOlXWz0coVjzz2EDY9osx4mr1/faY4oLBmyPY+psdkA
-	YHaCIEoOkMQ1dO9Jgah2HJfA9scMqOqCQ5RrRCu2AiRnHpEzBD7S7fM9aMMPfMugUBQAQpyCFg4
-	06hlEac5//DOkW7VPxl2TTEFJsMoUrM1dKvSIF2BJOUtZLz9m30TWgfJ7HnhDvss5fUfCzjH7U6
-	pJgDzLQgDZkyxA5pM0MwLggRN
-X-Received: by 2002:a17:907:658d:b0:c55:7046:e095 with SMTP id a640c23a62f3a-c56bf43f35dmr295091066b.2.1797629074760;
-        Fri, 18 Dec 2026 13:24:34 -0800 (PST)
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com. [209.85.218.42])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567895047bsm270521466b.51.2026.12.18.13.24.33
-        for <linux-unionfs@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 13:24:34 -0800 (PST)
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5235be7be9so345031766b.2
-        for <linux-unionfs@vger.kernel.org>; Fri, 18 Dec 2026 13:24:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHYkbU3jSDN2oCDiKyFNFuKuQmXwn3G5hD3Pt9QQD8OceSvi5OFr9KVKxOJWTt4BlEpuklxGl+8yvz2w5bz@vger.kernel.org
-X-Received: by 2002:a17:907:6611:b0:c55:8f4d:238a with SMTP id
- a640c23a62f3a-c56bfb6d884mr301170766b.20.1797629073768; Fri, 18 Dec 2026
- 13:24:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=; b=sNYCGsyqHr5TgYVCqfswsEvjxT
+	dZSbpXu9rGxgk3LJy/+za4FTouJqx4omLRDB7xcT7OPbtbvLqSnKzoFRudgoI0uecVeeORKuKNw8W
+	d/LYHBnp90o/Hr89iPLtqHQSVKCZcoOJgbxbWsfgwDUGMfcSkbW+RnIPUkTn1/Y/8p/KxvhsA+cEm
+	D0lrSpUTckLa3azB2TuI+4prBxIt4D7rR84CuSQgTFD4EQm6YD8B4jNLViBJpdUWhPTWa/GdELDIb
+	uJ6qMuU7/3G11I87Jt0uhxwC1nRIJPW3rqXV7VyUIgICy1d4NYbhrYCrIyAdZofFpI+IKsQyr4zsE
+	w8EERNkg==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xem2o-00000000Zmb-0VvT;
+	Sat, 19 Dec 2026 04:27:42 +0000
+Date: Sat, 19 Dec 2026 04:27:42 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: imeoer@gmail.com, Miklos Szeredi <miklos@szeredi.hu>,
+	linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
+Message-ID: <20261219042742.GB989762@ZenIV>
+References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
+ <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -94,39 +66,39 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 18 Dec 2026 13:24:16 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oq-DiUr7NryTE_EqPtk81NjhyN9a2Qm-RbfbKQCzHEVkyxFz70_Zha22o
-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
-	stable@vger.kernel.org, syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com, 
-	=?UTF-8?Q?Ahelenia_Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>, 
-	Kir Kolyshkin <kolyshkin@gmail.com>, syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-On Fri, 18 Dec 2026 at 11:19, Christian Brauner <brauner@kernel.org> wrote:
->
-> But anyway, I'm really done burning my fingers on this and I think it's
-> at least worth throwing it out there.
+On Fri, Dec 04, 2026 at 12:53:14PM +0100, Amir Goldstein wrote:
+> > +               if (parent == d) {
+> > +                       if (!(flags & LOOKUP_RCU))
+> > +                               dput(parent);
+> > +                       return 1;
+> > +               }
+> 
+> simpler, before dget_parent()
+> 
+>         /* Like the VFS, do not revalidate a root or disconnected dentry */
+>         if (IS_ROOT(d))
+>             return 1;
 
-Me likey.
+Careful - the use of IS_ROOT() is safe here, but it's not immediately obvious.
+It *can* go from true to false right under you; what it can't do is the
+opposite (i.e. if it had been false, it's bloody well going to remain false
+ever after).
 
-I noticed one small oddity, but even that was minimal. I obviously
-like the pipe lock being a spinlock (as discussed earlier), and that
-nicely cleans up the watch_queue side too.
+I'd suggest adding a comment re apparent racy use, to avoid getting readers
+confused and KCSAN folks overexcited...
 
-So I'm all for this.
-
-            Linus
+PS: proof is based upon the following -
+	* all stores to ->d_parent are done either in __d_move() or to a freshly
+allocated dentry with no pointers to it existing outside of our stack frame.
+	* all callers of __d_move() are under rename_lock (exclusive); ancestry
+of all dentries involved is stabilized by that.
+	* stores in __d_move() are downstream of the checks that would flat-out
+oops if they _ever_ ran a risk of setting ->d_parent to dentry itself.  The
+proof that these oopsen really can't occur involves quite a bit more than that -
+call graph of d_move() is not small; said that, for "if IS_ROOT(dentry) is false,
+it will never become true" that's not needed - these BUG_ON() are enough.
