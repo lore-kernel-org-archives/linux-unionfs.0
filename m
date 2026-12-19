@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797704256;
-	b=au+98GDzu1PpuMUYl5w8ikCq+arXo6+kaONMwSbW71oFdqQfitXFZ5Y8bFp2coar8unV
-	 NwaVEuhE38U5HFi9COopIvxNXlbG3RC+VsaO+yozBV3xdI7Q7vY42JtYxO/XXwKdHptWK
-	 00rbg2t71zbIlbMj914T7hH5pbPN1t/ajduPU81gBYoPojSeS6yfH0dnX78TXlitf4Vwj
-	 Ihx+vHFI9xGKPwy92Nlwp/+IRz0lO4I/GMt/HlE3x7I6uxGJR8suqF0TN/lVaslySsxsr
-	 vSwIsTxkSYv/PwO4i0DUnvnxDowownwFvcvlA8f7DLT5hOcr77O+gr3QkIoZJcjwMYw==
+	t=1797707193;
+	b=fgwiTT/aj41k7ldb6MMAPBkahrnYhc9pi0LZJXx0/9efemgmoT2z0rSinMxUHwsqE3Rv
+	 xXTEnNt16GPUqLkmycdw8DpdjKqtqxVKsSOP2n+HqDyhgtf3wYHpppa5gi0mKntuEkRYa
+	 cm17jkTS3wofiuzu3Y8jzGCkS1c93pBBcBXXk3seCBW4XziJ1mZNfyYjDR5Xm4uPAvmh9
+	 Oz7eze9fmEXlBti6uKsRhk68IzVmLRWmAlS7IfUzHVN1Uqsg0htj3r3vWhZJQUjhkxMI+
+	 nucH/X4PnC8XcnXs2rZVyB+41Gne3gGeQgGf6hdR2GYdBAHbQ3v2oLrLFWw4wqmxCDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707193;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-	b=AV6CdlVRDanzMiUK0DC1rVz7nZltvCP1uS5xUdKE0bMZ6W+v2wy9G9cPqsbjV12eLN7L
-	 nUHl14rY8UjmW21jcdIXdsvAjleIw2cpAmncpymw9zLXFGR6gHhz7113zkwQ9nq8IGLFG
-	 aTsUTeOBezpSTmTF8Q80wDrLUU8c4jkvkW+wx/HKGqKC6x5bWwebEsgfTFxFU12CrsIss
-	 yAtRexDUtCaLu7SqESBZB1cJIkHMWf5cxmPUZ6WcxZypwFlKxbiK51H3qJUGp4H5RZtrp
-	 heTnlyDNEigTEzorvio6qF2/I3CAaj9d3m54AY1kYf1I3hUSJsY3WkbNFsElCb4dPBA==
+	bh=2tf3ijWjRHuZkwgBWpsIbIWmoft9jvUbL0sQcA9+nmk=;
+	b=aR8RfWbwY4SZY4qDMh5XweUkkdzH1PgfU7y2SR4WLKkU97RSCoX99ON3BNVtc5R/mxBZ
+	 ed6NL2qnC9uQPytGzK4BUXECgi5CcWIfLQd4Ua92k+xTOTH/j85nnOiPvxLN3IimGoU3I
+	 SOIIlipSuoVrHo2+OVXRpoKT4tlAzcH2R6E28fIAVGCJWqKxz+VT7CV64bc7uvmJiQwd/
+	 S/l39XrTaihcp1SnK9MUQanbCyyEUjnovLsA42GJ/SwrPkbyDWMM+gAkaB4i8l6A0HOIA
+	 CCuud0lSL+qcVZYFJ6dtIZlRUbn7pq1gRww1daF029WZxtgaZtpcgcdXlaaM/JYjnFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6TxM8bp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCCA606A334
-	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 18:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCCA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8688B606A332
+	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 19:06:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8688B606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso4309682a12.3
-        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 10:17:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797704254; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v6TxM8bp
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso2862671a12.2
+        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 11:06:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797707192; cv=none;
         d=google.com; s=arc-20260327;
-        b=smxT/iTFzE0Ck08T7qES36jfP8GsSxiXptJjbS93SptmzlpsJl6bLM6LPEx8pKJQpY
-         a1jQ0SB05WmnYWdP2b2S1HXitqdohAeLseXXtBmOW7TudX8SQC50X6S6/KebenmNTqFl
-         lUQq/Q7TU1Uys+gnIWgrKtg3XuOHAj3tkRWTTSyDS3xnxErR4VW+IIYBa6JLyKUCPB44
-         qL57fdSa8jEv3x5iKRu5NMNcRBK1A56GMAWAkZVjhQ3T6neUNMnbY98fzMgrsdihjBN0
-         HqSU0s/aV//6VC/005qe5LPsrApqARCsrb8yls9E/HLuCB5fw3qf1F5BtCw0qNOFW2my
-         ZBbw==
+        b=Lo7Hz0tfCZxmc0F+F1QZW6AoFLckRNwO9A1edq4j4OzdTOa9p1fozSdnyVi1M8vwSG
+         RuXSubQuhrDeVO4I+NJdJnr3epejR2ZAwe/B6OPuxdwPnlZEcvhf50+l4vg9SrmB5dbK
+         kwWedwNbMPoUrgLXP2m87umtdKGa8u2nqj37lX9AMwoO2S5cMxyPJ3mf9QfWoEd3nit7
+         bPXYRsd0f5If5jS9I/L9jyl4WgieGTzcG1Ko2fPeMXStLg4q3deDIkfO2RblN/zL9DyO
+         8TUNgDwcKp4z/LXayMoCJyBk3QaN86TOkbIrLOb6+Ko2tHNHDh2fMQevoei7a69+v/AD
+         2szQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        fh=qW2jtPq2U1wlLFdgKbKB6mYj6vQTi0pMxaP9nz2dPF4=;
-        b=q9xpowhRbCe1tTjSrEsDa0inti/4G8zHRNVaTIZr8k9Nwbo/CVPp5L+/5zVkxE8LHe
-         0k4BNNoFTMBQi+SNF0HKaw90O5tMOM9QoAEug0QUVc9mZdjW7MnA2AUkr9iqCXTUtABl
-         1DSIdzj4OaeudRnscIMSHJOaWfdECF8ooNCnZfEA6GoTca69Pq9WsrSyl7JsSADd+973
-         EDVAhm0OLTCU8rB2i9iDCxDOJK5hm5kOiSTh4tjH3HsaHH+sgRvZDpDbI3J5R0knjAMH
-         vAeDG8akEErjxr3UQ09Jnbeg+JsWnGuh/owGXR5IZunQC7D6IKVSY+JV88b+EuBMsr7u
-         T19w==;
+        bh=2tf3ijWjRHuZkwgBWpsIbIWmoft9jvUbL0sQcA9+nmk=;
+        fh=oCE9cznemnLBnoyXxASBSPVU9f0Tod3hrQsAs90s5A4=;
+        b=X7wJOs3WG6b1fgI8oJVDuvp10S6WAhKAorJLHHbuFgx0JxVx8GYshF1eH0A+f3Bi55
+         JzGqtamwjDX9mFSHfCmFe4DejjbdanfbdeUOiFJcb0BtZ7pVgbPRV88JcQlm//s8HkNe
+         wAxLEPs2fvkzrUknzq/VrAKVE7mOSDaCdmglLdJ0nMvGvmxXUyPnMqKw0m/ExfdgRts7
+         z16vFjypYkl0Hv6I3FiMMfpCxr73oEh/CnvgvjaITxbJv4mruq7Eo2BC87o74tgWjBE2
+         MXlB2oSONeJo+CNSbB2lvYTdDaYQakQluvdHX2TPmxqJ7m6EdSfEKWr10mY1ue3XuH3o
+         e8Sw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797704254; x=1798309054; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797707192; x=1798311992; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        b=MsInYvi67G5AZF/EIOsNhE6IbeGNFs17M4kaRKJThdJyHKK3svFGn0xehB7YvRddP+
-         iJv+P3/NFD10nxWS1pLHU3haUjPqqEpfUE16bO3v8YGAxGv/VPJSDHJbs0TJ8wrtkzlS
-         G6UavSs7RVTfWAX2nBDhzlc/VMiatN8L/Tl4a6xg69GkWKEILotlyEy/WZms4pvLoTlh
-         Th4p5UvBw75tIjTT+VgXkbAWWTNUceZ/b6jMFLMMPnsA/wy2d9g62yxgnbMWAKVMHkos
-         D/VApXHAw1d6jT2nHFkcWvb2TSCsxSA/2buixO25gu6AqYjlVTcejn+d/Kw3gYcg495T
-         v99Q==
+        bh=2tf3ijWjRHuZkwgBWpsIbIWmoft9jvUbL0sQcA9+nmk=;
+        b=v6TxM8bpGGxlmH7+sE6ECHruZXWc8v4h2PX5JbMMRM0JuL13s4vrgAedbyWPyTg6ad
+         2ilyVCaZvOnWowSlLj+6VB6nIFz78PWsjof/NuiFPuOhYFZ88yOox/GSuVehzd8Y7nvO
+         Cd9wll6ZHpW83xy4WY5lKL72b/ZFivLiH88Hva07Nm3PPiW/aCshJQPH3vHQuR1v8U16
+         wo0knPP9flTg1nO7Rtpw6Gt1WH4zDnoqgrVYCrKoQpaXYsl6Xo5oeju0a9wJJpoq75iS
+         660NgzxwCXQFK0RmvYE9IG7eAdjJxFVB/9nmjFnZ0c/sHT4gT6ZFKMXiFfJ+dtdYzsbX
+         wmYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797704254; x=1798309054;
+        d=1e100.net; s=20260707; t=1797707192; x=1798311992;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        b=vqiwf5rEOtag3Yjcc+2NEytSe8WM9RMC5WtFPfVP/IVL42MXc5B0ShP5GHH7DoQ3Ju
-         qmVRjxlB0rY4f2IUVBvEUkpZKKhDB3dNEM+ye2zTDmaZeB4I/vTkHUekEQuVXQnZAroe
-         i5YcH3GaTf6GGImW8wWblTZF775l7YF04GATdYG8SxNLX9jMMGwlYWFX83snPF/3rN6b
-         D52zWHS5yzr0Y3KFutP9eNmBCMHM7hmreZC3Xje13LZUzP2/m8sRijX2LGvEHbl2k/CC
-         5O32C1MuS5VD4amYraqs4DpXcmBM0hkTkmfXQzAikoUDvJhTFfWPRt3UX/wqMk+ouFgt
-         zqTg==
-X-Forwarded-Encrypted: i=1; AL+hErEUkV61wrTnjcSyxz+3wITIOCmIvYV11luTBHDy/+aUvQMbgfQ3mO5Ufq8umVBpNmNYxKc6jcPIHpfp3OcE@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSGmLYFtcULhmPUKvDSzkNa3d2++MUBY1ivDn01N2GFzRkG6PU
-	MT1sYhEHf8NJDcaBJjzpVnycmNx0MjHIKKO8HbMviIGoBm+LX/qc43Zu8oKRUq+DKAUaiu/8SmL
-	+4Q/OlEbtY3WZBbQjQSNnziyUEyyM+IM=
-X-Gm-Gg: AZFdTZdkI1lP/YpOuF5xcOtbfh0Yb8wu0O1clnZz0L4GVfpzSa6StcBEqbG7khRbix8
-	zRzspqAzuowSWZ+8R2JPSyN2Yh+DqutfwVAOz7SZ+m1U0KwjdOum1OWvehPcpl3HWs6mquef4vO
-	AbXF2Dig2p3ShkO/19SH5DkaR361MVrQvL/XWNDNEYH6M6HMwigwkjgiFW2Hnub12Dqf8p21JmY
-	OTVgIbyu/40csum+1kH2eMd2bQty5oFFnbUKRG3fPPxEICP9wC6lv3BhkA/ff41zgTyNB3xz2wA
-	KBzKvBQTVgGXzfPJQ78DnSpNx+mDxZq80SDlv91Ct1RlqmO9SWUSjUgKwRALpK1XDcol7nDggqJ
-	bmC5dWLmhI0C0Pw0e3kKl8HIgl+TBnwO+sSdPo4xrFl68dx1loT27wdsbu/8ONGND1ZGS1ZwYwz
-	fxrj3/FWLxLl1P/5E=
-X-Received: by 2002:a05:6402:28cd:b0:6bb:b89:8ee1 with SMTP id
- 4fb4d7f45d1cf-6ce6571fa83mr923160a12.41.1797704253610; Sat, 19 Dec 2026
- 10:17:33 -0800 (PST)
+        bh=2tf3ijWjRHuZkwgBWpsIbIWmoft9jvUbL0sQcA9+nmk=;
+        b=MhgSMBBs8N4mP8/WHK4A+5zvRrGTpUpnp37OYlJZWOV7iqDhUN2zy2UWkwPtU3qOBW
+         sKs4J/0TbN0j2OSWvQQl6pDC+CDRXE1+GAnhtgKiFIgD9vEryKnDlPZfydTsVvsdXPPy
+         luCryKMV48IMegY8pwDYvUL8e5H4H7Aw0vbDQ5if1iI7MYj9SBgsEX56HcgrAcFrySmT
+         LmgANjWDjR6jHGua+x4StSuCcLWkeMPBNdNvOT2LUsm9rT9d2T/sy5d+qvpgixyBzvPR
+         4zybtmeJ167TILpHU6sz3c3fIXFw/RRIKgRbVp7g5bSkT15/RtxrshJOIw8aGvG/Yzmt
+         T2lA==
+X-Forwarded-Encrypted: i=1; AL+hErGGj8/TVeNoJUG7M5T2yGF+5yzDJiS277hSKPKKG/GAoHDre/ZDhg4WS0LwPqmdNxdj1ZZu9gnTPIvP8vcq@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCEHhNk8NhSAdz681x6JA5ZcKMoH6XnodLjBNtuF1NPQXGKrBq
+	zpOGf94YCsPDCsffOZFcPB6dCIya8GmN6FQo8wBNtBVzZqAHm3qiG/JrqZh0vtZO4kIz2BNuMn4
+	/H4PSh/ELPvHVoD7w925HNC5LHR+r72lbRSSHJgM=
+X-Gm-Gg: AZFdTZcGfqGZPpeyE9kHJE/L6CB5WU6hzsxx2ANeSgLqKIwjZXpahrpHFuTI/Ya8hUC
+	ZtH4GBE/zSI/L9TAlaLdnh3egMcNPmyUxLxDPuW5akwouTdXRi6f4qQunElB1Vz6vAgRyG04n4t
+	3LucI6kSCsfb87YiGtS35YD3lASSt8W1CwQJZ3OfgUCRUywn+rnwWSq3NDCIXsl1y4bFfoAfcsR
+	B5Ub4xGhl3wXdSZQrlDAZldfylcj7czsuBLXaLKKOTaMySRcDg9v/ywMse2rLGAYphRKeJZ+6ts
+	K8ymeVq5PkJ50e3TEIVfr5jry+zxHzzgGYyClT99ZaMpeReocv9i6OSNhr9EAq0d+u4BRWoci+j
+	63DVtRT5v3IuPOqejR//u7dxwGSCArByAPzVivR0J6T6HDIBPxxFRGOxsJFzweslRXQ25GJuDHm
+	X8VbvQzmfW6shk4Oc=
+X-Received: by 2002:a05:6402:13d1:b0:6ce:6a8c:ff6a with SMTP id
+ 4fb4d7f45d1cf-6ce6a8cffeamr987661a12.18.1797707191682; Sat, 19 Dec 2026
+ 11:06:31 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,106 +105,120 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
+References: <20261216152119.638223-1-tnealt@amazon.com> <20261219144355.3107633-1-tnealt@amazon.com>
+In-Reply-To: <20261219144355.3107633-1-tnealt@amazon.com>
 From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 19 Dec 2026 19:17:22 +0100
-X-Gm-Features: Aa3M54pQE1c6TdD7N8yjXDv_38jM-gOmUeI2YpuRTiEtpVqeO7PoncJiwJgblGQ
-Message-ID: <CAOQ4uxiUO_4Sk7iNBa5hVBPCny4uQLFmaVonbmNHhc0exC-Njg@mail.gmail.com>
-Subject: Re: [PATCH 2/5] ovl: refuse chown to ids the stashed creds do not map
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
+Date: Sat, 19 Dec 2026 20:06:20 +0100
+X-Gm-Features: Aa3M54oNy79-yDnFSPTBBJtYaAOtoVvLEpCsGeoyjCVYJHDpm_WAKdoAv-X_9ss
+Message-ID: <CAOQ4uxhggiAo=YjHbEtJpQvg_+81+RpW7FbgyG__K4SfZSrRow@mail.gmail.com>
+Subject: Re: [PATCH v2] ovl: fix ACL changes on files from lower fs that can't
+ write ACLs
+To: Todd Neal <tnealt@amazon.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, linux-unionfs@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 9:26=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+On Sat, Dec 19, 2026 at 3:44=E2=80=AFPM Todd Neal <tnealt@amazon.com> wrote=
+:
 >
-> With the override_creds mount option, chown() can give a file an owner th=
-at
-> the mount's own credentials don't map.  After that nobody can chmod() or
-> chown() the file through the mount anymore.
+> ovl_set_acl() returns -EOPNOTSUPP if the real inode has no
+> ->set_acl(), but ACL changes are made on the upper inode, after
+> copying the file up if needed.  If the file has not been copied up,
+> the real inode is the lower inode, so setting an ACL fails with
+> -EOPNOTSUPP when the lower fs is read-only, such as erofs or squashfs,
+> even though copy-up would make it succeed.
 >
-> Overlayfs uses its stashed credentials to change files in the upper layer=
-.
-> With override_creds they can come from a child user namespace, which maps
-> fewer ids.  But notify_change() only checks the new owner against the use=
-r
-> namespaces of the file systems, and nothing checks it against the
-> credentials.
+> Removing an ACL from a file that has not been copied up first reads
+> the lower ACL, so that the file is not copied up for nothing.  If the
+> file has no ACL, the removal fails with the error of that read,
+> -ENODATA, or -EOPNOTSUPP if the lower fs doesn't support ACLs.  It
+> should succeed, as removing a missing ACL does without overlayfs and
+> after copy-up.
 >
-> Fix by returning -EOVERFLOW for such a uid or gid, like copy up does for =
-a
-> file that already has one.  Check it before setattr_prepare(), because th=
-at
-> can remove the file's capabilities, and they'd be gone although the chown
-> fails.
+> Only check ->set_acl() on the upper inode, if there is one, and return
+> success when there is no lower ACL to remove, so ACL changes behave as
+> they do without overlayfs.
 >
-> Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+> Fixes: d837a49bd57f ("ovl: fix POSIX ACL setting")
+> Fixes: 1d88f183734c ("ovl: fix xattr get and set with selinux")
+> Signed-off-by: Todd Neal <tnealt@amazon.com>
+
+Thanks for the patch.
+I applied it with some minor fixes requested by Sashiko (see below)
+
 > ---
->  fs/overlayfs/inode.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
+> v2:
+> - Also fix removing an ACL from a file that has not been copied up when
+>   it has no ACL: return success without copy-up, as the upper fs and
+>   xfs, ext4, btrfs and tmpfs do, instead of -ENODATA, or -EOPNOTSUPP on
+>   a lower fs without ACL support (squashfs, erofs -o noacl).  Pointed
+>   out by Amir and Sashiko.
+> - Retitled from "ovl: don't require ->set_acl() on the lower inode".
+> - Added an fstests test, sent separately to fstests.
+
+I didn't get the test (yet). Please make sure to CC me and this list.
+
+> v1: https://lore.kernel.org/linux-unionfs/20261216152119.638223-1-tnealt@=
+amazon.com/
+>
+> This shows up with container image layers mounted as erofs lowers.
+>
+> Tested on v7.4-rc7+: setfacl -m/-d/-b/-k/-x and setxattr/removexattr
+> of the ACL xattrs give the same results on plain xfs and on overlays
+> with xfs, erofs, erofs -o noacl and squashfs lowers.  The new fstests
+> test fails without this patch and passes with it.  xfstests -overlay
+> -g quick -g acl (fstests for-next, xfs base) shows no new failures.
+>
+> The fix and the changelog were written with an AI coding assistant
+> (kiro-cli, claude-opus-5.5) and reviewed by me.
+>
+>  fs/overlayfs/inode.c | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
 >
 > diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index b2cf151b10886..a95746033db45 100644
+> index b2cf151b1088..849b548f5e9c 100644
 > --- a/fs/overlayfs/inode.c
 > +++ b/fs/overlayfs/inode.c
-> @@ -23,9 +23,21 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct =
-dentry *dentry,
->  {
+> @@ -517,6 +517,12 @@ static int ovl_set_or_remove_acl(struct dentry *dent=
+ry, struct inode *inode,
+>                         real_acl =3D vfs_get_acl(mnt_idmap(realpath.mnt),=
+ realdentry, acl_name);
+>                 if (IS_ERR(real_acl)) {
+>                         err =3D PTR_ERR(real_acl);
+> +                       /*
+> +                        * No ACL to remove: succeed, as the upper fs doe=
+s, and
+> +                        * don't copy up.
+> +                        */
+> +                       if (err =3D=3D -ENODATA || err =3D=3D -EOPNOTSUPP=
+)
+> +                               err =3D 0;
+>                         goto out;
+>                 }
+>                 posix_acl_release(real_acl);
+> @@ -554,11 +560,15 @@ int ovl_set_acl(const struct mnt_idmap *idmap, stru=
+ct dentry *dentry,
 >         int err;
->         struct ovl_fs *ofs =3D OVL_FS(dentry->d_sb);
-> +       struct user_namespace *fs_userns =3D i_user_ns(d_inode(dentry));
-> +       struct user_namespace *cred_userns =3D ovl_creds(dentry->d_sb)->u=
-ser_ns;
->         bool full_copy_up =3D false;
->         struct dentry *upperdentry;
+>         struct inode *inode =3D d_inode(dentry);
+>         struct dentry *workdir =3D ovl_workdir(dentry);
+> -       struct inode *realinode =3D ovl_inode_real(inode);
+> +       struct inode *upperinode =3D ovl_inode_upper(inode);
 >
-> +       /* "override_creds" can stash creds that map fewer ids than fs_us=
-erns */
-> +       if ((attr->ia_valid & ATTR_UID) &&
-> +           !kuid_has_mapping(cred_userns,
-> +                             from_vfsuid(idmap, fs_userns, attr->ia_vfsu=
-id)))
-> +               return -EOVERFLOW;
-> +       if ((attr->ia_valid & ATTR_GID) &&
-> +           !kgid_has_mapping(cred_userns,
-> +                             from_vfsgid(idmap, fs_userns, attr->ia_vfsg=
-id)))
-> +               return -EOVERFLOW;
-> +
->         err =3D setattr_prepare(idmap, dentry, attr);
->         if (err)
->                 return err;
->
+>         if (!IS_POSIXACL(d_inode(workdir)))
+>                 return -EOPNOTSUPP;
+> -       if (!realinode->i_op->set_acl)
+> +       /*
+> +        * ACL changes are applied to the upper inode, so a lower inode
+> +        * without ->set_acl() (e.g. erofs) must not fail the operation.
+> +        */
 
-Josef,
+Comment belongs above IS_POSIXACL()
 
-Nice catch! The fix looks correct and important, but sashiko reported
-one more similar family bug report [1] triggered by your patch review
-which suggested that this is a pattern of regressions from
-539a0879de47 ("ovl: allow to specify override credentials").
+> +       if (upperinode && !upperinode->i_op->set_acl)
+>                 return -EOPNOTSUPP;
 
-I asked Claude to audit this pattern and it found one more bug
-of this pattern.
-
-I kept you patch but re-factored with a helper:
-
-+       if (!ovl_creds_has_mapping(dentry->d_sb, attr->ia_valid,
-+                                  from_vfsuid(idmap, fs_userns,
-attr->ia_vfsuid),
-+                                  from_vfsgid(idmap, fs_userns,
-attr->ia_vfsgid)))
-+               return -EOVERFLOW;
-+
-
-And this helper is then used to fix the other sashiko bug and
-3rd bug that Claude found.
-
-I'll send all the fixes and tests once ready.
+And this one also needs to test the workdir inode.
 
 Thanks,
 Amir.
-
-[1] https://sashiko.dev/#/bug/linux-d948d237-c404-45ea-8a5e-c908c05aa625
