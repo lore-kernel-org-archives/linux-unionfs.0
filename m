@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.112.246.219
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797691446;
-	b=XubUHUjNDHBvXzisG2bm4KPrEjlUfF78/t2DVuJ+1DGF41cbbPjdWcDraP5ypobTHdWB
-	 Wu4og8Q0cDMDzzVOroiInNsPlMhikOLGrHMhdRF2WsfXpvNUplV/1iiR+RWVXQuhEvI8x
-	 Xzogt4FLprBc1XjshSPxM9ngHPLHlcv3wRpEWBo52xtXtcT3z5pBiDOVEMnUDxGL7UoV0
-	 ygu+d6dU/ywSXD3hOEpigliyFzMnXhbB/DnM8jtOOV6Zxgznc0Uwxv2oUpNgtDnTLoUjN
-	 MhZuNvFhHwrzT6Qw7K/1D9xQGHjNaOkWbAN/9JF8ftXgQ9L81vFgfV5OOS0unvSAgMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797691446;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=NUAkNSRDZRIk5k2MyZy4xeZjJjEZyp+ZrU5GawVPwWc=;
-	b=5gawO/3ngkNADh4LbvcnZ3am1MELFWFG16jbg20iFe0tS570vKQogdWYb0ycpXjhnjDq
-	 Ow+EX4Y0nS9EaAtrYxpSVxvZ33SDul5csFZbLVHLL5pHfasFQAlaM5z5ctFm/f2mMXWsi
-	 F0XbNnOJe8cV6vVec8xam/lJyD5uTDrPtu7wAjcJWDbTVF1YnYPf3nPPNXeolHih8SDVL
-	 tOoNLeUVX/hmEVpQ22pPHA2n1kcTdEZtkDZF5SbSdU1msQ26yB+A5je6Yx1s+u55qILe9
-	 QEpTidLMKxUBWjPRBznxp4hNqEKokg+U5xPAnDFOReNv7hfX71dh8v4aK/elE6Bwd8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=i1VQII9Y;
-	arc=none smtp.remote-ip=50.112.246.219
-Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797704256;
+	b=au+98GDzu1PpuMUYl5w8ikCq+arXo6+kaONMwSbW71oFdqQfitXFZ5Y8bFp2coar8unV
+	 NwaVEuhE38U5HFi9COopIvxNXlbG3RC+VsaO+yozBV3xdI7Q7vY42JtYxO/XXwKdHptWK
+	 00rbg2t71zbIlbMj914T7hH5pbPN1t/ajduPU81gBYoPojSeS6yfH0dnX78TXlitf4Vwj
+	 Ihx+vHFI9xGKPwy92Nlwp/+IRz0lO4I/GMt/HlE3x7I6uxGJR8suqF0TN/lVaslySsxsr
+	 vSwIsTxkSYv/PwO4i0DUnvnxDowownwFvcvlA8f7DLT5hOcr77O+gr3QkIoZJcjwMYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
+	b=AV6CdlVRDanzMiUK0DC1rVz7nZltvCP1uS5xUdKE0bMZ6W+v2wy9G9cPqsbjV12eLN7L
+	 nUHl14rY8UjmW21jcdIXdsvAjleIw2cpAmncpymw9zLXFGR6gHhz7113zkwQ9nq8IGLFG
+	 aTsUTeOBezpSTmTF8Q80wDrLUU8c4jkvkW+wx/HKGqKC6x5bWwebEsgfTFxFU12CrsIss
+	 yAtRexDUtCaLu7SqESBZB1cJIkHMWf5cxmPUZ6WcxZypwFlKxbiK51H3qJUGp4H5RZtrp
+	 heTnlyDNEigTEzorvio6qF2/I3CAaj9d3m54AY1kYf1I3hUSJsY3WkbNFsElCb4dPBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9397E606A32F;
-	Sat, 19 Dec 2026 14:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9397E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCCA606A334
+	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 18:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCCA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=i1VQII9Y
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c7f70dd51aso4309682a12.3
+        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 10:17:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797704254; cv=none;
+        d=google.com; s=arc-20260327;
+        b=smxT/iTFzE0Ck08T7qES36jfP8GsSxiXptJjbS93SptmzlpsJl6bLM6LPEx8pKJQpY
+         a1jQ0SB05WmnYWdP2b2S1HXitqdohAeLseXXtBmOW7TudX8SQC50X6S6/KebenmNTqFl
+         lUQq/Q7TU1Uys+gnIWgrKtg3XuOHAj3tkRWTTSyDS3xnxErR4VW+IIYBa6JLyKUCPB44
+         qL57fdSa8jEv3x5iKRu5NMNcRBK1A56GMAWAkZVjhQ3T6neUNMnbY98fzMgrsdihjBN0
+         HqSU0s/aV//6VC/005qe5LPsrApqARCsrb8yls9E/HLuCB5fw3qf1F5BtCw0qNOFW2my
+         ZBbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
+        fh=qW2jtPq2U1wlLFdgKbKB6mYj6vQTi0pMxaP9nz2dPF4=;
+        b=q9xpowhRbCe1tTjSrEsDa0inti/4G8zHRNVaTIZr8k9Nwbo/CVPp5L+/5zVkxE8LHe
+         0k4BNNoFTMBQi+SNF0HKaw90O5tMOM9QoAEug0QUVc9mZdjW7MnA2AUkr9iqCXTUtABl
+         1DSIdzj4OaeudRnscIMSHJOaWfdECF8ooNCnZfEA6GoTca69Pq9WsrSyl7JsSADd+973
+         EDVAhm0OLTCU8rB2i9iDCxDOJK5hm5kOiSTh4tjH3HsaHH+sgRvZDpDbI3J5R0knjAMH
+         vAeDG8akEErjxr3UQ09Jnbeg+JsWnGuh/owGXR5IZunQC7D6IKVSY+JV88b+EuBMsr7u
+         T19w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797691445; x=1829227445;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=NUAkNSRDZRIk5k2MyZy4xeZjJjEZyp+ZrU5GawVPwWc=;
-  b=i1VQII9YIsepLfuTd/gigIj9VaaYLXeRqFav3Cd98wAU/ARiHMReAXba
-   RYjRXUzJKIdY6QHxVmqCGvFrjthVymWH6iPLeuDGLN54f56FdrcIjnlmI
-   CD1kSIx7Y4vCes2dikBY7qzqsQ8+WbCFzw3Ococ3aj8qqEwb3a4CwXc59
-   28DRzGqHf1ZKUseNtew39LPt3Ku+x4ivCetEQcKOR5XAjHDSrH9Qkq3pl
-   4EqtGzjHxjCOO7/+ZDF8kor+eG9wmFn+vu1LhPr15aC0BXZf7+fFfKOYf
-   cgNzf1E3mNAbTwT4JZEA+R0pw9OXOe1ncsNIdvuOQWs9U6svsxdOmx9rw
-   w==;
-X-CSE-ConnectionGUID: 9BX7PjkJRJ6NyhfBILIFkg==
-X-CSE-MsgGUID: POS5L7CPT3i8xIF+8Yu7hg==
-X-IronPort-AV: E=Sophos;i="6.29,115,1794873600"; 
-   d="scan'208";a="37258966"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 14:44:03 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:28219]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
- id 3f5b44f9-5fac-4c14-90f9-b075fc5f80dc; Sat, 19 Dec 2026 14:44:02 +0000 (UTC)
-X-Farcaster-Flow-ID: 3f5b44f9-5fac-4c14-90f9-b075fc5f80dc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 19 Dec 2026 14:44:02 +0000
-Received: from dev-dsk-tnealt-1e-a142019b.us-east-1.amazon.com (10.96.136.176)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 19 Dec 2026 14:44:01 +0000
-From: Todd Neal <tnealt@amazon.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>
-CC: <linux-unionfs@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v2] ovl: fix ACL changes on files from lower fs that can't write ACLs
-Date: Sat, 19 Dec 2026 14:43:55 +0000
-Message-ID: <20261219144355.3107633-1-tnealt@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216152119.638223-1-tnealt@amazon.com>
-References: <20261216152119.638223-1-tnealt@amazon.com>
+        d=gmail.com; s=20260707; t=1797704254; x=1798309054; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
+        b=MsInYvi67G5AZF/EIOsNhE6IbeGNFs17M4kaRKJThdJyHKK3svFGn0xehB7YvRddP+
+         iJv+P3/NFD10nxWS1pLHU3haUjPqqEpfUE16bO3v8YGAxGv/VPJSDHJbs0TJ8wrtkzlS
+         G6UavSs7RVTfWAX2nBDhzlc/VMiatN8L/Tl4a6xg69GkWKEILotlyEy/WZms4pvLoTlh
+         Th4p5UvBw75tIjTT+VgXkbAWWTNUceZ/b6jMFLMMPnsA/wy2d9g62yxgnbMWAKVMHkos
+         D/VApXHAw1d6jT2nHFkcWvb2TSCsxSA/2buixO25gu6AqYjlVTcejn+d/Kw3gYcg495T
+         v99Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797704254; x=1798309054;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
+        b=vqiwf5rEOtag3Yjcc+2NEytSe8WM9RMC5WtFPfVP/IVL42MXc5B0ShP5GHH7DoQ3Ju
+         qmVRjxlB0rY4f2IUVBvEUkpZKKhDB3dNEM+ye2zTDmaZeB4I/vTkHUekEQuVXQnZAroe
+         i5YcH3GaTf6GGImW8wWblTZF775l7YF04GATdYG8SxNLX9jMMGwlYWFX83snPF/3rN6b
+         D52zWHS5yzr0Y3KFutP9eNmBCMHM7hmreZC3Xje13LZUzP2/m8sRijX2LGvEHbl2k/CC
+         5O32C1MuS5VD4amYraqs4DpXcmBM0hkTkmfXQzAikoUDvJhTFfWPRt3UX/wqMk+ouFgt
+         zqTg==
+X-Forwarded-Encrypted: i=1; AL+hErEUkV61wrTnjcSyxz+3wITIOCmIvYV11luTBHDy/+aUvQMbgfQ3mO5Ufq8umVBpNmNYxKc6jcPIHpfp3OcE@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSGmLYFtcULhmPUKvDSzkNa3d2++MUBY1ivDn01N2GFzRkG6PU
+	MT1sYhEHf8NJDcaBJjzpVnycmNx0MjHIKKO8HbMviIGoBm+LX/qc43Zu8oKRUq+DKAUaiu/8SmL
+	+4Q/OlEbtY3WZBbQjQSNnziyUEyyM+IM=
+X-Gm-Gg: AZFdTZdkI1lP/YpOuF5xcOtbfh0Yb8wu0O1clnZz0L4GVfpzSa6StcBEqbG7khRbix8
+	zRzspqAzuowSWZ+8R2JPSyN2Yh+DqutfwVAOz7SZ+m1U0KwjdOum1OWvehPcpl3HWs6mquef4vO
+	AbXF2Dig2p3ShkO/19SH5DkaR361MVrQvL/XWNDNEYH6M6HMwigwkjgiFW2Hnub12Dqf8p21JmY
+	OTVgIbyu/40csum+1kH2eMd2bQty5oFFnbUKRG3fPPxEICP9wC6lv3BhkA/ff41zgTyNB3xz2wA
+	KBzKvBQTVgGXzfPJQ78DnSpNx+mDxZq80SDlv91Ct1RlqmO9SWUSjUgKwRALpK1XDcol7nDggqJ
+	bmC5dWLmhI0C0Pw0e3kKl8HIgl+TBnwO+sSdPo4xrFl68dx1loT27wdsbu/8ONGND1ZGS1ZwYwz
+	fxrj3/FWLxLl1P/5E=
+X-Received: by 2002:a05:6402:28cd:b0:6bb:b89:8ee1 with SMTP id
+ 4fb4d7f45d1cf-6ce6571fa83mr923160a12.41.1797704253610; Sat, 19 Dec 2026
+ 10:17:33 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -83,92 +105,106 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
+In-Reply-To: <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 19 Dec 2026 19:17:22 +0100
+X-Gm-Features: Aa3M54pQE1c6TdD7N8yjXDv_38jM-gOmUeI2YpuRTiEtpVqeO7PoncJiwJgblGQ
+Message-ID: <CAOQ4uxiUO_4Sk7iNBa5hVBPCny4uQLFmaVonbmNHhc0exC-Njg@mail.gmail.com>
+Subject: Re: [PATCH 2/5] ovl: refuse chown to ids the stashed creds do not map
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ovl_set_acl() returns -EOPNOTSUPP if the real inode has no
-->set_acl(), but ACL changes are made on the upper inode, after
-copying the file up if needed.  If the file has not been copied up,
-the real inode is the lower inode, so setting an ACL fails with
--EOPNOTSUPP when the lower fs is read-only, such as erofs or squashfs,
-even though copy-up would make it succeed.
+On Thu, Dec 17, 2026 at 9:26=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> With the override_creds mount option, chown() can give a file an owner th=
+at
+> the mount's own credentials don't map.  After that nobody can chmod() or
+> chown() the file through the mount anymore.
+>
+> Overlayfs uses its stashed credentials to change files in the upper layer=
+.
+> With override_creds they can come from a child user namespace, which maps
+> fewer ids.  But notify_change() only checks the new owner against the use=
+r
+> namespaces of the file systems, and nothing checks it against the
+> credentials.
+>
+> Fix by returning -EOVERFLOW for such a uid or gid, like copy up does for =
+a
+> file that already has one.  Check it before setattr_prepare(), because th=
+at
+> can remove the file's capabilities, and they'd be gone although the chown
+> fails.
+>
+> Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+>  fs/overlayfs/inode.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+> index b2cf151b10886..a95746033db45 100644
+> --- a/fs/overlayfs/inode.c
+> +++ b/fs/overlayfs/inode.c
+> @@ -23,9 +23,21 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct =
+dentry *dentry,
+>  {
+>         int err;
+>         struct ovl_fs *ofs =3D OVL_FS(dentry->d_sb);
+> +       struct user_namespace *fs_userns =3D i_user_ns(d_inode(dentry));
+> +       struct user_namespace *cred_userns =3D ovl_creds(dentry->d_sb)->u=
+ser_ns;
+>         bool full_copy_up =3D false;
+>         struct dentry *upperdentry;
+>
+> +       /* "override_creds" can stash creds that map fewer ids than fs_us=
+erns */
+> +       if ((attr->ia_valid & ATTR_UID) &&
+> +           !kuid_has_mapping(cred_userns,
+> +                             from_vfsuid(idmap, fs_userns, attr->ia_vfsu=
+id)))
+> +               return -EOVERFLOW;
+> +       if ((attr->ia_valid & ATTR_GID) &&
+> +           !kgid_has_mapping(cred_userns,
+> +                             from_vfsgid(idmap, fs_userns, attr->ia_vfsg=
+id)))
+> +               return -EOVERFLOW;
+> +
+>         err =3D setattr_prepare(idmap, dentry, attr);
+>         if (err)
+>                 return err;
+>
 
-Removing an ACL from a file that has not been copied up first reads
-the lower ACL, so that the file is not copied up for nothing.  If the
-file has no ACL, the removal fails with the error of that read,
--ENODATA, or -EOPNOTSUPP if the lower fs doesn't support ACLs.  It
-should succeed, as removing a missing ACL does without overlayfs and
-after copy-up.
+Josef,
 
-Only check ->set_acl() on the upper inode, if there is one, and return
-success when there is no lower ACL to remove, so ACL changes behave as
-they do without overlayfs.
+Nice catch! The fix looks correct and important, but sashiko reported
+one more similar family bug report [1] triggered by your patch review
+which suggested that this is a pattern of regressions from
+539a0879de47 ("ovl: allow to specify override credentials").
 
-Fixes: d837a49bd57f ("ovl: fix POSIX ACL setting")
-Fixes: 1d88f183734c ("ovl: fix xattr get and set with selinux")
-Signed-off-by: Todd Neal <tnealt@amazon.com>
----
-v2:
-- Also fix removing an ACL from a file that has not been copied up when
-  it has no ACL: return success without copy-up, as the upper fs and
-  xfs, ext4, btrfs and tmpfs do, instead of -ENODATA, or -EOPNOTSUPP on
-  a lower fs without ACL support (squashfs, erofs -o noacl).  Pointed
-  out by Amir and Sashiko.
-- Retitled from "ovl: don't require ->set_acl() on the lower inode".
-- Added an fstests test, sent separately to fstests.
-v1: https://lore.kernel.org/linux-unionfs/20261216152119.638223-1-tnealt@amazon.com/
+I asked Claude to audit this pattern and it found one more bug
+of this pattern.
 
-This shows up with container image layers mounted as erofs lowers.
+I kept you patch but re-factored with a helper:
 
-Tested on v7.4-rc7+: setfacl -m/-d/-b/-k/-x and setxattr/removexattr
-of the ACL xattrs give the same results on plain xfs and on overlays
-with xfs, erofs, erofs -o noacl and squashfs lowers.  The new fstests
-test fails without this patch and passes with it.  xfstests -overlay
--g quick -g acl (fstests for-next, xfs base) shows no new failures.
++       if (!ovl_creds_has_mapping(dentry->d_sb, attr->ia_valid,
++                                  from_vfsuid(idmap, fs_userns,
+attr->ia_vfsuid),
++                                  from_vfsgid(idmap, fs_userns,
+attr->ia_vfsgid)))
++               return -EOVERFLOW;
++
 
-The fix and the changelog were written with an AI coding assistant
-(kiro-cli, claude-opus-5.5) and reviewed by me.
+And this helper is then used to fix the other sashiko bug and
+3rd bug that Claude found.
 
- fs/overlayfs/inode.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+I'll send all the fixes and tests once ready.
 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151b1088..849b548f5e9c 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -517,6 +517,12 @@ static int ovl_set_or_remove_acl(struct dentry *dentry, struct inode *inode,
- 			real_acl = vfs_get_acl(mnt_idmap(realpath.mnt), realdentry, acl_name);
- 		if (IS_ERR(real_acl)) {
- 			err = PTR_ERR(real_acl);
-+			/*
-+			 * No ACL to remove: succeed, as the upper fs does, and
-+			 * don't copy up.
-+			 */
-+			if (err == -ENODATA || err == -EOPNOTSUPP)
-+				err = 0;
- 			goto out;
- 		}
- 		posix_acl_release(real_acl);
-@@ -554,11 +560,15 @@ int ovl_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	int err;
- 	struct inode *inode = d_inode(dentry);
- 	struct dentry *workdir = ovl_workdir(dentry);
--	struct inode *realinode = ovl_inode_real(inode);
-+	struct inode *upperinode = ovl_inode_upper(inode);
- 
- 	if (!IS_POSIXACL(d_inode(workdir)))
- 		return -EOPNOTSUPP;
--	if (!realinode->i_op->set_acl)
-+	/*
-+	 * ACL changes are applied to the upper inode, so a lower inode
-+	 * without ->set_acl() (e.g. erofs) must not fail the operation.
-+	 */
-+	if (upperinode && !upperinode->i_op->set_acl)
- 		return -EOPNOTSUPP;
- 	if (type == ACL_TYPE_DEFAULT && !S_ISDIR(inode->i_mode))
- 		return acl ? -EACCES : 0;
--- 
-2.50.1
+Thanks,
+Amir.
 
+[1] https://sashiko.dev/#/bug/linux-d948d237-c404-45ea-8a5e-c908c05aa625
