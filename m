@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708095;
-	b=gWUi3TAAMdatGJ/nsH3Peh3JeJ2PbWP4JEURMGOx0NcHFU9yRh2VeoAjwO7hf/PPbBNN
-	 j3ZlScW2fNM7XPJ3fYirBDiJ9FIimrwmaZKQXUTEMn8GtQEKnQZbJvUmW3cpg4+vGwG0r
-	 74ksgwliD8iI++h202OhVn10ndLqejPaXBGdXpSXdwA6qUjRoe8AqDj2wf2bAhf426Dj6
-	 2d0ry3wJn888ovkSj7sRS/UrfeQnuFV9q/c3ckLMxVpwJ38KTqxTIJGRPrR92ChDT0ifL
-	 qZZd2RUjzb257uviSnrTMQ3xw2zBmnQ5bnKwuWZ7qKiMTA4R71O0eFW7epGxlq0tWwA==
+	t=1797708097;
+	b=3BqlvbKyhSoUJPDpK4ENwwaKpEGbvsPAM2D/9D8A7VxYuZvcUXtGwI1gHWcH+GqFseDE
+	 CadEdFx1vRmJlcU8givZKbRaHJtbtBmUQavgJfqnC6c/so1ZLGikkdzHwGa0gfbHzS55b
+	 IQCt6A22y9RF7ThBAyQRawpUALH3u0scxcxBpHEw6sHJGaOYKWI8H76St132y/C5dEAIL
+	 KqgMefT4liQB8wrYsGrHmL8qJqWjJ3XcsjKVLKszkwfdK11i1QZGoOw14KPwmOgg65nxA
+	 qygGb8H29pS3+dOPd/0Hv2r5cO8xZY4ivkDOS7yrVP3E5SykzcLluufs/NFbl2yUwsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797708097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+w9Xm7ASkGwQpr69cFSNNU6EwDxG4xRW/QaaSykUO7U=;
-	b=jP+zvufCjKb+fylnNkUu73ML5ePzoxPtvUU9wVJLwoYuehgs6SBhXtwnycCCwQ8+gPjF
-	 hOgFmRiIVF7Umip0//q6XWojU9jw/2dHb9sWf43ir92UCT21f423kt/3fB2f30260WQI5
-	 n6LPUi+PHtpKXKLdHo9HxTfVDlsWZAj7QB1YiZaEnpQ6yUhztLWpsoEO5uuMPE75ihPtQ
-	 2HdebvfNMmWROYl1CcjFLmLQ8/2LgCJHs5efi0efxR9Qzq2sJlbuyAFKMY9bTuKGvu8WN
-	 e/TLKvFeIfC8LM4a7yAAmD3bxIRcRgOaEdbCflz+6fAyFPjOdeYR+sJuxxIbXkSyJ9g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x0F3QsUYjMkKkFHxfeVu18cPrDUW5Ivm2mQdOB+FRwk=;
+	b=xdZxIRJHQ1g3tU9ELC5mYU051IWA9w1PFIEQOQewJARZxYDdlQZyWPBkSLI1ZDfxDD5l
+	 uOpn8Gqm12b2788IevQW3fg4s9mGUmqW7Tgln3tu2+0rzarCPi/rzE4/nTd5oXGC3p042
+	 TUgPhoVzQgKbOCoa63MO7WocXU6XwvnnZfAE7L6I0CNvSXXIWIQEe7yDFKPxBEUFC+PUk
+	 elSTcp6fzCcGGxZKo5PtCBFgj0sIvBn+bThFMCCJjLEANngFCbjehHNKtA48jQ/yxKDvu
+	 e3Zb8GRXvAULCgk4Vmoc0BZ7Xgh5XZPzfvDXTba7bzN9b3348FCsm0z9K2LydA3hrPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gtp1neQA;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kpYvPEKf;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38515606A32F
-	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 19:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38515606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA66606A333
+	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 19:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA66606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gtp1neQA
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ee4098b973so683714f8f.2
-        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 11:21:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kpYvPEKf
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef5a425c76so217240f8f.1
+        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 11:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797708093; x=1798312893; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+w9Xm7ASkGwQpr69cFSNNU6EwDxG4xRW/QaaSykUO7U=;
-        b=Gtp1neQArf1fLYPZzTKRvKogyfnRIshQDzd2DOSTSU61iVxUsAVWI9OqN1F1x3gUML
-         xDa8KZ5xke6xWmvFUDYzYLpV0oTRud0MMYYBZPc+63gi8VzbbTqpHH2kq9cFduEuiEYd
-         R2ehCeUgmrcyWPodrV7RLXFk58fiY5OkgXLNl9EokkLUNbkrwolWwFXxXMzgr2RcuTjA
-         Rx+yL5nA3JPlqHGCzrDJYlkmrzy2DFhhbJhno7ACLDNkPtbFCM3VM6QfIGxbc6Swr6bu
-         WvsbM4dCTd7v0k0KeoeSLI/iWWiuAKo1gTOdrShd4hAwLVLgmo+MAwwFMD6iI7tKZlej
-         y6DA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797708093; x=1798312893;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797708095; x=1798312895; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+w9Xm7ASkGwQpr69cFSNNU6EwDxG4xRW/QaaSykUO7U=;
-        b=JDqzsNxZzMns6XpFxNxi1qSniCnapU1DrTIZCoaDeMlbCgI9MBBcpfGBpW8anXt8Mp
-         f+l1euq8IB/4nytnwS1LvlSgsq5DH1dGj9jzf5P5UWq/REbwkDxc8iMXHiNyZlaQYG26
-         cH4pXyNGrfye4HFyL77BLVksHbM2xqwxAJD/YHf1c4PR+mk8U3j2n1tx6A2cWvldwlDv
-         1TKo9+/B70UWMl/E6ryjRxWKdycfnZcqvXJXJtDWkvOlCYOv4StqJonLPHhaAh/5ZEBI
-         d+ybjXHn6+MQFBfX4fOeVT8PHPJfWkk7ub7QqtbMG8XwPRbdrW9dOZdyTt9tNsif3HRA
-         fYBw==
-X-Forwarded-Encrypted: i=1; AL+hErGrMe+z4vMGkpYluNHC1deRK2aBw4sWTOlluiDn6J7llRnSBv2maP00UJ9wTXgZ4nNg6nzgsuuem1s4h8MH@vger.kernel.org
-X-Gm-Message-State: AB4q+uHucPyTf66xWPlBDF260yuGkTpttByw+jjGUXSsCjQBTIUuGGcS
-	lKJ4R8ZjECGXz12sKz7FscWFqMIvVad+5i6ISEnxQa0iZTPaD+fikix7
-X-Gm-Gg: AZFdTZdMxJ0YxzuNhd4zVyEdS2BAEj0UkqAuQJI1zOlCqE64dFcCfHuWLlitzuMbnZY
-	SyErKuw2qvZGcOAhyG60ds8l8gAT0QImoF+O4p9t1j/C1rWgUnlWmU8Od0pCMNx+FV33pKwAzFN
-	LvsGbypMpH4FO6dDF8JQVsH91eZ8QQn0TKTKgpEWMgnW2wFa8xCiovFpMdazcuITrQq0RRBGwyd
-	MITfnoZf1rY2F/iiGJYpl7GMaF3/dROkd5aSAiSg1BlKUfXzGpHg1oljOLCBI9+GI/RAP+yQbwN
-	PQE+SArv+rZnOlziNnmWrFxbpzOW9zFFl477gVbSSEuT3F9VqtHG9qe3plULURstsYiwsm7OfRS
-	1bWsIgNT//FJqzCc3YBvsneQxgHIKdctmJgsgLB5w064K0wolh5qABinRPiIdvH2epkURvgRlq8
-	rtP9lmobS9Km3zHgkhbVvi2KrEnQcFKgrrDeYmKci+kVlLfKD3WwJWCF7Izw9LXUw7Yro69GMur
-	fvmocXMZ0Oa+lW57vvV7T7K1npZ6k6XQzLptucJYBCLHbX6eM7a/j/RYI1bLmj9FHhYsUzNTUJC
-	ED9VyOR1NYQh9wsh9FfsaL+IbUslGlvMg9ZuU9V6xa/tEIX4xjiwqwX0wXGl4grrZRI2Ir4Edy5
-	g2eFuhv2t0Z3hxHk2DyK9kJcNCkwD1qgQ
-X-Received: by 2002:a05:6000:2009:b0:4e3:4950:313 with SMTP id ffacd0b85a97d-4eef5e2db6fmr3940658f8f.31.1797708093318;
-        Sat, 19 Dec 2026 11:21:33 -0800 (PST)
+        bh=x0F3QsUYjMkKkFHxfeVu18cPrDUW5Ivm2mQdOB+FRwk=;
+        b=kpYvPEKfleoj+z0RnWKo+MCWe0YwbX5IMilarOmvTW9sjiAG2KxONWC+7/ofzsIH3o
+         N6Q4/UJGfsia27yyr6V3DRZ2bRf77Ad8M2Ml0YUEXDMYbiwXOrAvaTED9jLym+ezeOaO
+         0Czaz8iCZQQib23F4RFXRl2uCRLiDatpZLz8SBVRcVZQpurtB+V3FRFxQvfjMJtXqXGe
+         /xPM4gkD61cWrOEHKkWF4Kc28bPALBes1hWbUFqVhhu4cDvJeuBVtl/8ya8jKYwQ1fhF
+         x0PCtbruOgRlVsdCfAYSOhWc7IZ1UqE4SxDDqEHMhhjxdnpovWvP4gYg8tl6qqqXkpzq
+         yjSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797708095; x=1798312895;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x0F3QsUYjMkKkFHxfeVu18cPrDUW5Ivm2mQdOB+FRwk=;
+        b=WjExD1UxTcptL7WMavjEOBi/F6wYoTFByw/exLCneXqqOxvzqGRHQngioTwvpBF1Qk
+         DvxmTanX+Vzi2yAELThHP15nJtPhsKbNxRLaG1NFMaAUqRJ2B7RNexD/q/6Wp2w7ncgk
+         NQo/uzPIAw7pugYi9Sl0UubELxBbC/SHTw5tiFmkRRdOn/eg7Wu29gWsIUuME/F/osVn
+         ik2sQEwsngSq83iJo43ib15BFvGgksFIwCfVjYPSQHCN/5PThAbCMVgXSrKWhoOb7jMI
+         NPH+5ZHls/9dAsWLkYAH/0jIpJfGdsWtzCJM8vaAvQCytUV7IAeyGf9IduvxOPMSEnzp
+         7RDw==
+X-Forwarded-Encrypted: i=1; AL+hErEh7m2y2vHcnHw37L78lw4blvTywBamLOdzL7t8cfEaFgfQGiwjYdxd7LTQel1sReeRxsKg9Tu83UmivI2u@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqJ1x5Um7QTLHuNW/b4sesVuMC0ojlKTib8FLSwIv8wGT4ZoAJ
+	QtRR8UtwjbsfVNJkdUZ8lWm2R+2YJRQP0ieFMSuGOXaETcnYhNHdvC2I
+X-Gm-Gg: AZFdTZczfB2gD7z3NHkebeKRxd2V+uTT5AbEPESlxKYAUFturLM7D+raoWCItrjGiGL
+	4Xf3f49wwfPB+tVykRVkXzNJbpJPX1D0usWVfxtoUmU3Jm7/y1U2v4YPJ04cAdeLaj2qw0xMqRz
+	h7Q0PEKpHySo/BZNDMk04xa2CWEBsgmAEa6plLBAh1MQf6syKukHqXVnnPNGNIA9EyLzpAFsX/1
+	rLd1q7UGVupi5s+FhjOlxO3jOYrkyQPHy+HAEdyFOJRlhneDrE2m5igb6w8kDHC3bSeVrOgYT2d
+	2GGJ17nAiKSV+48BqFdfBR9UB3GgV4PKz/GbBbcEh3f4NgaNGkoma7KeTEbTVAzKKzsR8wEUovI
+	hz7n9yP/eKZh6orJYq2/ly8bvxupwMDLZaaKctnKm4HO2g6svAoCi5DuCbRFuwwNNQjeZuxnjF/
+	l26E7ZrZ9QkmcjoMyPLLpRMsAiuv9Zbc+IO9Lrkj80xAjBFqBUl1UcuMNISXBmA1lzPojDDNNMq
+	nTpmFhBTSQJ+It8Fhhyv+XhNTJKM4fLguoB00Pr59G2kqzT8E0Ps79k2fufayBo0jhWqfCgAHc6
+	A6/Dgh04wqveJ0ZchEwMZ94GzCGOUKBXzwt9g/8NrbzBamz+YdE2eD6NxmiSUpMptTC4Ny5WsFV
+	+K5CiX3ZvVmQD2W60xWBLC7n4WwwHUwlQ
+X-Received: by 2002:a05:600c:8519:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bdb28b7e3cmr39909505e9.16.1797708094777;
+        Sat, 19 Dec 2026 11:21:34 -0800 (PST)
 Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45fa5sm5458775f8f.12.2026.12.19.11.21.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm18637115e9.8.2026.12.19.11.21.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:21:32 -0800 (PST)
+        Sat, 19 Dec 2026 11:21:34 -0800 (PST)
 From: Amir Goldstein <amir73il@gmail.com>
 To: Josef Bacik <josef@toxicpanda.com>
 Cc: Miklos Szeredi <miklos@szeredi.hu>,
 	Christian Brauner <brauner@kernel.org>,
-	linux-unionfs@vger.kernel.org
-Subject: [PATCH v2 0/4] ovl: fix override_creds with ids the stashed creds do not map
-Date: Sat, 19 Dec 2026 20:21:28 +0100
-Message-ID: <20261219192132.26827-1-amir73il@gmail.com>
+	linux-unionfs@vger.kernel.org,
+	Josef Bacik <josef@bacik.io>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/4] ovl: refuse chown to ids the stashed creds do not map
+Date: Sat, 19 Dec 2026 20:21:29 +0100
+Message-ID: <20261219192132.26827-2-amir73il@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219192132.26827-1-amir73il@gmail.com>
+References: <20261219192132.26827-1-amir73il@gmail.com>
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -98,49 +103,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Josef,
+From: Josef Bacik <josef@bacik.io>
 
-With the override_creds mount option, the stashed credentials can come
-from a child user namespace that maps fewer ids than the overlay [1].
-Your chown fix [2] covers one of three ways to give an object an id that
-those credentials don't map.  Creating an object and setting a POSIX ACL
-are the other two.
+With the override_creds mount option, chown() can give a file an owner that
+the mount's own credentials don't map.  After that nobody can chmod() or
+chown() the file through the mount anymore.
 
-This series replaces the open-coded check of your patch with a helper,
-ovl_creds_has_mapping(), and uses it in all three places.  You are still
-the author of patch 1.  All three fixes have the same Fixes: and
-Cc: stable.
+Overlayfs uses its stashed credentials to change files in the upper layer.
+With override_creds they can come from a child user namespace, which maps
+fewer ids.  But notify_change() only checks the new owner against the user
+namespaces of the file systems, and nothing checks it against the
+credentials.
 
-Patch 1 is your chown fix, now with the helper.
-Patch 2 refuses such an owner for create, mkdir, mknod, symlink and
-O_TMPFILE.
-Patch 3 refuses such ids in ACL entries.
-Patch 4 adds a selftest, which fails without patches 1-3.
+Fix by returning -EOVERFLOW for such a uid or gid, like copy up does for a
+file that already has one, with a new helper ovl_creds_has_mapping().
+Check it before setattr_prepare(), because that can remove the file's
+capabilities, and they'd be gone although the chown fails.
 
-I posted it as v2 of your patch 2/5, so that b4 doesn't mix it up with
-the other four patches of your series, which I staged from v1.
+Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Bacik <josef@bacik.io>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+---
+ fs/overlayfs/inode.c     |  6 ++++++
+ fs/overlayfs/overlayfs.h | 20 ++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-Thanks,
-Amir.
-
-[1] 539a0879de47 ("ovl: allow to specify override credentials")
-[2] https://lore.kernel.org/r/20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io
-
-Amir Goldstein (3):
-  ovl: refuse to create files owned by ids the stashed creds do not map
-  ovl: refuse ACL entries for ids the stashed creds do not map
-  selftests: overlayfs: test override_creds with ids the stashed creds
-    do not map
-
-Josef Bacik (1):
-  ovl: refuse chown to ids the stashed creds do not map
-
- fs/overlayfs/dir.c                            |   4 +
- fs/overlayfs/inode.c                          |  21 ++
- fs/overlayfs/overlayfs.h                      |  20 ++
- .../overlayfs/set_layers_via_fds.c            | 227 ++++++++++++++++++
- 4 files changed, 272 insertions(+)
-
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index 5ebd5fdbaf923..6aede807a5133 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -23,9 +23,15 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ {
+ 	int err;
+ 	struct ovl_fs *ofs = OVL_FS(dentry->d_sb);
++	struct user_namespace *fs_userns = i_user_ns(d_inode(dentry));
+ 	bool full_copy_up = false;
+ 	struct dentry *upperdentry;
+ 
++	if (!ovl_creds_has_mapping(dentry->d_sb, attr->ia_valid,
++				   from_vfsuid(idmap, fs_userns, attr->ia_vfsuid),
++				   from_vfsgid(idmap, fs_userns, attr->ia_vfsgid)))
++		return -EOVERFLOW;
++
+ 	err = setattr_prepare(idmap, dentry, attr);
+ 	if (err)
+ 		return err;
+diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+index 646f8ffc40aef..b85be9a7e1adf 100644
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -468,6 +468,26 @@ static inline const struct cred *ovl_creds(struct super_block *sb)
+ 	return OVL_FS(sb)->creator_cred;
+ }
+ 
++/*
++ * With "override_creds", ovl_creds() may come from a child user namespace
++ * that maps fewer ids than the overlay.  An object given an id that those
++ * creds don't map can't be changed through the overlay afterwards, so refuse
++ * such an id, as copy up does for an existing object.  @ia_valid says which
++ * of @uid (ATTR_UID) and @gid (ATTR_GID) are set.
++ */
++static inline bool ovl_creds_has_mapping(struct super_block *sb,
++					 unsigned int ia_valid,
++					 kuid_t uid, kgid_t gid)
++{
++	struct user_namespace *ns = ovl_creds(sb)->user_ns;
++
++	if ((ia_valid & ATTR_UID) && !kuid_has_mapping(ns, uid))
++		return false;
++	if ((ia_valid & ATTR_GID) && !kgid_has_mapping(ns, gid))
++		return false;
++	return true;
++}
++
+ int ovl_can_decode_fh(struct super_block *sb);
+ struct dentry *ovl_indexdir(struct super_block *sb);
+ bool ovl_index_all(struct super_block *sb);
 -- 
 2.56.1
 
