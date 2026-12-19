@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797675410;
-	b=HbQBrarr74KaC1Xuya7mqMRrzy9jbzLFgvirZMEJE2LbwPkHTK/iIixffSmSXjZ/PnZA
-	 FwbjFxbxlDSpTCPxS4bQaFzj8FeK9vagZDnxS9BH45CSRN/+QaxUW6x693Nw+nyhCMeno
-	 Bv7JyoogKYOzx8J6ECGSUX01q9pmVMWCUqZJegHdgys+8NRGoatbOeaLB+/YJ5qqf+EcS
-	 BosQzMqkDkUnc/Vc+QqDNFIlJwOuQ+IAqZByCS/wb+wphNuXEozWDaSeetbc/YynPye1o
-	 D6kS27Hv58EBgKudTLMBEqBod7N6tUE13t8i4kWGTArwRYSQUDEyOE2WitfCiglww+w==
+	t=1797675712;
+	b=Xh5sxg1KtLv7o2MWka014r79SSmVFAtVkJNQCG5MrhbXnvW1vwUnVTiRvVM20niT9g3c
+	 QjEGfi6KKSfzvaeGK07joRzM3RnmYuAoUAwMXPQ8evARtKqTzHJNHk5Kq9ZqXXY2kIpJh
+	 XZTG2iadtwwc0Y7UVWQJxSOg4hy21Y8DVWCWjQoLTn8A/08UiOKU1cY8AP+wHnbhdMZfH
+	 iqOJYAbnneiJezibNP48pnTeeX4Aael+EBb1rXFNIKMnUuxls0emPSXQLdQRcKxLD9BFC
+	 n6yyDUAzv7ilZArzUCm8wwLNMYDJbkzFOyv2fExyWBF+dmBZxwdtFTK26qnLhnSIcLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GqsgxuTml7o6p9IEPCSEvXHJZ9OlHA0iKBDBUVHVDN8=;
-	b=VmpGvWkCyOCr+MB9OB/+rFQXHoh5utvrnptg9qgz22advJ0u3QfCigJbNirmyia/ujFq
-	 uuSW5HjwEp9iH7JqErJz0JT4WyIRbV7YZFi2HInQMoH7FfMpqtYXJ7jnrKxsgifmeGs2j
-	 +ollyJYrX/4LxmTcvWIesGt9cLxHUt60yUNYjalwrKVufsU67g+lsMo6tq70/90OyyNjU
-	 01Y9bO+1ijdFr7end3pbjfoJbaEsXfpdgCLYGMEnWNFU0zPlsI35jtjz6pqPILQfDygQZ
-	 1H079UQHZhpuREV7IvJ4Pz6EiHkC2+kKWbQnLJFwIiN+jCsQuXbO6lqI79sSCZPUyeQ==
+	bh=p8JmUuHkKw8CvfH/6DYFcIgeCU0WfB/FizF/VoEQsjc=;
+	b=4w5QkdIQVQSOCWWnvP4/1s5c1EA3HQkeakTC0F5DSg8ykT/X55NfuT+pYySmSES/x7Gq
+	 RaexdfuEVMAKHpHRX2osOtkBSA/QGmJ4K5VHnuKwtEgDrawGNJ2+MrfIhZxyRfWPP9JCu
+	 Js0xltvdWbvfJyhIsbk/Wbw16z8HZQGl1XshQms0rs/ZixEr2cj1Pt3xVfUSHj6logegN
+	 zYydP6GCHPEn5zvvzF3HwunpckR0zapOA3gP/AWNDGIHSKDY/JZUUjqVlFnjaNdTlnwbf
+	 2popo5TxQVMvKCIOMGs/uyqbs5OQPDesn8V4pEov+qObTUDbM7Fw7tDwwo8aZj9+H0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Grssn9bx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHblVVlx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F316606A32F
-	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 10:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F316606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FA5606A331
+	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 10:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0FA5606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Grssn9bx
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso2297745a12.1
-        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 02:16:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797675408; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHblVVlx
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so3053659a12.2
+        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 02:21:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797675710; cv=none;
         d=google.com; s=arc-20260327;
-        b=Kw26gIiqS39RwcgkbRaKqIgRQD0cSt+aFUpKHgc+L0z6FdiZX74F3N1/ucBwKUFvFz
-         AkgJoG6V8eeDoSXMVFTB+jj2LXUKWyA8NzUb8v+tTT3Y3JqUXZS2lOasQ9+6QlnGXr6z
-         vEUdqHrAj6SGimlD5ZcbD7b+2nprbD/6p/IZlpGq8fBk37fjMeoEft4cYBNIgczvrWZN
-         dMX21vKTQK3jFPfKH5c8US/aW6eU1OVZo2kGzEL8TAyn+CijEzcjDqbOdZGBttoaO2Xe
-         yY5EdTPI4+H25LlX672NfTet1tvD00hhuKnj28U1g35LaRxIYlU3/mBoDT6SNKze+aXz
-         Msdw==
+        b=fE/D5I3jNRFflKWo8kNa9CZoey7YJwcodT0Qb8qB8OiBdHRQh0sn8UgohHwARpVfjz
+         eJswDLrxH/r7GXKFAQkTfqAHxhkHbWIlYo16Q0vFOtWnPLhxebAjGYPhVFLnsFytHOD+
+         r19q6UultBtLmmdPR7nGMhAQQsVQhT++FwyBdxUEEymkEqMfjZv8g+7z4z4LlNXvpeeA
+         jWNeKO3VZbToH1iuvLWm6lgKXgotBw+hKaq9gm1oUwjIxdiGteHik9u689wVDIMjFNOW
+         qWdZ9LX9dKdWxXrfFmoXqQkSZE70uDI0eR8M5RcnUIs6B32q1MS9GWXsdH/W9sn4eh5f
+         ZiSA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=GqsgxuTml7o6p9IEPCSEvXHJZ9OlHA0iKBDBUVHVDN8=;
-        fh=whvxMriCsJmNEf8ED4UCOOCvmc2m9qz6RJaHRPSWidU=;
-        b=OVJdBjnjT4CjYhFGNuCHMYsCNQobCjDJ6Hg+IRVj+whaEaAEMaKhmbACM6RKx13iK0
-         NRj0SR54PB0WmmQ7yTIwKcwmxQ1sXwwZTkJmHOj7z8zg0K0/q9LHvfirvRSnbd6VxHDG
-         YBAP/EFPSj5ORQP7d7k34y1dJRekPj/hCNvSmhfw0H/jxz+KK00lnutHt/s7QK4JZXCl
-         FleF6YTps4vpURnVbLevGGjNO8zfxtyqQ/Cn9a6reuR2lo7NmlFxm1isTd5OovWZeJNV
-         nxXHG2t+tD4gBGfR5ftnc99oAZDq37hdBAoVLFCL49hb9YEOeYERzv2Vld1W85BcwwuE
-         pNpw==;
+        bh=p8JmUuHkKw8CvfH/6DYFcIgeCU0WfB/FizF/VoEQsjc=;
+        fh=Mr2bhWsNt1QCVkMNXtjElMBMtzAnkRIsqHAdXGEzPKk=;
+        b=lffMNaODi0fV+sx0GUAyaMBb41fe+qXAmIqhGv4ayHEtB7K0pHU7wrijIOzXDrjCzs
+         H2i55dd7ZBgegIbXxOlqkCLIdWE4lvb2tFrhWItr+AsQr3XGRvzVl1+0RHi9H4J/Dkvk
+         v8L0OqS9wIzmG9EM9PHbbVHGcpdhAwn4DXhDsShXVPLRTcoTLODWn3cY0naCtsTYUNhE
+         Vq8664WgNTmk+Pl4kVFQP8NsrqDmL9eOR3YTE1qggqeIr+SO6IblinCsnkz3mxTJameh
+         Zl05+3+XgRr556Y1b4kXKF3GjHijyhQdZVKRX6Tl1T128knzqsaHtYcMPEtzru7g6DDg
+         WPqg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675408; x=1798280208; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797675710; x=1798280510; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GqsgxuTml7o6p9IEPCSEvXHJZ9OlHA0iKBDBUVHVDN8=;
-        b=Grssn9bxSAtyTZGOnlOpaNju31ELqmx8kEfRbFrfL2E0ZKazsqPFU/XsvGrvj66d4m
-         6tVs7covfS1RtCcAHbkVCxWyNBbHMHvpuMj3pN2LJPKoHzh1deqXWRy4yITIO+F1Xo18
-         R0P7oVBjte7zqEYCxeBK4WNInxmHKU0dkgnNB6tJh3KVRJ5tYkOZgTpFxykZuoehJX4s
-         LFIxM2vjRdpLoSftgD48LIZPXKtKZ6ZgTTeSBckZ0KWaFLA2ZHtSKg6yq76Wnc1T+dE5
-         01nDwEflbS2D7031Y9SD1Nb7BZNcC888qVYnjgPsT0sotBEAmqqU/MIHKxCzc8zjEuYq
-         Om8A==
+        bh=p8JmUuHkKw8CvfH/6DYFcIgeCU0WfB/FizF/VoEQsjc=;
+        b=fHblVVlxL+mrGq92RPJgTDu2YTz6LLb7vwYaloFXprXEjzrN99F5U/NzrMNisiWLG7
+         RjzV7hfmDO7vA1F81qnUGqg511yvkOprKDBqHxBqZUsEF2u/JRgZ1apaRzkkulLI/eI4
+         WSuyvdKKZzN9ohnyhYKqttOyIzvMC33TIXjD1rd/3hQgN+RXWa0h9bXQyHIuf/OhM8Y0
+         2/31G6AEMui4kPcYMrK6+GbN2YiTBb3yYTvGcVhV3/UImDM+SIgfLVZoe5icQgiia9zU
+         T1cxFp5rwbQ0OdPIcYuPsssrp1+Hb5Ca44FqrRF5GE4JhqrcOyr0JhO1QlVUQNqLW1i6
+         4iAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675408; x=1798280208;
+        d=1e100.net; s=20260707; t=1797675710; x=1798280510;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GqsgxuTml7o6p9IEPCSEvXHJZ9OlHA0iKBDBUVHVDN8=;
-        b=t0vNJr+/zxLttJpx9qJOr2pkR+P807eFYQg0NnJ5owdJtg1/Df3hLXRTpcnNi3eD5b
-         A3xLr2Lle8HK48dqOO3FWeoR40CefTiMTLddcwGfyQ/GJYdl3QyB0yVMFVMI0tSbORCK
-         bFe6y86L/3cFI+/uZ0EVm/hWP3f0QzoYnyGD9qFAMTZ6DtfWGF0boJJEZovR4WZEKL1L
-         wIl0pFUFHaUgyXCTy2GyORBtU9Ge3HLSXAM2OGSDZTT8v0w3iDXG4OYJGSspHZd/vbV7
-         wBQiK8rFl+rRaA3zKXgsZJScGW8sUG2U+2veLUt78ET66PnJ/swqTcE4c7l3xozCBY09
-         MROA==
-X-Forwarded-Encrypted: i=1; AL+hErGakAUAPWbL6ZpS5nCQI5pDhrTWlEMnaXih10QJSCC3sdM6UI/rTLtYftGyVddFALj2C+rS95VM3PshpV3u@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0G2THKPc8bTynpLHzg/OzW4t2mWjVqBR3Pjj5uLTsr4WB6unJ
-	TH2QEInGYGLiITg7vNWczb5ObSwPZ+ILkA6wXWUlUUS14S6DPi+38B3C2nN0QL2vf9LvfRolC82
-	ZaaTgrhIhe8S3Bc6gMct3yIHAbgy+Eic=
-X-Gm-Gg: AZFdTZfvfQZpJWnpZHjIWaF186CcUGr1Jvmyp9fYyl8ZUIJP8h34t2O4eG5EcXPNsuT
-	clC7+jOmEqBuzR2BiilM1Hd7NnjtwF+FRwD/lxoNeQbBxKUV0HGBA3HPS2b0POiji9gKJH2JlP/
-	gx/yTPjEOgQSmrKDBmuCj+qmm/BkZZfsAF0eWxnMpOmvxeiNcDc/et2IJc+ZkRhEKXZBJzdExCz
-	Q7+OnTGh+6Cihesro1DiCRjs/3mGDt40wDYqZ3OLU8jJTzc/nTmhTc2eOkS6Hg/2rg+6LWwY389
-	8cMrFsXRD6BBqoicUMpsij6stPchxPQVtCE3E3FjCSt0qpBQWmTl8Ba+O0EJt9PTbSEgrrlm65u
-	AfbkBNrM/6Qc/d7eayUUSN0m215uB+/3A9VHyDFYO1NfG1yazYZAuLEDAmaitg+ZBHZcgdZF2Y2
-	g1T8yzrtxhBdyc3B5n2pgmt/AqpZWJLfJkPBoLkQ==
-X-Received: by 2002:a05:6402:2712:b0:6c7:30df:f58 with SMTP id
- 4fb4d7f45d1cf-6ce63ac1f8bmr483674a12.7.1797675407982; Sat, 19 Dec 2026
- 02:16:47 -0800 (PST)
+        bh=p8JmUuHkKw8CvfH/6DYFcIgeCU0WfB/FizF/VoEQsjc=;
+        b=PVJBlqK6rc3o1lrcxmILj9CixSFKcJbpb65brII33oKSKoazGkcIkBSYGxqcNgQmB/
+         0D1fhr0A79Y3ivLLQwx/LnC0dcH9m9YlcQjXl4HP7eI7+gmvXvr9EYi3/jEx2Q1LpgAf
+         n9QEu5q7Q03hmedBlG8ILA6tCwUsYt2yroA0lMino1ifcoEKHBKCeQbv/j3gDZg2yMfu
+         F+lyJNS2sj5BY6eCM8tkz5ehe2pethRMJ1HSex2FLgtFEEJ/SIkrinV6RIWM5fxytBp2
+         EygSufcIai+0cnu+raZpWqdt9/N33HBNcemdkHPNgZKEPtf5pXOCku6n7qoHE0s9XG6Q
+         1d8w==
+X-Forwarded-Encrypted: i=1; AL+hErHVEMCtWVVJscH1+gWE0/u7h82dOgA0YEsZOmzCeimQ/jIAul7GvF8IiYQqj/Z/KGjryfVi/ME1qzb7SbW/@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwQwsqVFqrckiGEuWvco3b1Wn4V9vJhOBZr5JcwyB1dkPjj+Yl
+	IqQzs4PlKK4OyYgq81gvspKlRresdAm0VQp/q5xFegKyuXJIOHbBMRCi2V79Dojx8EjPH8lvEsR
+	+rqQDrxOlbLJhrb/cmoFee81vu5FkPkg=
+X-Gm-Gg: AZFdTZcDi4cBUHiWKL6NWjuobDKRHGNh13EyPZbogZefa/JCUAGVfQWCXL58LIjmg1W
+	HNNRmKsvFI8+qqXwaFTmauV7kbWGrxFCD+uMqiZQjuN8RO8wODvqVwlGe+3D1kIrGOsFZCjo0n0
+	uB8JMitCwARqGkMLeXp2aTUcemHfsIwOxOaGjMyyugSIKb+mlqAwhQPkIrVLpLzspVJBgr8m4cp
+	bCJsGsbWvYeL3wS7F/3opmcfK2pdST38efJRLPU2FK8q9zvngDxHBxibCsn1+JBtsosVM9kBbc0
+	MhT0Sj68f3b67dwb2YBux8hqwN7l5Hh95BFBqkpMYfCK7GeYkMZ3U+D325gMDq2PqoA53J6LCpB
+	IaWcthyDc2E/SQ4906E7xW8tYwPrbPFRj/6607DuTIV+uk0H/De/KbhHY4U52vOXhGgQb23QHvZ
+	J3h8ND0Inpy48Tq8k=
+X-Received: by 2002:a05:6402:1d4f:b0:6ce:6a8c:ff5e with SMTP id
+ 4fb4d7f45d1cf-6ce6a8cffb1mr463985a12.16.1797675709847; Sat, 19 Dec 2026
+ 02:21:49 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,136 +105,130 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-5-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-5-96b0ddbee4fc@bacik.io>
+References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-4-96b0ddbee4fc@bacik.io>
+In-Reply-To: <20261217-b4-ovl-fixes-v1-4-96b0ddbee4fc@bacik.io>
 From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 19 Dec 2026 11:16:36 +0100
-X-Gm-Features: Aa3M54pYLiI6El7GY2Yvwi6ZQblb0KH3l9BFnBSAeSM1M_7f7Fl0oEd9-t2I5bA
-Message-ID: <CAOQ4uxhE00U6-WfL=ge=3=dx6bKiA54Hta7JBPd84snTuZMsJQ@mail.gmail.com>
-Subject: Re: [PATCH 5/5] ovl: don't hide an entry because its lookup failed
+Date: Sat, 19 Dec 2026 11:21:38 +0100
+X-Gm-Features: Aa3M54q6DtE_w2Vtcw7mVRyeZvyKVcfMhCpk6ovSStkpJ-I3r1UI8hTpOtapZ44
+Message-ID: <CAOQ4uxi3ARZzksnPQw1kaRw7RHK-enV=mYOqc5B6ONfYg7830A@mail.gmail.com>
+Subject: Re: [PATCH 4/5] ovl: don't cache an interrupted readdir lookup
 To: Josef Bacik <josef@bacik.io>
 Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 9:25=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+On Thu, Dec 17, 2026 at 9:26=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
 >
-> If the lookup of a file fails, a listing of a merged directory can leave
-> the file out and still succeed.  For example, if the inode of a copied up
-> file is damaged on ext4, cp -r copies all the other files, prints nothing
-> and exits with 0, unless that file comes first in the listing.  On ext4
-> itself it says "Structure needs cleaning" and exits with 1.  With this it
-> does that on overlayfs too.
+> If a process gets killed while it lists a merged directory, everybody els=
+e
+> can miss a file that's there, or see one that's been deleted.  A failed
+> allocation can do that too.  The wrong entry is in the readdir cache, and
+> stays there until nobody has the directory open or somebody changes it.
 >
-> ovl_cache_update() looks up files to get their inode numbers.  With all
-> layers on one file system, those are the files in the upper layer if
-> something in the directory was copied up.  With xino it's all files.  If =
-a
-> lookup fails it returns the error, but it also hides the entry for good.
-> getdents() drops the error if it already has other entries for the caller=
-,
-> and the next call skips the hidden one.  Everybody else who has the
-> directory open misses the file too, because they share the readdir cache.
+> Overlayfs looks up character devices to see if they're whiteouts, and som=
+e
+> other entries to get their inode number.  On NFS for example that returns
+> -ERESTARTSYS if the process gets killed.  ovl_check_whiteouts() only pass=
+es
+> on -EINTR, and after any other error it takes the whiteout for a file.
+> ovl_cache_update() hides the entry for good, whatever the error is.
 >
-> Fix by only hiding the entry if the lookup says that it isn't there, or i=
-f
-> getdents() would refuse its name anyway, like one with a slash.  The call
-> that gets the error still fails if it has no other entries yet, but the
-> next one lists the name.  The inode number is the one from the layer then=
-,
-> which can differ from st_ino.
+> Fix by returning the error and leaving the entry alone if the lookup got
+> interrupted.  That's -EINTR, -ERESTARTSYS and -ENOMEM, and everything but
+> -ENOENT if the process got killed, because a layer can turn that into
+> another error.  The next call looks the name up again.
 >
-> Deleted files are still hidden, because their lookup doesn't fail, it jus=
-t
-> finds nothing.  But if the lookup does fail, even with -ESTALE, a deleted
-> file can be listed now, and opening it fails.  That's still better than
-> leaving out files that are there.
+> rmdir() and rename() read the directory the same way.  They took the
+> whiteout for a file and failed with -ENOTEMPTY, and now they fail with th=
+e
+> real error.
 >
-> Each entry is only looked up once now, and not again for each reader in a
-> directory with xattr whiteouts.  So a file that gets deleted there is sti=
-ll
-> listed for those who are already reading the directory, like in any other
-> merged directory.
->
-> This needs "ovl: don't check permission for readdir's own lookup" and "ov=
-l:
-> don't cache an interrupted readdir lookup".  Without those a lookup can
-> also fail although nothing is wrong with the file, and a listing could th=
-en
-> show a deleted file or a wrong inode number.
->
+> Fixes: e9be9d5e76e3 ("overlay filesystem")
 > Fixes: 9011c2791e63 ("ovl: skip stale entries in merge dir cache iteratio=
 n")
 > Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
 
 Thanks for the patch!
 
-I staged it with some fixes (see below)
+staged it with one more fix (see below)
 
-> ---
->  fs/overlayfs/readdir.c | 16 +++++++++++-----
->  1 file changed, 11 insertions(+), 5 deletions(-)
+>  fs/overlayfs/readdir.c | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
 >
 > diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
-> index 8f68a6d28f9d7..b0925c2e3d25b 100644
+> index f7ad63c92582f..8f68a6d28f9d7 100644
 > --- a/fs/overlayfs/readdir.c
 > +++ b/fs/overlayfs/readdir.c
-> @@ -29,6 +29,7 @@ struct ovl_cache_entry {
->         bool is_upper;
->         bool is_whiteout;
->         bool check_xwhiteout;
-> +       bool looked_up;
->         const char *c_name;
->         int c_len;
->         char name[];
-> @@ -200,6 +201,7 @@ static struct ovl_cache_entry *ovl_cache_entry_new(st=
-ruct ovl_readdir_data *rdd,
->         p->is_whiteout =3D false;
->         /* Defer check for overlay.whiteout to ovl_iterate() */
->         p->check_xwhiteout =3D rdd->in_xwhiteouts_dir && d_type =3D=3D DT=
-_REG;
-> +       p->looked_up =3D false;
+> @@ -15,6 +15,7 @@
+>  #include <linux/cred.h>
+>  #include <linux/ratelimit.h>
+>  #include <linux/overflow.h>
+> +#include <linux/sched/signal.h>
+>  #include "overlayfs.h"
 >
->         if (c_name && c_name !=3D name) {
->                 p->c_name =3D c_name;
-> @@ -611,11 +613,15 @@ static int ovl_cache_update(const struct path *path=
-, struct ovl_cache_entry *p,
+>  struct ovl_cache_entry {
+> @@ -350,6 +351,15 @@ static bool ovl_fill_merge(struct dir_context *ctx, =
+const char *name,
+>         return ret >=3D 0;
+>  }
+>
+> +/* True if a signal or a lack of memory may have caused @err */
+> +static bool ovl_lookup_cut_short(int err)
+> +{
+> +       /* A layer can report a kill as another error */
+> +       if (err && err !=3D -ENOENT && fatal_signal_pending(current))
+> +               return true;
+> +       return err =3D=3D -EINTR || err =3D=3D -ERESTARTSYS || err =3D=3D=
+ -ENOMEM;
+> +}
+> +
+>  static int ovl_check_whiteouts(const struct path *path, struct ovl_readd=
+ir_data *rdd)
+>  {
+>         struct dentry *dentry, *dir =3D path->dentry;
+> @@ -364,8 +374,8 @@ static int ovl_check_whiteouts(const struct path *pat=
+h, struct ovl_readdir_data
+>                 if (!IS_ERR(dentry)) {
+>                         p->is_whiteout =3D ovl_is_whiteout(dentry);
+>                         dput(dentry);
+> -               } else if (PTR_ERR(dentry) =3D=3D -EINTR) {
+> -                       return -EINTR;
+> +               } else if (ovl_lookup_cut_short(PTR_ERR(dentry))) {
+> +                       return PTR_ERR(dentry);
+>                 }
+>         }
+>
+> @@ -599,6 +609,8 @@ static int ovl_cache_update(const struct path *path, =
+struct ovl_cache_entry *p,
+>         }
+>         /* This checks also for xwhiteouts */
 >         this =3D lookup_noperm(&QSTR_LEN(p->name, p->len), dir);
->         if (IS_ERR(this) && ovl_lookup_cut_short(PTR_ERR(this)))
->                 return PTR_ERR(this);
-> +       /* Look up only once, so that a lasting error can't stall a listi=
-ng */
-> +       p->looked_up =3D true;
-
-I moved this the out: label, so that we can abort the lookup also in
-vfs_getattr() failure below.\ and to silence sashiko:
-https://sashiko.dev/#/bug/linux-ecdd4998-66e8-4251-bf3d-40adf2e2cb8c
-
-
+> +       if (IS_ERR(this) && ovl_lookup_cut_short(PTR_ERR(this)))
+> +               return PTR_ERR(this);
 >         if (IS_ERR_OR_NULL(this) || !this->d_inode) {
-> -               /* Mark a stale entry */
-> -               p->is_whiteout =3D true;
-> -               if (IS_ERR(this)) {
-> -                       err =3D PTR_ERR(this);
-> +               err =3D PTR_ERR_OR_ZERO(this);
-> +               /* Hide a name only if absent or getdents() would reject =
-it */
-> +               if (!err || err =3D=3D -ENOENT || !p->len ||
-> +                   p->len >=3D PATH_MAX || memchr(p->name, '/', p->len))
+>                 /* Mark a stale entry */
+>                 p->is_whiteout =3D true;
+>
 
-1. I hate this open coding
-2. I hate papering over buggy fs unless its critical
-3. ovl readdir result in EIO just like it does on the real fs
-is the desired result, so I consider it a good change of behavior
-https://sashiko.dev/#/bug/linux-86e1724c-c565-4285-96fd-da18d608b2d8
+This was prompted by sashiko and low hanging so I added another hunk
+to your patch to cover also vfs_getattr failure:
+https://sashiko.dev/#/bug/linux-ab20983f-de0b-4b55-925d-9c779bf97cf7
 
-This becomes:
+@@ -621,6 +633,10 @@ static int ovl_cache_update(const struct path
+*path, struct ovl_cache_entry *p,
 
-+               /* Hide a name only if absent */
-+               if (!err || err =3D=3D -ENOENT)
+                statpath.dentry =3D this;
+                err =3D vfs_getattr(&statpath, &stat, STATX_INO, 0);
++               if (ovl_lookup_cut_short(err)) {
++                       dput(this);
++                       return err;
++               }
+                if (err)
+                        goto fail;
 
-and the commit message adapted to match.
+This required moving the looked_up =3D true; in patch 5.
 
 Thanks,
 Amir.
