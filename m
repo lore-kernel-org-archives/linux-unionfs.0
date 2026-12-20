@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797724582;
-	b=y9mBvlPqoRK/mQ9cR4ghc11pFbaB1du/4t479xLI6KiE7XDuCIOdwlS+Pci6i4o8gGus
-	 7qNAVjmfHVtngXLWxl+Ajz71LlbCNmgm5l1vyFLPm1SPTvYss69KnzJe9X/V+5FBzbuCg
-	 I5MOUqXPpNeZI/sZ5VaxU32NcEclw1eHoVWiW0CZIv5l0G5S1XaR4AtHYYPOCSNJEzLPF
-	 mmABiMO7M41PkXbMFHNBpLxXKh8Mef6oNqfvegJxAz7QnXuAAztUFCmV2Oa5ZIg7nYDTg
-	 pSKS4ssAOF1yMWktnH5uI9WvnK/0BMXUWb9syxgDw/eFYrHGlaOL4kOLBvutiD8Q7MA==
+	t=1797725177;
+	b=g/y8djJ0QxcrXnPBZe2obsoH/1eTHjlq1iB9lwPZUnH1CmCskQkb9WX68TC7PwXDptVk
+	 /dfHw8spPtq6pakHzyIdvUUMxDT2ZQcg5ygKT4jU3z+vb3vlLHD1AckeExlhFyzKliIcI
+	 vYRwFmGXJtaEvaYVksiw0rnvQcDEzJfHue0vt3bg421LA6fXWvFjlDlfuIxj2OuMBeNpK
+	 X0scbMUERgeAUvlTHZ8j5wS+tDnOEs7SX9qy2CTktVdkg3NqQJEnsDnd94qciMnOrY/t2
+	 OzAqKLQiAYAraMRvjhK32NNMwaYm/4SFWwD2Etvv+14skJ28A8Abvda9UiRvV3vy6hw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797725177;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
-	b=WW5mdjVs9AJ5EMe4ENu79fU8dxGX5gltJ0UsEp7rBILYNGQGzDErVpBE+dALwRcTb4xx
-	 yT3HeH67n7X/wA6fSBIP2xVXnr9nTnhJm/sBlpOFK4G7b6JXYW0yD17oCZtC4uAuZH5Gw
-	 gPv/fizoSKv2lHoQn/uG9DfvSl4FAMf5FdpbBeILuDioqj+JWL86DSQ5CvpmYXYwwAH1B
-	 5KWm6YuMjfNpMKj6jNGY+t4b09G4n57cB7tU0CKaDteRE9sJtRteBMgtpSZbV15WY6u4M
-	 3DXiVk/9nKV3zxeYuutE73ZALNa1ykY1S9fofjdbA88O8t9xR54PZHl6gGZjOBl+x4A==
+	bh=8NNMarfatt1mRPTblEKvI8LIgnlVlDsscRS4yRu4z20=;
+	b=LvRXLm3xgN2HwMbFfyFu4ypMpXIiJg51/1Pb75rQaf45lXm6r0IHxGbkndWhNfSDJj5P
+	 mvlP73Zdt/LrT28TRa43hX4PuYCy9U7rwOEPyY9hkMY1RiIqU8JohyskyyDRWjeuyM25Y
+	 cx7u9+oeIL+yejhI1iMzpMtymoza5SXkPD6MpRGFA79iMQA5evd0a3f+Et3oGSBnGUYXR
+	 R+g7KhFMdToHKx+d2VWTU+jp96mjDfQDkAAuI54v8aK+qbi/vvahtYdQFNCH5ho4UvuUA
+	 2pePH/Zh0Zdp55ILADEiF03ntImnF+dEbZAbOFI1lKmVyX7d2mjzsmjBxJQgnwr5h+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0g8mWG3z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T9FP/QiJ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7726F606A32F
-	for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 23:56:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7726F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7AB606A333
+	for <linux-unionfs@vger.kernel.org>; Sun, 20 Dec 2026 00:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7AB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0g8mWG3z
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so2715558a12.1
-        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 15:56:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797724580; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9FP/QiJ
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3980698a12.1
+        for <linux-unionfs@vger.kernel.org>; Sat, 19 Dec 2026 16:06:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797725175; cv=none;
         d=google.com; s=arc-20260327;
-        b=Mr7kaZK+iHkXi+wvp/f+uNSKtV8EMG9NE8t9ilKUZ4tvLOIsq2W0fQgbIw/mehI98B
-         TwuuefFviEdaKs+8dyXpk21g8zX08zpVD58bnBPHggVppyFCa1hUAz9GB/ZNv6YVOfPs
-         bGzVae0XgrkTsCMF8nQpY6NAmUQbqchCJNmjfkNXsTbSxay6OoODW9fzhBlCX2Q74zeo
-         lIeKnSS3mO8lSFAhRsmxd5m9qYwiHMyd0fpRO0N0FCfhKWtScUge0BM5CFi0FVr8CPsU
-         Qkg/oOYAxMxRwaOjsohYt00jd0ql8QCLYqvVncrgrP1YuCDzloeMU1uYEJffUYiGQ4tE
-         gJ/w==
+        b=hCc0eLIPwQUOWRbyFLWmuj0qEpKc1rOIrfbJofqnWbImOruwGuOsFj9Azqz4+UI5X9
+         AcDutYNM7Sy2775sr9v8NEaEovJn8SCY8yV435tIuh3LnTnflqHz6rVdtu6TkZl8+mwr
+         XTUm8CispH4iarD/yHu8JgPCzk1jIicWk/vV2Bs/HhOtdldjV5TCMD02hFm4Cxc24bEl
+         xPftRetC/0S+gzgBp/sxVxSLKJ/vehkDFKyEcKuZC2IV7eR1Y7YQiHDSRE5+erA8Fa78
+         zUuS7pFZEXCwdm0WIO3w83VGd587IkvUpwUNoYYn8shnTY/XeLc1lsmFmlaa5+N1SUui
+         UyzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
-        fh=5034axnFTQsRslWt1s6qQTGUrargs9mJ9yMvF2FKG3s=;
-        b=BA+Bqw3seo0nsQa1EmPLEKDa11xqMporJyW9z+xSqGQZSQCbFgSfsm40PAcaf/2s62
-         bRhh4mYa33eT9Fj6jD9Y/6+2FPh3XnCvODbLHdN1thgij80zqxTTomrud6ib6MfOk/q3
-         lsRp64Jdd/QUu+Ntr291WQuIYKw3jHFgXw6J6CPDzJtjtvVeeEgmvcfR1IM0Z+4E/7Yy
-         JIA8o/ULNwhCIFJtFVWmXBcNw6yrRGqElHHCJeUJT2dh+0r2VXyj91NWQLXAjg4RdGUs
-         y1MsyhSSDLLcGZr3X4memL//coysnhmijYj6UG1kqn2pmxnVnjg++p5Qv0vxDeiSoNYz
-         gkAg==;
+        bh=8NNMarfatt1mRPTblEKvI8LIgnlVlDsscRS4yRu4z20=;
+        fh=k05182PpdMtwumldkhWB/JxDg+0COUj28cs/ArAMd8w=;
+        b=evLX7lnpE0iQebJcGldXHnMeiNmMl6H8vjxtgqNqT0VWPmIgCEXnMUBlna0I0bVHc6
+         Sh9YAudi65pQxnb0W+0H2uoJHWjUi4y3r7qSS867JFG7Ylb6nfdBv44K5/df+i5GhAZL
+         +CsgMEpJMQQzpwD7YfnGvcI4pzIectT9opMOXvaNdTC24WDikcq1YTL9LIB2RsY0WL4p
+         cdeYSajxEL69cya4BsqLm9AokRENXINm9uECbhcWpOK6nu5JJIPs0mINmcPsnfIhLb/g
+         oJT+sQpFYDoX8qEpq9hLgrIC1LgKiuMzQ/VxmX3OBX00W3xuBejt613A+8ack2LDTJNM
+         ZSvA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797724580; x=1798329380; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797725175; x=1798329975; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
-        b=0g8mWG3zSYvDzMqfYiB8Y7AMb8P3+nnZRF+jF2TIRRzcKy9HimdN3anHDqCZJCY4Ip
-         qCPA4AsKogyaoXHX83UTu5mbX/VJbU2yOp1cToAykJ6dlSINS/6YwSvsgXzBZi3YNDz9
-         iGg/qZFBbGFwcctJcTgYrHZitqa9ngCfKUXAath7CvZTv0DiKZKFetHtrsMXsSspqaqY
-         3bzi6m28D+DWwYRnHPrjFgD2b8VPZ8Bi7ZaPVjQfbX6CrzqzBtNykbM2b7Re1K9Tl87i
-         V54YQy+nrTfuzJIkOgTXac5ovYVQfWlv1Jz93RRWOlcUkgwEzt0DR/IHwlsp7O3b8CJd
-         ECQA==
+        bh=8NNMarfatt1mRPTblEKvI8LIgnlVlDsscRS4yRu4z20=;
+        b=T9FP/QiJFvtetnRkxUSB4DkDiD+AsBVTECFoK+scAymLSVxoPPMDm5oQXY2M2GKdmp
+         CEYYuBaKAFHlQAERT4oApYGR+fP6If2nvyaAUBTLEorjiHmC3zm3MBHnL0XxaXaeQArW
+         D7n259E22YSM3mlDNhP7lsdlo1cTVs6MfhDL5r2lTCSOR0pjN7ebfMT3EZA8V1FTAEIT
+         5dcI0R2W6iYUzIqZ3Bx5CBx9S/T9viAlTt7krgG7p8mCfVisyZ87FFuilasDxD/HzcpG
+         azM/+R2ucAiujFeH14+tsAP9fSMbQvdt8RQcWxbJS3W9E9tc8XHx9DxE8DzcnZsrDtE2
+         rFRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797724580; x=1798329380;
+        d=1e100.net; s=20260707; t=1797725175; x=1798329975;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
-        b=xwb+sn2bVeqgy8w3y3AEBZm1bOALT+tOj29BjJ7kN9le+15O6Y4h0rMiAIpQM7VJVw
-         +/eOfNcE54OKoBcUJQ8sGlBhiJ7nkF0EvqZ4s84CO9XADFiLCZ3Pt9EHt82EZElUaZLP
-         qUygxle3ll96lJ+CyJ7gJIC4QK6fM0Aee0fu3e8sd0OpLXmJSv2lMKUMB23L1OprANyZ
-         KgKyBa43uVNDqI1CL+XslC6AxPqmXip4vggljznm2KYUUywEL+6yRo3E0LCiaE5nMOng
-         tMmvlCH9y77wEiUCuuBocmTrlNu/TBxaJhHNpvw7zX4Gkyh5EfbyD1I62BmVfPnwgdM/
-         xfbA==
-X-Forwarded-Encrypted: i=1; AL+hErGaF0+KcwzvscnsFpVtuALXEjC3Ay7mZapBC1DRd4+wO0Xr10z9ILoT5Lc/adaj3bCjl1EHapQadR1EFHNI@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1977EKuRi1Ypjtxby+du7uJ4unIlDuhiORQmngvf997SfUy0b
-	AygsxLe6r1N9uCDllnuHK5BjM5E7/mMZW4AaWCp9cs91/VfUecahGgEI3XEG6n7Yv02JJAkBCJD
-	NuaUW3GEwXIItUy7vd51PLHKRlSQzFGk=
-X-Gm-Gg: AZFdTZeWFbyXQNDP7gRVSJ+CfIh1mICb/MkEzP/+dXUMi1feZyEofSxIunlhKunHkOf
-	aCdaDnFS1Y49O+T+KlruScPQIpkhtiEEI21BqZevcuWgiY/TDt2P+Y5ECIuyuessayUbtvSRLbP
-	J/xDwm1ur2P102pa+V6YRmYa94ZZAAl8nCaj7JHZoSfzwvNLLMCjunOFXExtSikT5ed4P5J2ZJm
-	NzUUTeIvp9msm68RAi1dPnq1edK6gDBivyBwNG7HK96HR7PnLTbb239+vRzVsF14bQhlolLXEpH
-	EMNloHMjSkOMZMzwkPqHjuQvs5M3IXzlbla5uUUpMT6PxCnRLemBayqvapKn1WZK/5REhXIrtHi
-	hhrwuVIEJqpOSZXAVtil6+50sdsrn91kgoo1L94WeLFSCcjbVhSzfEL1q7rx0JPo75CeUPT7/t8
-	2sFwSOKFEO3QanKN0=
-X-Received: by 2002:a05:6402:1cc3:b0:6b7:8b02:726e with SMTP id
- 4fb4d7f45d1cf-6cdb7fbbdaemr2050655a12.18.1797724579372; Sat, 19 Dec 2026
- 15:56:19 -0800 (PST)
+        bh=8NNMarfatt1mRPTblEKvI8LIgnlVlDsscRS4yRu4z20=;
+        b=fH/jTjHQESk5fcUW54NZClkRMC6zxiedB3L42cSVE+ua+mRruixC8ICQQyQmoMisL4
+         4y+PRKomqjMPVnZGzMVmNzdUD4RqfYSOMLbgSHhZXnl/Hm6v2JFXI/xdLxlvq2upl4Jd
+         /+hNPzH5XiQVi4Awo1IyKDToyF5CcEX8KPZeDL3uf7sOkCXkOCFBhR/cyo0qFHRlXb5M
+         os5Nl8hv3cWM7OLBhPMC1wAnwsZc3V3DtxtTXP9gwatSF63oi8T4gRm07cf5mheEbeRI
+         iM090T8LvEV/ZaXZLifzSTCQv3GbMLWQmChZe2I9PKPO8lOj3LWXm7geTS2GCHL/pjed
+         HSIA==
+X-Forwarded-Encrypted: i=1; AL+hErG2lXOUwvcj1QREEBjbrfH0PI1JVV4b8kiHZWeQfa5g+JmMu7ZXtgIesfKjLQq7mYtUgS7Uu3O1ROxPUOUd@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNgtv1o0SunTsCH70djgtse2AA/fcL4c8IPHDzcWRk5Ubyo2dO
+	+3XljFJAjxHYIy16m2XAwQFugKglFl0A5KteAilBWhtD/AS+9YOl/mMiy3L5u77fCxhZx7D7MdQ
+	dAf49guhMQG1FsR93dDLs6t5Q7fM/rb6bbGk0IllsUQ==
+X-Gm-Gg: AZFdTZfAX+3FUPibQqIR69V4CG05RoL3OIC6Zm5dFE3nToqaHWEHn1Pdr5NllJxrAj6
+	ZcXBVGUKGRiI1wJej97A9yoDFHIonEo9wG82vytmcxvdpx7s7VBuTI9SvzXoRwAVfJlUvGqhVjH
+	HDQugBI9ecjEjKTxNsjpkIajiYdJ4dLFPubFAp733IQvGV6QNhHxt5an7iFtb3BXsGkVU6jhOB7
+	HKx1R+Ny3+7LqFY229CvmW5q2lKRCCurxAtaP2qfAtLk5AP32uQpTZ+wOdU5z0FvavwWyxkNS6K
+	XLYc42jDutLdu5JlYx+3acq+20v0QzbigsxQuhrW4xu0O5pTLmmAFgOIkyWkH8gRYV4SVmXHj+H
+	+LRLFuk3c6SQIGaDryAPR95K0SXQi0X0VAY9rs+SZnk6sXc7gpKOdI5FMmTVWlhtIIf5nMs4Fq4
+	5uhd0HvQ7vtt1vJcY=
+X-Received: by 2002:a05:6402:1d48:b0:6c8:726:c3bb with SMTP id
+ 4fb4d7f45d1cf-6ce6504cf61mr1296981a12.27.1797725175041; Sat, 19 Dec 2026
+ 16:06:15 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -105,13 +105,13 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-7-38df60ef4bec@bacik.io>
-In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-7-38df60ef4bec@bacik.io>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-8-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-8-38df60ef4bec@bacik.io>
 From: Amir Goldstein <amir73il@gmail.com>
-Date: Sun, 20 Dec 2026 00:56:08 +0100
-X-Gm-Features: Aa3M54puw5qMdaNmCz-4NWudtE2akD6cwNJoePzcoMzQM2ztgT0lYkI_Nirbi7g
-Message-ID: <CAOQ4uxjFWZCebGE=RajDQpFviTzVbd3TbBXuibo6uhq_ofxUYg@mail.gmail.com>
-Subject: Re: [PATCH v8 7/9] ovl: track an inode when it is modified
+Date: Sun, 20 Dec 2026 01:06:03 +0100
+X-Gm-Features: Aa3M54p9cplfmtEvJ2yf8pUa4fO_CgxaICos1hAtC1lBojmjF5-kxtl5lNQnKRs
+Message-ID: <CAOQ4uxgyOk6ZR+nn-4rByWCwhed-R22r7nFBERJRfzjBS0v8uA@mail.gmail.com>
+Subject: Re: [PATCH v8 8/9] ovl: implement containerized syncfs for overlayfs
 To: Josef Bacik <josef@bacik.io>
 Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
 	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
@@ -124,397 +124,491 @@ Content-Transfer-Encoding: quoted-printable
 
 On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
 >
-> A sync that writes only the tracked inodes misses any modification that
-> leaves its inode off the list.
+> From: Chengguang Xu <charliecgxu@tencent.com>
 >
-> Track the inode in ovl_copyattr(), where most modifications end.  Also
-> track it in ovl_drop_write() and ovl_rename_end(), which cover a new inod=
+> Now overlayfs can only sync own dirty inodes during syncfs,
+> so remove unnecessary sync_filesystem() on upper file system.
+>
+> With many containers on one upper filesystem, stopping one of them stalls
+> until the dirty data of all the others is written.
+>
+> With fsync=3Drelaxed, which the default selects on most filesystems, take=
+ the
+> steps of sync_filesystem() for the tracked inodes only.  Do that for
+> syncfs(), unmount and a read-only remount, and move the code to sync.c.
+>
+> In an emulated guest whose disk is throttled to 100 MB/s after a short
+> burst, unmounting an overlay with 4 MB of dirty data next to 192 MB of
+> other dirty data takes:
+>
+>               before     after
+>     ext4     1896 ms     28 ms
+>     xfs      1881 ms     28 ms
+>     btrfs    2957 ms     99 ms
+>
+> The writes of the overlay still queue behind I/O that is already submitte=
+d,
+> and a sync spends 31 to 55 ms on 10000 tracked inodes that are clean.
+>
+> A sync now also returns the error of earlier writeback of a tracked inode=
+,
+> unless the upper filesystem is frozen or read-only.  A read-only remount
+> fails if it is the first sync to see such an error.
+>
+> Upper inodes that have no overlay inode, like whiteouts, are not tracked.
+> They rely on sync_fs_and_bdev(), which covers them on ext4, xfs and btrfs=
+.
+> A sync can also miss pages that a direct read into a shared mapping dirti=
+es
+> after the last munmap() and close().
+>
+> Signed-off-by: Chengguang Xu <charliecgxu@tencent.com>
+> [josef: everything after the first paragraph]
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+
+I am going to need Jan or someone with more writeback background
+to review this one.
+
+I can offer one nit below.
+
+> ---
+>  Documentation/filesystems/overlayfs.rst |  10 +-
+>  fs/overlayfs/overlayfs.h                |   2 +
+>  fs/overlayfs/ovl_entry.h                |   3 +
+>  fs/overlayfs/params.c                   |  14 +-
+>  fs/overlayfs/super.c                    |  39 -----
+>  fs/overlayfs/sync.c                     | 216 ++++++++++++++++++++++++
+>  6 files changed, 233 insertions(+), 51 deletions(-)
+>
+> diff --git a/Documentation/filesystems/overlayfs.rst b/Documentation/file=
+systems/overlayfs.rst
+> index 61d6180c9e3d2..1917d47b1c4f1 100644
+> --- a/Documentation/filesystems/overlayfs.rst
+> +++ b/Documentation/filesystems/overlayfs.rst
+> @@ -840,7 +840,15 @@ Traditionally, syncfs(2) and unmount of an overlay s=
+ync the entire upper
+>  filesystem, including the dirty data of other overlays that share it.
+>  Overlayfs can be told to only write back the files that were modified
+>  through the overlay, and then ask the upper filesystem to commit its
+> -metadata.
+> +metadata and write its block device.
+> +
+> +In that mode syncfs(2) also returns the error of writeback of such a fil=
 e
-> or link and an operation that fails halfway.  These need their own call:
+> +that has failed earlier, like fsync(2) on the file does.  As after fsync=
+(2),
+> +a file that is opened on the upper filesystem later does not get that er=
+ror
+> +any more.  A read-only remount of the overlay fails with such an error o=
+nce.
+> +While the upper filesystem is frozen or read-only, a sync of the overlay=
+ does
+> +nothing, so the error is only returned once that filesystem is writable =
+again.
+> +If an error has made it read-only, syncfs(2) fails with EROFS.
 >
->  - copy up, for the inode and for its parent
->  - atime updates
->  - shared writable mappings
->  - the xattrs that mount sets on the root
->  - the "origin" xattr that lookup sets on a merge directory
->  - a parent that is modified by an operation that then fails
->  - a truncate, before it dirties a page whose writeback may fail
+>  On traditional local filesystems with a single journal (e.g. ext4, xfs),
+>  fsync on a file also persists the parent directory changes, because they
+> diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+> index 818d085f35a25..37a810478327b 100644
+> --- a/fs/overlayfs/overlayfs.h
+> +++ b/fs/overlayfs/overlayfs.h
+> @@ -914,6 +914,8 @@ void ovl_untrack_unlinked(struct inode *inode);
+>  void ovl_drop_tracked(struct ovl_fs *ofs);
+>  long ovl_nr_cached_objects(struct super_block *sb, struct shrink_control=
+ *sc);
+>  long ovl_free_cached_objects(struct super_block *sb, struct shrink_contr=
+ol *sc);
+> +int ovl_sync_upper(struct super_block *sb);
+> +int ovl_sync_fs(struct super_block *sb, int wait);
+>
+>  /* vfs fileattr flags read from overlay.protattr xattr to ovl inode */
+>  #define OVL_PROT_I_FLAGS_MASK  (S_APPEND | S_IMMUTABLE)
+> diff --git a/fs/overlayfs/ovl_entry.h b/fs/overlayfs/ovl_entry.h
+> index 0446c1afc4410..3d150c846aff3 100644
+> --- a/fs/overlayfs/ovl_entry.h
+> +++ b/fs/overlayfs/ovl_entry.h
+> @@ -97,6 +97,9 @@ struct ovl_fs {
+>         /* The inodes that syncfs() and unmount have to write, see sync.c=
+ */
+>         spinlock_t track_lock;
+>         struct list_head tracked;
+> +       /* The part of that list that the running sync has taken */
+> +       struct list_head sync_todo;
+> +       struct list_head sync_done;
+>         atomic_long_t nr_tracked;
+>         /* Drops clean inodes from the list when memory is needed */
+>         struct work_struct release_work;
+> diff --git a/fs/overlayfs/params.c b/fs/overlayfs/params.c
+> index 9133a2ea1c53c..724a25bfe9789 100644
+> --- a/fs/overlayfs/params.c
+> +++ b/fs/overlayfs/params.c
+> @@ -789,22 +789,14 @@ static int ovl_reconfigure(struct fs_context *fc)
+>  {
+>         struct super_block *sb =3D fc->root->d_sb;
+>         struct ovl_fs *ofs =3D OVL_FS(sb);
+> -       struct super_block *upper_sb;
+> -       int ret =3D 0;
+>
+>         if (!(fc->sb_flags & SB_RDONLY) && ovl_force_readonly(ofs))
+>                 return -EROFS;
+>
+> -       if (fc->sb_flags & SB_RDONLY && !sb_rdonly(sb)) {
+> -               upper_sb =3D ovl_upper_mnt(ofs)->mnt_sb;
+> -               if (ovl_should_sync(ofs)) {
+> -                       down_read(&upper_sb->s_umount);
+> -                       ret =3D sync_filesystem(upper_sb);
+> -                       up_read(&upper_sb->s_umount);
+> -               }
+> -       }
+> +       if (fc->sb_flags & SB_RDONLY && !sb_rdonly(sb) && ovl_should_sync=
+(ofs))
+> +               return ovl_sync_upper(sb);
+>
+> -       return ret;
+> +       return 0;
+>  }
+>
+>  static const struct fs_context_operations ovl_context_ops =3D {
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index 7921c2510bc28..b0a508d812b56 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -267,45 +267,6 @@ static void ovl_put_super(struct super_block *sb)
+>         }
+>  }
+>
+> -/* Sync real dirty inodes in upper filesystem (if it exists) */
+> -static int ovl_sync_fs(struct super_block *sb, int wait)
+> -{
+> -       struct ovl_fs *ofs =3D OVL_FS(sb);
+> -       struct super_block *upper_sb;
+> -       int ret;
+> -
+> -       ret =3D ovl_sync_status(ofs);
+> -
+> -       if (ret < 0)
+> -               return -EIO;
+> -
+> -       if (!ret)
+> -               return ret;
+> -
+> -       /*
+> -        * Not called for sync(2) call or an emergency sync (SB_I_SKIP_SY=
+NC).
+> -        * All the super blocks will be iterated, including upper_sb.
+> -        *
+> -        * If this is a syncfs(2) call, then we do need to call
+> -        * sync_filesystem() on upper_sb, but enough if we do it when bei=
+ng
+> -        * called with wait =3D=3D 1.
+> -        */
+> -       if (!wait)
+> -               return 0;
+> -
+> -       upper_sb =3D ovl_upper_mnt(ofs)->mnt_sb;
+> -
+> -       down_read(&upper_sb->s_umount);
+> -       ret =3D sync_filesystem(upper_sb);
+> -       up_read(&upper_sb->s_umount);
+> -
+> -       /* syncfs(2) only checks the superblock of the overlay for this *=
+/
+> -       if (!ret && sb_emergency_ro(upper_sb))
+> -               ret =3D -EROFS;
+> -
+> -       return ret;
+> -}
+> -
+>  /**
+>   * ovl_statfs
+>   * @dentry: The dentry to query
+> diff --git a/fs/overlayfs/sync.c b/fs/overlayfs/sync.c
+> index 8d5c25e4c754f..d204daabc1c72 100644
+> --- a/fs/overlayfs/sync.c
+> +++ b/fs/overlayfs/sync.c
+> @@ -14,8 +14,12 @@
+>   *
+>   * OVL_TRACKED says that an inode is on the list.  It changes under i_lo=
+ck.
+>   * ofs->track_lock protects the list and nests inside i_lock.
+> + *
+> + * A sync walks the inodes by moving them from ofs->sync_todo to ofs->sy=
+nc_done.
+> + * Those count as part of the list, and are empty when no sync is runnin=
+g.
+>   */
+>
+> +#include <linux/blkdev.h>
+>  #include <linux/fs.h>
+>  #include <linux/list.h>
+>  #include <linux/mount.h>
+> @@ -247,6 +251,9 @@ static void ovl_release_work(struct work_struct *work=
+)
+>
+>         nr =3D min(nr, atomic_long_read(&ofs->nr_tracked));
+>         ovl_release_list(ofs, &ofs->tracked, nr);
+> +       /* Reclaim cannot wait until a slow sync gets to the clean inodes=
+ */
+> +       ovl_release_list(ofs, &ofs->sync_todo, nr);
+> +       ovl_release_list(ofs, &ofs->sync_done, nr);
+>  }
+>
+>  long ovl_nr_cached_objects(struct super_block *sb, struct shrink_control=
+ *sc)
+> @@ -278,6 +285,8 @@ void ovl_track_init(struct ovl_fs *ofs)
+>  {
+>         spin_lock_init(&ofs->track_lock);
+>         INIT_LIST_HEAD(&ofs->tracked);
+> +       INIT_LIST_HEAD(&ofs->sync_todo);
+> +       INIT_LIST_HEAD(&ofs->sync_done);
+>         INIT_WORK(&ofs->release_work, ovl_release_work);
+>  }
+>
+> @@ -303,3 +312,210 @@ void ovl_drop_tracked(struct ovl_fs *ofs)
+>                 cond_resched();
+>         }
+>  }
+> +
+> +/* Start to write the data of the upper inode */
+> +static int ovl_start_inode(struct inode *inode)
+> +{
+> +       return filemap_fdatawrite(ovl_inode_upper(inode)->i_mapping);
+> +}
+> +
+> +/* Write the upper inode and the data that is dirty by now, without wait=
+ing */
+> +static int ovl_write_inode(struct inode *inode)
+> +{
+> +       return writeback_inode(ovl_inode_upper(inode));
+> +}
+> +
+> +/*
+> + * Wait for the data of the upper inode, whoever has started to write it=
+.
+> + * @inode comes off the list first, so a later modification tracks it ag=
+ain.
+> + * The caller holds its own reference to @inode.
+> + *
+> + * Writeback of the upper inode that has failed since @inode was tracked=
+,
+> + * whoever has done it, shows in the wb_err of the mapping.  Unlike AS_E=
+IO, that
+> + * is not cleared when somebody else checks it.
+> + *
+> + * btrfs records an error after it has ended writeback.  If that is too =
+late for
+> + * the look here, the error is reported once the inode is modified again=
+.
+> + */
+> +static int ovl_wait_inode(struct inode *inode)
+> +{
+> +       struct inode *upper =3D ovl_inode_upper(inode);
+> +       struct ovl_inode *oi =3D OVL_I(inode);
+> +       errseq_t since;
+> +       bool tracked;
+> +       int err;
+> +
+> +       spin_lock(&inode->i_lock);
+> +       /* A copy, because tracking @inode again takes a new sample */
+> +       since =3D oi->wb_err;
+> +       tracked =3D ovl_untrack_locked(inode);
+> +       spin_unlock(&inode->i_lock);
+> +
+> +       /* It was just unlinked, or the work item has seen it clean */
+> +       if (!tracked)
+> +               return 0;
+> +
+> +       filemap_fdatawait_keep_errors(upper->i_mapping);
+> +
+> +       spin_lock(&inode->i_lock);
+> +       err =3D errseq_check_and_advance(&upper->i_mapping->wb_err, &sinc=
+e);
+> +       oi->wb_err =3D since;
+> +       /*
+> +        * An unlink could not untrack @inode while it was off the list, =
+so
+> +        * this relies on ovl_track_locked() to check the link count agai=
+n.
+> +        */
+> +       if (!ovl_upper_clean(inode))
+> +               ovl_track_locked(inode);
+> +       spin_unlock(&inode->i_lock);
+> +       iput(inode);
+> +
+> +       return err;
+> +}
+> +
+> +/*
+> + * Move each inode that is on @list now to ofs->sync_done, and call @fn =
+for it.
+> + * An unlink or the work item can untrack an inode at any time.
+> + *
+> + * An error goes to s_wb_err before the caller drops s_sync_lock, so a s=
+yncfs()
+> + * that has waited for its turn reports it as well.
+> + */
+> +static int ovl_walk_tracked(struct super_block *sb, struct list_head *li=
+st,
+> +                           int (*fn)(struct inode *))
+> +{
+> +       struct ovl_fs *ofs =3D OVL_FS(sb);
+> +       struct list_head *todo =3D &ofs->sync_todo;
+> +       struct blk_plug plug;
+> +       struct inode *inode;
+> +       int err, ret =3D 0;
+> +
+> +       spin_lock(&ofs->track_lock);
+> +       list_splice_init(list, todo);
+> +       spin_unlock(&ofs->track_lock);
+> +
+> +       /* Let the writes of small files merge, like the flusher does */
+> +       blk_start_plug(&plug);
+> +       while ((inode =3D ovl_next_tracked(ofs, todo, &ofs->sync_done))) =
+{
+> +               err =3D fn(inode);
+> +               if (err)
+> +                       errseq_set(&sb->s_wb_err, err);
+> +               ret =3D ret ?: err;
+> +               iput(inode);
+> +               if (need_resched()) {
+> +                       /* cond_resched() does not unplug */
+> +                       blk_finish_plug(&plug);
+> +                       cond_resched();
+> +                       blk_start_plug(&plug);
+> +               }
+> +       }
+> +       blk_finish_plug(&plug);
+> +
+> +       return ret;
+> +}
+> +
+> +/*
+> + * syncfs(), unmount and a read-only remount with fsync=3Drelaxed: take =
+the steps
+> + * of sync_filesystem() on @upper_sb, but only write the tracked inodes.
+> + *
+> + * The caller holds s_umount of @upper_sb.  That keeps a remount out, an=
+d keeps
+> + * a freeze from going past SB_FREEZE_WRITE.
+> + */
+> +static int ovl_sync_tracked(struct super_block *sb,
+> +                           struct super_block *upper_sb)
+> +{
+> +       struct ovl_fs *ofs =3D OVL_FS(sb);
+> +       int err, ret;
+> +
+> +       /*
+> +        * SB_FREEZE_WRITE does not count as frozen.  freeze_super() has =
+dropped
+> +        * s_umount to wait for the writers, and has not written anything=
+ yet.
+> +        *
+> +        * Leave the list as it is.  A freeze succeeds even if writing th=
+e data
+> +        * of a file fails, and a later sync has to report that.
+> +        */
+> +       if (sb_rdonly_any(upper_sb) ||
+> +           upper_sb->s_writers.frozen =3D=3D SB_FREEZE_COMPLETE)
+> +               return 0;
+> +
+> +       /*
+> +        * Syncs take turns, or one would miss the inodes that another ho=
+lds.
+> +        *
+> +        * Only syncfs() can be killed here.  Every sync holds s_umount o=
+f the
+> +        * overlay, and unmount and remount hold it exclusively.  So they=
+ find
+> +        * the mutex free, and get it even with a fatal signal pending.
+> +        */
+> +       ret =3D mutex_lock_killable(&sb->s_sync_lock);
+> +       if (ret)
+> +               return ret;
+> +
+> +       /*
+> +        * What is tracked after this is left to the next sync.  Only the=
+ last
+> +        * walk waits, so that the I/O of all inodes overlaps.  It also t=
+akes
+> +        * every inode off ofs->sync_done.
+> +        */
+> +       ret =3D ovl_walk_tracked(sb, &ofs->tracked, ovl_start_inode);
+> +       err =3D sync_fs_and_bdev(upper_sb, false);
+> +       ret =3D ret ?: err;
+> +       err =3D ovl_walk_tracked(sb, &ofs->sync_done, ovl_write_inode);
+> +       ret =3D ret ?: err;
+> +       err =3D ovl_walk_tracked(sb, &ofs->sync_done, ovl_wait_inode);
+> +       ret =3D ret ?: err;
+> +       mutex_unlock(&sb->s_sync_lock);
+> +
+> +       /* This also has to cover upper inodes that have no overlay inode=
+ */
+> +       err =3D sync_fs_and_bdev(upper_sb, true);
+> +
+> +       return ret ?: err;
+> +}
+> +
+> +/* The caller holds s_umount of the overlay */
+> +int ovl_sync_upper(struct super_block *sb)
+> +{
+> +       struct ovl_fs *ofs =3D OVL_FS(sb);
+> +       struct super_block *upper_sb =3D ovl_upper_mnt(ofs)->mnt_sb;
+> +       int ret;
+> +
+> +       down_read(&upper_sb->s_umount);
+> +       if (ovl_should_sync_upper_fs(ofs))
+> +               ret =3D sync_filesystem(upper_sb);
+> +       else
+> +               ret =3D ovl_sync_tracked(sb, upper_sb);
+> +       up_read(&upper_sb->s_umount);
+> +
+> +       return ret;
+> +}
+> +
+> +/* Sync real dirty inodes in upper filesystem (if it exists) */
+> +int ovl_sync_fs(struct super_block *sb, int wait)
+> +{
+> +       struct ovl_fs *ofs =3D OVL_FS(sb);
+> +       struct super_block *upper_sb;
+> +       int ret;
+> +
+> +       ret =3D ovl_sync_status(ofs);
+> +
+> +       if (ret < 0)
+> +               return -EIO;
+> +
+> +       if (!ret)
+> +               return ret;
+> +
+> +       /*
+> +        * Not called for sync(2) call or an emergency sync (SB_I_SKIP_SY=
+NC).
+> +        * All the super blocks will be iterated, including upper_sb.
+> +        *
+> +        * If this is a syncfs(2) call, then we do need to sync upper_sb,=
+ but
+> +        * enough if we do it when being called with wait =3D=3D 1.
+> +        */
+> +       if (!wait)
+> +               return 0;
+> +
+> +       upper_sb =3D ovl_upper_mnt(ofs)->mnt_sb;
+> +
+> +       ret =3D ovl_sync_upper(sb);
+> +
+> +       /* syncfs(2) only checks the superblock of the overlay for this *=
+/
+> +       if (!ret && sb_emergency_ro(upper_sb))
+> +               ret =3D -EROFS;
+> +
+> +       return ret;
+> +}
 >
 
-I would like to have different annotations for tracking data vs.
-metadata updates.
-
-These calls site could be funneled through ovl_file_modified():
-ovl_write_iter(), ovl_splice_write(), ovl_fallocate(), ovl_copyfile()
-
-and then ovl_track_inode_data() in:
-ovl_file_modified(), ovl_mmap(), truncate and in ovl_get_inode():
-   if (ovl_upper_dirty_data(inode))
-       ovl_track_inode_data(inode);
-
-The rest of the ovl_track_inode() can either stay and be noop
-for SB_I_SYNCFS_METADATA, or much better, they can all go away.
+Would have looked nicer if we moved ovl_sync_fs() to sync.c before
+this patch. I wouldn't mind if you do it in the patch that adds sync.c
+even though the function is not yet related to the tracking at this point.
 
 Thanks,
 Amir.
-
-> Untrack an inode when its upper inode loses the last link, because the
-> reference would keep its disk space allocated.  An O_TMPFILE stays tracke=
-d
-> while it can still get a name.
->
-> syncfs() does not look at the list yet.
->
-> Based on work by Chengguang Xu.
->
-> Link: https://lore.kernel.org/r/20211122030038.1938875-1-cgxu519@mykernel=
-.net
-> Suggested-by: Amir Goldstein <amir73il@gmail.com>
-> Suggested-by: Miklos Szeredi <miklos@szeredi.hu>
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  fs/overlayfs/copy_up.c   |  9 +++++++++
->  fs/overlayfs/dir.c       |  9 +++++++++
->  fs/overlayfs/file.c      |  7 ++++++-
->  fs/overlayfs/inode.c     | 17 ++++++++++++++---
->  fs/overlayfs/namei.c     |  9 +++++++--
->  fs/overlayfs/overlayfs.h |  1 +
->  fs/overlayfs/super.c     | 15 +++++++++++++++
->  fs/overlayfs/util.c      | 24 ++++++++++++++++++++++--
->  8 files changed, 83 insertions(+), 8 deletions(-)
->
-> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-> index c147ad155b79e..f5c89af79e15a 100644
-> --- a/fs/overlayfs/copy_up.c
-> +++ b/fs/overlayfs/copy_up.c
-> @@ -1223,6 +1223,15 @@ static int ovl_copy_up_one(struct dentry *parent, =
-struct dentry *dentry,
->                         err =3D ovl_link_up(&ctx);
->                 if (!err && ovl_dentry_needs_data_copy_up_locked(dentry, =
-flags))
->                         err =3D ovl_copy_up_meta_inode_data(&ctx);
-> +               /*
-> +                * All three write to the upper inode, and there may be n=
-o later
-> +                * write that would track the overlay inode.  The first t=
-wo
-> +                * also add an entry to the upper inode of the parent, se=
-t its
-> +                * "impure" xattr and restore its timestamps.
-> +                */
-> +               ovl_track_inode(d_inode(dentry));
-> +               if (parent)
-> +                       ovl_track_inode(d_inode(parent));
->                 ovl_copy_up_end(dentry);
->         }
->         do_delayed_call(&done);
-> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
-> index f1c23dda2f06d..9bb62c95d926b 100644
-> --- a/fs/overlayfs/dir.c
-> +++ b/fs/overlayfs/dir.c
-> @@ -401,6 +401,7 @@ static int ovl_create_upper(struct dentry *dentry, st=
-ruct inode *inode,
->
->  out_cleanup:
->         ovl_cleanup(ofs, upperdir, newdentry);
-> +       ovl_track_inode(d_inode(dentry->d_parent));
->         dput(newdentry);
->         return err;
->  }
-> @@ -461,6 +462,8 @@ static struct dentry *ovl_clear_empty(struct dentry *=
-dentry,
->
->         err =3D ovl_do_rename_rd(&rd);
->         end_renaming(&rd);
-> +       /* The caller tracks the parent, unless it fails after this */
-> +       ovl_track_inode(d_inode(dentry->d_parent));
->         if (err)
->                 goto out_cleanup_unlocked;
->
-> @@ -586,6 +589,7 @@ static int ovl_create_over_whiteout(struct dentry *de=
-ntry, struct inode *inode,
->         err =3D ovl_instantiate(dentry, inode, newdentry, hardlink, NULL)=
-;
->         if (err) {
->                 ovl_cleanup(ofs, upperdir, newdentry);
-> +               ovl_track_inode(d_inode(dentry->d_parent));
->                 dput(newdentry);
->         }
->  out_dput:
-> @@ -1367,6 +1371,11 @@ static int ovl_rename_upper(struct ovl_renamedata =
-*ovlrd, struct list_head *list
->
->  static void ovl_rename_end(struct ovl_renamedata *ovlrd)
->  {
-> +       /* Both may have got xattrs, and ovl_drop_write() tracks only one=
- */
-> +       ovl_track_inode(d_inode(ovlrd->old_dentry));
-> +       if (d_inode(ovlrd->new_dentry))
-> +               ovl_track_inode(d_inode(ovlrd->new_dentry));
-> +
->         if (ovlrd->update_nlink)
->                 ovl_nlink_end(ovlrd->new_dentry);
->         else
-> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-> index 41a3daf3e0663..2681df7f31cdc 100644
-> --- a/fs/overlayfs/file.c
-> +++ b/fs/overlayfs/file.c
-> @@ -488,8 +488,13 @@ static int ovl_mmap(struct file *file, struct vm_are=
-a_struct *vma)
->                 .cred =3D ovl_creds(file_inode(file)->i_sb),
->                 .accessed =3D ovl_file_accessed,
->         };
-> +       int err;
->
-> -       return backing_file_mmap(of->realfile, vma, &ctx);
-> +       err =3D backing_file_mmap(of->realfile, vma, &ctx);
-> +       /* Stores through the mapping go straight to the upper inode */
-> +       if (!err && vma_is_shared_maywrite(vma))
-> +               ovl_track_inode(file_inode(file));
-> +       return err;
->  }
->
->  static long ovl_fallocate(struct file *file, int mode, loff_t offset, lo=
-ff_t len)
-> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index f1c6df39d0ae4..6d4ca6f3dd2a2 100644
-> --- a/fs/overlayfs/inode.c
-> +++ b/fs/overlayfs/inode.c
-> @@ -84,6 +84,10 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct =
-dentry *dentry,
->                 if (err)
->                         goto out_put_write;
->
-> +               /* Sample wb_err before a truncate dirties a page */
-> +               if (winode)
-> +                       ovl_track_inode(dentry->d_inode);
-> +
->                 inode_lock(upperdentry->d_inode);
->                 with_ovl_creds(dentry->d_sb)
->                         err =3D ovl_do_notify_change(ofs, upperdentry, at=
-tr);
-> @@ -582,11 +586,17 @@ int ovl_update_time(struct inode *inode, enum fs_up=
-date_time type,
->                 };
->
->                 if (upperpath.dentry) {
-> +                       struct inode *upper =3D d_inode(upperpath.dentry)=
-;
-> +                       struct timespec64 old =3D inode_get_atime(upper),=
- new;
-> +
->                         if (flags & IOCB_NOWAIT)
->                                 return -EAGAIN;
->                         touch_atime(&upperpath);
-> -                       inode_set_atime_to_ts(inode,
-> -                                             inode_get_atime(d_inode(upp=
-erpath.dentry)));
-> +                       new =3D inode_get_atime(upper);
-> +                       inode_set_atime_to_ts(inode, new);
-> +                       /* touch_atime() may have had nothing to do */
-> +                       if (!timespec64_equal(&old, &new))
-> +                               ovl_track_inode(inode);
->                 }
->         }
->         return 0;
-> @@ -906,7 +916,8 @@ void ovl_inode_init(struct inode *inode, struct ovl_i=
-node_params *oip,
->         oi->lowerdata_redirect =3D oip->lowerdata_redirect;
->
->         realinode =3D ovl_inode_real(inode);
-> -       ovl_copyattr(inode);
-> +       /* Nothing was changed, the inode is only being looked up */
-> +       __ovl_copyattr(inode);
->         ovl_copyflags(realinode, inode);
->         ovl_map_ino(inode, ino, fsid);
->  }
-> diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
-> index ddf60254888a0..95f403a5d91cb 100644
-> --- a/fs/overlayfs/namei.c
-> +++ b/fs/overlayfs/namei.c
-> @@ -958,7 +958,8 @@ static int ovl_fix_origin(struct ovl_fs *ofs, struct =
-dentry *dentry,
->         ovl_drop_write(dentry);
->  out:
->         kfree(fh);
-> -       return err;
-> +       /* Return 1 so that the caller tracks the inode once it exists */
-> +       return err ? err : 1;
->  }
->
->  static int ovl_maybe_validate_verity(struct dentry *dentry)
-> @@ -1131,6 +1132,7 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx =
-*ctx, struct ovl_lookup_data
->         struct dentry *origin =3D NULL;
->         bool upperopaque =3D false;
->         bool uppermetacopy =3D false;
-> +       bool origin_fixed =3D false;
->         int metacopy_size =3D 0;
->         unsigned int i;
->         int err;
-> @@ -1210,10 +1212,11 @@ static int ovl_lookup_layers(struct ovl_lookup_ct=
-x *ctx, struct ovl_lookup_data
->                  */
->                 if (ctx->upperdentry && !ctx->ctr && !ofs->noxattr && d->=
-is_dir) {
->                         err =3D ovl_fix_origin(ofs, dentry, this, ctx->up=
-perdentry);
-> -                       if (err) {
-> +                       if (err < 0) {
->                                 dput(this);
->                                 return err;
->                         }
-> +                       origin_fixed =3D err;
->                 }
->
->                 /*
-> @@ -1405,6 +1408,8 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx =
-*ctx, struct ovl_lookup_data
->                 d->lowerdata_redirect =3D NULL;
->
->                 ctx->inode =3D inode;
-> +               if (origin_fixed)
-> +                       ovl_track_inode(inode);
->                 if (ctx->upperdentry && !uppermetacopy)
->                         ovl_set_flag(OVL_UPPERDATA, ctx->inode);
->
-> diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
-> index 74e5ed1fe477b..818d085f35a25 100644
-> --- a/fs/overlayfs/overlayfs.h
-> +++ b/fs/overlayfs/overlayfs.h
-> @@ -903,6 +903,7 @@ bool ovl_lookup_trap_inode(struct super_block *sb, st=
-ruct dentry *dir);
->  struct inode *ovl_get_trap_inode(struct super_block *sb, struct dentry *=
-dir);
->  struct inode *ovl_get_inode(struct super_block *sb,
->                             struct ovl_inode_params *oip);
-> +void __ovl_copyattr(struct inode *to);
->  void ovl_copyattr(struct inode *to);
->
->  /* sync.c */
-> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-> index 2371a4d529d58..7921c2510bc28 100644
-> --- a/fs/overlayfs/super.c
-> +++ b/fs/overlayfs/super.c
-> @@ -186,8 +186,16 @@ static int ovl_dentry_init(struct dentry *dentry)
->  #define ovl_dentry_init NULL
->  #endif
->
-> +/* An O_TMPFILE that has not got a name cannot get one without a dentry =
-*/
-> +static void ovl_d_iput(struct dentry *dentry, struct inode *inode)
-> +{
-> +       ovl_untrack_unlinked(inode);
-> +       iput(inode);
-> +}
-> +
->  static const struct dentry_operations ovl_dentry_operations =3D {
->         .d_real =3D ovl_d_real,
-> +       .d_iput =3D ovl_d_iput,
->         .d_revalidate =3D ovl_dentry_revalidate,
->         .d_weak_revalidate =3D ovl_dentry_weak_revalidate,
->         .d_init =3D ovl_dentry_init,
-> @@ -196,6 +204,7 @@ static const struct dentry_operations ovl_dentry_oper=
-ations =3D {
->  #if IS_ENABLED(CONFIG_UNICODE)
->  static const struct dentry_operations ovl_dentry_ci_operations =3D {
->         .d_real =3D ovl_d_real,
-> +       .d_iput =3D ovl_d_iput,
->         .d_revalidate =3D ovl_dentry_revalidate,
->         .d_weak_revalidate =3D ovl_dentry_weak_revalidate,
->         .d_hash =3D generic_ci_d_hash,
-> @@ -1657,6 +1666,12 @@ static int ovl_fill_super_creds(struct fs_context =
-*fc, struct super_block *sb)
->                 return -EINVAL;
->         }
->
-> +       /*
-> +        * The mount may have set xattrs on the upper root.  This comes l=
-ast,
-> +        * because a failure above does not get to ovl_drop_tracked().
-> +        */
-> +       ovl_track_inode(d_inode(sb->s_root));
-> +
->         return 0;
->
->  out_free_oe:
-> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
-> index 735707768a65a..b191645434928 100644
-> --- a/fs/overlayfs/util.c
-> +++ b/fs/overlayfs/util.c
-> @@ -50,9 +50,16 @@ void ovl_end_write(struct dentry *dentry)
->         sb_end_write(ovl_upper_mnt(ofs)->mnt_sb);
->  }
->
-> +/*
-> + * Whoever wanted to write may have modified the upper inode of @dentry,=
- also if
-> + * the operation has failed in the end.  So track the overlay inode for =
-a sync.
-> + */
->  void ovl_drop_write(struct dentry *dentry)
->  {
->         struct ovl_fs *ofs =3D OVL_FS(dentry->d_sb);
-> +
-> +       if (d_inode(dentry))
-> +               ovl_track_inode(d_inode(dentry));
->         mnt_drop_write(ovl_upper_mnt(ofs));
->  }
->
-> @@ -938,6 +945,8 @@ int ovl_set_impure(struct dentry *dentry, struct dent=
-ry *upperdentry)
->         err =3D ovl_check_setxattr(ofs, upperdentry, OVL_XATTR_IMPURE, "y=
-", 1, 0);
->         if (!err)
->                 ovl_set_flag(OVL_IMPURE, d_inode(dentry));
-> +       /* Here, because the operation that needs this may still fail */
-> +       ovl_track_inode(d_inode(dentry));
->
->         return err;
->  }
-> @@ -1242,6 +1251,7 @@ void ovl_nlink_end(struct dentry *dentry)
->                         ovl_cleanup_index(dentry);
->         }
->
-> +       ovl_untrack_unlinked(inode);
->         ovl_inode_unlock(inode);
->  }
->
-> @@ -1511,7 +1521,7 @@ int ovl_sync_status(struct ovl_fs *ofs)
->  }
->
->  /*
-> - * ovl_copyattr() - copy inode attributes from layer to ovl inode
-> + * __ovl_copyattr() - copy inode attributes from layer to ovl inode
->   *
->   * When overlay copies inode information from an upper or lower layer to=
- the
->   * relevant overlay inode it will apply the idmapping of the upper or lo=
-wer
-> @@ -1521,7 +1531,7 @@ int ovl_sync_status(struct ovl_fs *ofs)
->   * map any lower or upper inode owned by id 1001 to id 1000. These mappi=
-ng
->   * helpers are nops when the relevant layer isn't idmapped.
->   */
-> -void ovl_copyattr(struct inode *inode)
-> +void __ovl_copyattr(struct inode *inode)
->  {
->         struct path realpath;
->         struct inode *realinode;
-> @@ -1545,3 +1555,13 @@ void ovl_copyattr(struct inode *inode)
->         i_size_write(inode, i_size_read(realinode));
->         spin_unlock(&inode->i_lock);
->  }
-> +
-> +/*
-> + * The attributes are copied because the real inode was modified through=
- the
-> + * overlay, so this is also where the overlay inode is tracked for a syn=
-c.
-> + */
-> +void ovl_copyattr(struct inode *inode)
-> +{
-> +       __ovl_copyattr(inode);
-> +       ovl_track_inode(inode);
-> +}
->
