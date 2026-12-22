@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929478;
-	b=SV6o0uDAIXEWsTq4q6nsQZCCuyYx3iwoK2a3TLHqBnpsb3U6dl2cGtPErOnCNjGcSNyg
-	 kmfj0s3JRsp1RNxvu2961+Nc4uoXweVk6BW+jfVDFigWa0S+jA2FctAHVpxTuB1ADxZCG
-	 rBMCgbwaYPRQLT5gCWnoYdtHxUVAUzKc9nYT1sTleOCLtxJti6ajhApX+Gvp5DBQlWQxS
-	 EKHs4Z1qfY2qZNv3qGFSEZQZRF1WzIUhxc3oS5223pTFNXnatfW6XwTiVY41cNKSbVIUL
-	 v+rRyy9XQOSeLXKGttFfpm4NvrtmNcZ9KRXzoQF8t2gMUYIisHKccVw91gwepLX9RJw==
+	t=1797938214;
+	b=PwziE36QZhbzjEke2Pdv2sWxbh1GoRoX3COWkW3Hy6I79cGmEQZnNF3wZQoGVf7eu5Vt
+	 BbD+AmnyWg7iPHFbLvcGOHKfk0a89uFZ4YeJDSv97paAVJHkwEVKGAolMoiF/cw28u42n
+	 8BtJfIyvdQnLU4/J5nGz71Ddgi+f/wQsxYY/GxiOgHoHyqW0K0U6MsbEh+4yrH+ilkG4L
+	 SvntULIIYF8wB5n7gKVo5uzVOJ6CT/jDjFIFf9Ew64ifCKtdsQnUi9HsE3AOsWSIZaIWm
+	 SY98cOlCnraj9W5RTVMMK6UcCNSxbi7V8dmReGJj3FJhia88aiHj/wsuWjR6BRebdrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929478;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=;
-	b=Hmjwwm9ujzROnj766snRxRU3L9ogkSgU6xakfa92mj5xjq2nPwSzupM4AgYwEdL8yUhN
-	 WohJ0AnA8GOfHkbM/VsJQL6PlvEV+Nap36ll27H+wkxUzvdqD+kf8j7alLptbx4+NhvYP
-	 3yvJ6K004pifYzr3bqBczKFADhzirmFLVVVtOo44vUF5tw8F64vP2rX4RnDZ2Yzx/v3L3
-	 Dk153GQuap0EDJfkgd8JOaPcdpUj+iz/hVWHixy4wrOOAkNVZ1lp8jQe52H9R+OLatP2a
-	 Z7le2T7DHUIhettGOPHXm9oQmDx0OfDTq0+5e2lnNH11lYJIfaNnibJtJ0f/uBEOegQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797938214;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1Leg8SuOoL+Yok+m7tCqLnRs34LsFekg4RY/iHeWI98=;
+	b=e2nE1qBqmJIs9RW6+5n5hc5RbSAfrYYhzuyxDzAF1T48NULPzUr0HvJ1KZvEyX5WFNFF
+	 G9B69INWbwK1kleohTjG0Ebrhz/rUn2IFnEknhhHHudlvYD4q3KE+2UbHTip+LvLWmf+b
+	 PoJaRTMNrVAEedhz3yhMwpfNXW7gy/GpzJOuzJc4yDA8/qnHIEEiLv7eVxIB/nDiUNsPf
+	 Zo4NBjVohOJCUBfQu1IiFjQeyVfLj5VDiFW7OFgOkxcmboe9IllYq/CD/fkWQ52EhD+x+
+	 YrQVvJWhltSeAj7QTLBvsXfrBWvzbxKf4V2zH334XKXKdwYO+WGbuiWe9q3dw+sBVhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="cW8/dsQ2";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kFUMCsJh;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E39C606A31A;
-	Tue, 22 Dec 2026 08:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E39C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DF8606A33D
+	for <linux-unionfs@vger.kernel.org>; Tue, 22 Dec 2026 11:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55DF8606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cW8/dsQ2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=AKXgM/g/eTwlQWQRKZ8FQ/Vz+cQjHkBr3Fik3UdxVEA=; b=cW8/dsQ2WKqOz7h38SvWZ0GUq6
-	G5DWu75P30R2o6HIRuD8b6Xf4Ney1OVRpkdF9gF4Rpl88VfvEtnEPsiT1RVskBTKay7ksXD5P7+1T
-	6sPBKq54+XkHtK4hn2O1ziSJmyeAUYjv1wWAVsjYnZVkDsqYWnkI2hjQpZ8OeqV+NuicYDbnySHAa
-	/RxUcEfp8i6EeOvk6ZBTyMO/5zNtPaR+QAlplld5SbM2blCM2vwE6i788qEZPkXncmg4tXWk3y0p/
-	hBlwbaL42rUF6/F6bnuSBRxaLHsonQhR41PFbJnNw373Poa6r0MKABxi4YLSWc8iwEjTNkqcvXbRm
-	jIYcVYDA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvaT-0000000A9Jv-3P2G;
-	Tue, 22 Dec 2026 08:51:13 +0000
-Date: Tue, 22 Dec 2026 00:51:13 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>, stable@vger.kernel.org,
-	syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com,
-	Ahelenia =?utf-8?Q?Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>,
-	Kir Kolyshkin <kolyshkin@gmail.com>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Message-ID: <ayo6Ae6-AHGdb2pY@infradead.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kFUMCsJh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=1L
+	eg8SuOoL+Yok+m7tCqLnRs34LsFekg4RY/iHeWI98=; b=kFUMCsJh5tHdqN2+fZ
+	PvSx3A4nu6ztCY8oGnBh/SBlIxZcBeR04y02+yN842AdNEtbI+0wCnGmPOcaNNRD
+	HNDqvkfpP/N3h35qD5zYGOLFXxv2830uQ61zhCRwjHtMCCBQjTYs19vr5OWumXlq
+	lCnIWubzcbP5iGVd2RPGngtZA=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCHjZkZXCprXKAENQ--.39044S2;
+	Tue, 22 Dec 2026 19:16:42 +0800 (CST)
+From: shaos <shawnq1@163.com>
+To: linux-unionfs@vger.kernel.org
+Cc: Shawn Shao <shawnq1@163.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>
+Subject: [PATCH v2] ovl: reject direct writes on immutable files
+Date: Tue, 22 Dec 2026 11:16:41 +0000
+Message-Id: <20261222111641.216769-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -79,57 +60,121 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCHjZkZXCprXKAENQ--.39044S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWF18Xw4DKr4Uur48GFWUCFg_yoWrJFy3pa
+	n0ya4YgrWrWry7Wrna9F4qva4Y9Fs7KFW7u340g3s7ZF9rWw17KFWrKa47tF45JryxXrWj
+	qF4qkrW7uF47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR20P-UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC0BqCkGsqXBrM+AAA3r
 
-My brain is not capable of reviewing 80-something series, but I took
-a quick look at the rationale and the end result.
+From: Shawn Shao <shawnq1@163.com>
 
-One thing that springs to mind is that the historic reason we require
-a ->splice_write because the pipe_lock contraints were considered a
-blocker due to lock ordering issues with file systems locks, and this
-series fortunately removes this.
+OverlayFS keeps immutable state on the overlay inode while the upper
+inode remains mutable. Write operations through an already-open overlay
+file are dispatched to the upper file, so the upper filesystem does not
+see the overlay inode's immutable flag. Direct writes and other
+inode-changing operations can therefore succeed after the flag is set.
 
-Based on that I did a quick review of non-iter_file_splice_write
-->splice_write instances:
+Check the overlay inode's immutable flag under its inode lock in the
+write, splice, fallocate, and copy/remap paths. Reject size changes in
+ovl_setattr() as well, covering truncate and ftruncate.
 
-nullfs_file_splice_writend
-splice_write_null (including the confusing splice_write_zero alias):
+Shared writable mappings remain outside this change. Neither mappings
+created before the flag is set nor new mappings through a pre-opened
+descriptor are revoked or checked here.
 
- - these are actually the same, and the only users of splice_from_pipe.
-   They exist as a performance optimization to do slightly less work.
-   Not sure if anyone actually cares about this work-avoidance, but
-   if so the two implementations should probably be merged into
-   splice_from_pipe and the result renamed to null_splice_write
+Fixes: 096a218a588d ("ovl: consistent behavior for immutable/append-only inodes")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Changes in v2:
+- Remove the VMA operations wrapper and the drain/unmap logic.
+- Add narrow checks to direct write, splice, fallocate, copy/remap, and
+  truncate paths.
+- State explicitly that shared writable mappings are not covered.
 
-port_fops_splice_write:
+Tested: Full x86_64 KUnit-enabled bzImage build. On an ext4 upper, writes
+through a pre-opened FD, splice, fallocate, copy_file_range, and ftruncate
+returned EPERM after the overlay immutable flag was set. Existing and new
+shared writable mappings remained writable. Clearing the flag restored
+direct writes. An ext4 immutable-file control denied pwrite().
 
- - AFAICS this stopped being useful when page stealing went away.
-   Just implementing ->write_iter for virtio_console would make a lot
-   more sense
+ fs/overlayfs/file.c  |   21 +++++++++++++++++++++
+ fs/overlayfs/inode.c |    3 +++
+ 2 files changed, 24 insertions(+)
 
-ntfs_file_splice_write (ntfs3):
-
- - this looks like it has always been bogus
-
-gfs2_file_splice_write:
-
- - sets a write hint, and wants to implement ->splice_write for that,
-   but no correctness issue
-
-fuse_splice_write,
-ovl_splice_write:
-
- - I think those were the locking order problems, and maybe not be
-   required anymore
-
-fuse_dev_splice_write:
-
- - no idea, but doesn't look like correctness
-
-So with this it might be a good time to finally make
-iter_file_splice_write the default fallback and drop all the
-boilerplate.
+diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+index 41a3daf3e0663..27159c8090792 100644
+--- a/fs/overlayfs/file.c
++++ b/fs/overlayfs/file.c
+@@ -303,6 +303,11 @@ static void ovl_file_modified(struct file *file)
+ 	ovl_copyattr(file_inode(file));
+ }
+ 
++static int ovl_fileattr_check_write(struct inode *inode)
++{
++	return IS_IMMUTABLE(inode) ? -EPERM : 0;
++}
++
+ static void ovl_file_end_write(struct kiocb *iocb, ssize_t ret)
+ {
+ 	ovl_file_modified(iocb->ki_filp);
+@@ -372,6 +377,10 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+ 		return 0;
+ 
+ 	inode_lock(inode);
++	ret = ovl_fileattr_check_write(inode);
++	if (ret)
++		goto out_unlock;
++
+ 	/* Update mode */
+ 	ovl_copyattr(inode);
+ 
+@@ -436,6 +445,10 @@ static ssize_t ovl_splice_write(struct pipe_inode_info *pipe, struct file *out,
+ 	struct kiocb iocb;
+ 
+ 	inode_lock(inode);
++	ret = ovl_fileattr_check_write(inode);
++	if (ret)
++		goto out_unlock;
++
+ 	/* Update mode */
+ 	ovl_copyattr(inode);
+ 
+@@ -499,6 +512,10 @@ static long ovl_fallocate(struct file *file, int mode, loff_t offset, loff_t len
+ 	int ret;
+ 
+ 	inode_lock(inode);
++	ret = ovl_fileattr_check_write(inode);
++	if (ret)
++		goto out_unlock;
++
+ 	/* Update mode */
+ 	ovl_copyattr(inode);
+ 	ret = file_remove_privs(file);
+@@ -550,6 +567,10 @@ static loff_t ovl_copyfile(struct file *file_in, loff_t pos_in,
+ 	loff_t ret;
+ 
+ 	inode_lock(inode_out);
++	ret = ovl_fileattr_check_write(inode_out);
++	if (ret)
++		goto out_unlock;
++
+ 	if (op != OVL_DEDUPE) {
+ 		/* Update mode */
+ 		ovl_copyattr(inode_out);
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index b2cf151b10886..bebaf23a1547a 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -26,6 +26,9 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+ 	bool full_copy_up = false;
+ 	struct dentry *upperdentry;
+ 
++	if ((attr->ia_valid & ATTR_SIZE) && IS_IMMUTABLE(d_inode(dentry)))
++		return -EPERM;
++
+ 	err = setattr_prepare(idmap, dentry, attr);
+ 	if (err)
+ 		return err;
 
