@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797953584;
-	b=xgNRzQdl6FMeU46qh5kGitnJmq/FYBWblfUCrMwn7iglFuh2Gg4t1+tzGTtr20Vr1sgW
-	 n4byagWnGhsX2wSKYsHED/Zd42VJyFrC5AGmwhj6Q+nnfxKm65VW1q0dhcSz40Rtp5Oqh
-	 vjIIsox7+VUSrQ0GksaUBTtqrNAlUrpeI0lFP8/iazuCNKJuIymYJ7eWuMwE8g8G7ioIq
-	 6Y5cgmGK6ITyVziSbm0gu9a44JOnZgAl0xZHKaNxouu5TiFAFaz0MpdRyIr5rcWj1vuSI
-	 LjpgAU2H/8ws1/jaTVviw4o4/JdyMgP4eSGiXXmZ5Bfx+1H1F4GzbOueibArKKtqHEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953584;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797985976;
+	b=yaVnnQXspP38T0bOlpC6Gxa3CYP0MoFY41Ir830U4UpNt0QP2b9N+kQUbEnznkLNjDfQ
+	 G16N9vCC4857+eDLubUNitv9vUM2mAqrYi8z7Wvt89NiWsHySQxT29lHT7TSSmtN+LK+O
+	 xZlvvZaKDRKPEJyqYISzTYUVnvAambhb1XBYJRtCu6Muskb1I0bY4izvJXrAzDsAa6409
+	 G7BVB63Yn6wfeLTHbfeasoXnvZ+qbAsRZ5uDN6yRtvwGOLJsGJ7qCvlqnAneD2tyQfgVC
+	 cZwPT6w23hj8LfZhXtIRNPInT+f8g3qbQh7rXo8ngwDyu4ZVHY9qAypiq+vx5l2M5HA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lJxvjxu5fm8Mi5J3Fp+kTl71OOJN8gR4PMd/62z7JyQ=;
-	b=HPBcrqIdEYAyo6pVYPPUEMoaWfgymDjTjScN2yJrtMcg3MqPnyaWxBUuHtTSvTb06FkW
-	 NzimdqHMANrwRVBjxhqmU2IENzPU9zak+GRDP5Hg/6AsPrJtYRS/Gakwz3fe+gOobE9PE
-	 mER7TBLBM7Oz6VZuLGYGxxsRLGQ96wqPUbFE6w6diYepXZ0F3GPyFcrRRT3RQe7Lz0uS9
-	 rNiWPfPBlmx0phgYkKMAvQIoZtU7qJHsdsc/NdYte3XE1aIYTxK5eVNQPtyxS/8xzxuTu
-	 03dmyDdcllFGvRsuBn7s5p46M3k4a9mjSJ3vX/GlCYW/5gvhI3v32t2pP7zLBa50X7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yC9/omW+bPscto0SPyHScZIoXdnpMg3FHReshC91/7Y=;
+	b=rY9INGDixhF3iva0JPR+BgVkJw8yfLEleM0Ru5lI6A0XG8x8pwEfOuuf7TCDFhyiBucq
+	 92aiXjNo842GndW4KOxWvdDEqmnMLEvQf5DwGZy3nAmZ5emWo6Ayl3RwBjmFQdkBeFphv
+	 0bGGzcfQYCF97HcPNZkYjXUJLKiL/kexJygiSq1gz2ZyFgY9HZVcRjftS8yKTfyu+61Tj
+	 gCSzpjLNt2b/QIVt6LZSXfvl5EZHRdtEYLfEzCNZM5cVsDamq5SRu3fx9zM+GAbkoP/Me
+	 lW2neXOfv0ZhVEo67Z6EbDHEPQQsfgpwAZjkKqydsNX3gXv53R08IZajlhAeMliWLzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9UJIFvM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGgRQm6b;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B42606A31A
-	for <linux-unionfs@vger.kernel.org>; Tue, 22 Dec 2026 15:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B42606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34DB606A339
+	for <linux-unionfs@vger.kernel.org>; Wed, 23 Dec 2026 00:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F34DB606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9UJIFvM
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcb0so991724a12.1
-        for <linux-unionfs@vger.kernel.org>; Tue, 22 Dec 2026 07:33:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797953582; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jaRjrfKqBXhVqfX3K9tQEpfTD5JsW5UR4S1qjvtRghFg+A5t5Bt4lCeCl6N+Mc8UGl
-         HPU4N+KAf9u9vW4iQsI2X6JBCN4undbx6fYzlY/76fAdP6eEi5wjZxoWYLVterDvDUw1
-         mSJFmgCXAkDywe/cDtNDTujFEd4q08m4kiNO9TTAEJOKPhRA4j78gE/A8ZPibm3bYS/C
-         2zqiN9yF2CY9V1XhwG0eJhHgBwBea3Nb4vOiv95NMx+5GE3uKDq8aoiqS2yl2DbRvMTs
-         dcGju27oclEvX4qTlzdOFbwfqbOgRPnRySsZQelsibzYkrJYjXNIRGA86MT44IFrpFBu
-         wdCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lJxvjxu5fm8Mi5J3Fp+kTl71OOJN8gR4PMd/62z7JyQ=;
-        fh=SsNuE3SBsMmba8MTtohEESRQEamtOv72YUOMYU/HUm4=;
-        b=dGvLCqimEmcmaEclN4RFq9f8aVoEdnU5XXEC81WgJ+/Jv+/s6g5Gv/ZMUm3rYeX/wB
-         oFhfSpXY9DH/01zlBkElanMznAcv5AzlgD/fVFuHm08Wu/CW8fHPpN8MDRVZoJzz0HxS
-         4kYZaYSe/dA6lotblwIyDi9Wp/i5snRXlKnKDuYL7BsuRegD9RQb4dS/jByYx7Hb7DX1
-         W7ilLQeylgVZJdKzK8YwmgkzcjTmm8TMqifC8pqyD50J1BMQGUCk3sECbbElxBEIBBBD
-         /e8KTr7tNzsd/duJ0f1reqVQ8Rj2jU1KQ6sRkibN7bay0rJJ4icPAog3oovHgZdL1bKT
-         5r4A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lGgRQm6b
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso2462785eec.1
+        for <linux-unionfs@vger.kernel.org>; Tue, 22 Dec 2026 16:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797953582; x=1798558382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lJxvjxu5fm8Mi5J3Fp+kTl71OOJN8gR4PMd/62z7JyQ=;
-        b=P9UJIFvMS0Zqe9jeSjF87B1ngYdW97b66yIl9xI42G5PfVH1vMKXQFOull/4kaKE82
-         UGck+N79t2JElTphG10Z+VIEC/Mc6eczxPBBCX6AgrND0BUpi2O9bx2qB5CGDQQ1qd75
-         PS5f7dSPd3RRzL5/IHpPGgnlM1EoCX1HqvKX49DFtFxSUrwwxqeBrMkN0reyt4Uyv0ue
-         zxdZ09dyB3fHofvveclA8iuweNoT+pEcKLvc9CAeeIBw0kN1Wc9dQo+AMIiDYs449PH7
-         dNY5MYQF1Xso/SCn6lOS/hVMjVLuEI6aa/DSOLkjJLsS7qpQk367tVLOO46CD7M+pg08
-         drDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953582; x=1798558382;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797985975; x=1798590775; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lJxvjxu5fm8Mi5J3Fp+kTl71OOJN8gR4PMd/62z7JyQ=;
-        b=t84L9BYlnO0RkZPLadppwv1M9kr2AGCZunZ3HqOZ4qnaGobu9Bv2ozurSfvVWBCnEz
-         IMb377k8BDuibHKtsR2PqZ5RFvyF9obCzgyrK3xJVHbFpTT8C5gdEEY9vDIzWHTpB6Ip
-         PatM09AHzuHMug1ndD3xRGmPMRE2E6V1GChLz77wURkZ/EkQlFK6aIR56mBCGbUU8mZA
-         ChNmE2WvEyx7ZkZaAbpPKRjpHtfEgtzc7lpxgjVcCEMA0qmkIVZJm27umo7yo2aa7mwE
-         ThsL8Zv6jClyLFqLfuyBflZL5pqkQlfSst9Dz6/e+LmixiLThfVfCkQ0GqqTqTk9UKIL
-         nx/A==
-X-Gm-Message-State: AB4q+uFHTenzuRqooC3U/NDMMvgDTdzNj4oRdJZfVWsrENjRzF9/DSu/
-	1nAM1nqZDCXVSxs6CsK9n+lWcaP++NERnjjacw1bmG4Z8hx8y+Gn0ykXoRJtTdy07NG10sxfa8p
-	PcRvMaJGzgIal0UU1Zn+B0Tck7oqtvkQ=
-X-Gm-Gg: AZFdTZf4+lDp7v3gxPT/R/tsqTzw74tzHrgvUJE977rS6W+7nsBD1cbcGfiUZXU08Bv
-	CAPj8Uo1/zdYgCp7ZwQGu1uFYUims57L0/k6ZbdDXZK2sBjhUwsRDmbCHeI/AlAmOhJYgwHYP0k
-	feqUO0H3pCQNxrIJ2U5Ndh1HBmo98VWUIcHUwK9Ebg4hr8HME4jg+Wf+GYrsqTpJhhcgyeKHZmH
-	CXGovVL47oGFz6/5mwBzZSj2LlHNJpm5fFsraaCYqTEoaMIAdh935XCdsIGMenKAWDqXGDND/RW
-	LrbqljzMVGMyq/xWjqwEOt9kLMA0hmqYZVG/WbBY+kEIB8091SUAiWwT5ncakKAHtNOQn8G1t4l
-	JIJaLWQa6yK102U22wLQ8MFHx+VddvpDnRGSSHTcQiJrAfm9ZVk6UI1cu4D8qcrwXwEOTbRd66E
-	Fv9uEw6vMUm2a7vEA=
-X-Received: by 2002:a05:6402:2b91:b0:6d1:8dc1:740d with SMTP id
- 4fb4d7f45d1cf-6d2ff7d41eemr1403677a12.18.1797953582128; Tue, 22 Dec 2026
- 07:33:02 -0800 (PST)
+        bh=yC9/omW+bPscto0SPyHScZIoXdnpMg3FHReshC91/7Y=;
+        b=lGgRQm6bS2tIX4IQ3ivCA1sk5KPzx3foDEIFW1aF3b97oTBPIRhUwn7pBcMa9nqRDo
+         +I/OBwMuihoKuLduGo3ySKU+oTCtPVnnjWlObJG1RznBjNmguIc9ikTr5cvwNk37zmO0
+         +vkEqxVjp6gfk0xZ2U6d9L2lg2xkfKBLE/mnP1YGeL134X9oL50MFmtFsGSij64Vh3pb
+         qnSlS9xHyXokAbKyTAT10KDqE+t7oPpCB+Xlu9TEULVONUqVjTPy2U7/1WYivgYwFVsz
+         pnnh0Uuv1LrakvEUN1WwRnpB2v5rYBeqYTMwkiU5yttxuWhVV3lAYdc9wJToDIOgzPXu
+         Lolg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797985975; x=1798590775;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yC9/omW+bPscto0SPyHScZIoXdnpMg3FHReshC91/7Y=;
+        b=HKBehRu8HQCMM8+lFhafZxbUnlK7CYMXnvYS3bv3NkeI0Xj4cYxcHL7lHNWE0+DP4k
+         DD3dsipQjNg5e0hS3R2/nzr5c/HHtZYe8xCJFl9vB4c32XJCItFd6DzUqgJ7s5MBTtHe
+         7wqLmVKm6DvKJO+8cw5KlZQKvZd5bBR+HpTyE8xT8VOQ8IOs+xGqbIyLCl6QWZOr0snw
+         ViHJ0mEZgyem8FmYVFUQWrWYZFPLPI9kTRr3kK845DpRCM6A9T7RNJZ1Wfr1nnsMEYoE
+         YTwUSM4kkICW6BJG+5PSZSJXh4RHH/yERgota4gI4hgo+P/1iz4xtfM02a4EnfB2HLKi
+         a2tw==
+X-Forwarded-Encrypted: i=1; AL+hErEwrPcccHlLtT3wGnYGg2JUTh8YgSLVbQES0zE4fAO0xELAe7g2xl2LuDCe38aETSPqSql1J/iXvkS5Dxd4@vger.kernel.org
+X-Gm-Message-State: AB4q+uETzY46bDUT5DAm25AKlQFV8/0Q5VlsMd+izUQRPSjlxKL77B0i
+	+Y2k8rxp3lXPxx9kwhDQL3uDegUB7h1Kp9Ap6kMzLhgQBMTwPTajw7efcTrOxA==
+X-Gm-Gg: AZFdTZey4P1aGRwoG82/efB74NNB2/HidwzrXfXWSARY2n28Wdaad79FkIgtt3qmoBi
+	fzCsD74f4Ps0Ncy+0lBCZU9JUtOy2Ewm4e8LwEElLWhxKiNsYKJzhjm0sdavME8OR1rt67534Gu
+	dt9S8XI5bIPrIXeCrwaJfVZ3niAWtl4KXC1+YwbiWWbQnwRtLY4vmCBjlNqhFp5UlTpSevh17JM
+	Vak7J5QfyMfKblk1zdpjLAGadE+SPsiELIp2pcKL0B6ZAcZ4Snb4aiP9IqwmFDkRlyU9wMxgwWS
+	rcP92KvELsZZZsSo3aQ4ytBdykHQ6LSNS1oQWCi2cqfFVOgF6ks7bmhsy7PZF7BSgsv4QI7VGNH
+	cbTDBGXDcrVr+ke9IdLKFhEf5MfoZB+YNASsd1qkB2pDcL0o+i9KbxaffKBlLgndVt0QjM/1eMC
+	uL5aBQ/rxZBzQ3JKtMgy3Y3k/gCaGZ+nE3jrul3+A2t3qe+W+7LFYHcIwrttPlodeNMwmoi3vcz
+	ZI/pmZLtOnIUAReI3uzNUR0e5l/m+NLeZhBW7yp5sEb324WIcY5qXRYs0ifiNoxKzcrBrXEpyn7
+	icee0PNkSd7rZVgtZm63jQK/7YepnazFgyPH++2+8OifLNkAjat8iQ==
+X-Received: by 2002:a05:7300:80d6:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-38b183470famr5382861eec.13.1797985974773;
+        Tue, 22 Dec 2026 16:32:54 -0800 (PST)
+Received: from [127.0.1.1] ([137.132.219.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm37049962eec.20.2026.12.22.16.32.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 16:32:54 -0800 (PST)
+From: Yeqi Fu <tombox1337@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
+ linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] ovl: allow copy-up of open unlinked lower regular files
+Date: Wed, 23 Dec 2026 08:32:50 +0800
+Message-ID: <179798597023.477337.14322996942646631956@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -104,166 +95,216 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222111641.216769-1-shawnq1@163.com>
-In-Reply-To: <20261222111641.216769-1-shawnq1@163.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Tue, 22 Dec 2026 16:32:50 +0100
-X-Gm-Features: Aa3M54rmVmWU6i6o1PluqWOdqpbt1bdjQJYnPKRbGLyGr2GSYSWzNx85tQJYhsA
-Message-ID: <CAOQ4uxhkrtgo=AyiDAuvyr5J+sbdEQArsm60WLnMGCa9gaEHzQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ovl: reject direct writes on immutable files
-To: shaos <shawnq1@163.com>
-Cc: linux-unionfs@vger.kernel.org, Miklos Szeredi <miklos@szeredi.hu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 22, 2026 at 12:17=E2=80=AFPM shaos <shawnq1@163.com> wrote:
->
-> From: Shawn Shao <shawnq1@163.com>
->
-> OverlayFS keeps immutable state on the overlay inode while the upper
+When a lower-layer regular file is opened O_RDONLY and then unlinked,
+calling fchmod() or futimens() on the open descriptor triggers copy-up
+through ovl_copy_up_one(). Because the overlay dentry no longer has an
+upper alias, ovl_do_copy_up() attempts to rename or link the copied-up
+temporary file back into the upper directory at its original name, where
+a whiteout or a newly created replacement file already exists, failing
+with -EEXIST and leaving the file mode and timestamps unchanged.
 
-Please don't use this FS capitalizing. I don't like it.
+Detect unlinked regular files (d_is_reg(dentry) && !i_nlink) once the
+overlay inode lock is held in ovl_copy_up_one(). For such files, copy up
+into an unlinked upper inode--leaving the O_TMPFILE unlinked or
+unlinking the workdir temp file while keeping the dentry positive--
+without creating an upper name or index entry and without calling
+ovl_link_up(). Update ovl_already_copied_up() and
+ovl_already_copied_up_locked() to treat already-copied-up unlinked files
+like disconnected dentries so repeated metadata updates reuse the
+unlinked upper inode without disturbing any replacement file at the
+original path.
 
-> inode remains mutable. Write operations through an already-open overlay
-> file are dispatched to the upper file, so the upper filesystem does not
-> see the overlay inode's immutable flag. Direct writes and other
-> inode-changing operations can therefore succeed after the flag is set.
->
-> Check the overlay inode's immutable flag under its inode lock in the
-> write, splice, fallocate, and copy/remap paths. Reject size changes in
-> ovl_setattr() as well, covering truncate and ftruncate.
->
-> Shared writable mappings remain outside this change. Neither mappings
-> created before the flag is set nor new mappings through a pre-opened
-> descriptor are revoked or checked here.
->
-> Fixes: 096a218a588d ("ovl: consistent behavior for immutable/append-only =
-inodes")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
-> ---
-> Changes in v2:
-> - Remove the VMA operations wrapper and the drain/unmap logic.
-> - Add narrow checks to direct write, splice, fallocate, copy/remap, and
->   truncate paths.
-> - State explicitly that shared writable mappings are not covered.
->
-> Tested: Full x86_64 KUnit-enabled bzImage build. On an ext4 upper, writes
-> through a pre-opened FD, splice, fallocate, copy_file_range, and ftruncat=
-e
-> returned EPERM after the overlay immutable flag was set. Existing and new
-> shared writable mappings remained writable. Clearing the flag restored
-> direct writes. An ext4 immutable-file control denied pwrite().
->
->  fs/overlayfs/file.c  |   21 +++++++++++++++++++++
->  fs/overlayfs/inode.c |    3 +++
->  2 files changed, 24 insertions(+)
->
-> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-> index 41a3daf3e0663..27159c8090792 100644
-> --- a/fs/overlayfs/file.c
-> +++ b/fs/overlayfs/file.c
-> @@ -303,6 +303,11 @@ static void ovl_file_modified(struct file *file)
->         ovl_copyattr(file_inode(file));
->  }
->
-> +static int ovl_fileattr_check_write(struct inode *inode)
-> +{
-> +       return IS_IMMUTABLE(inode) ? -EPERM : 0;
-> +}
+Signed-off-by: Yeqi Fu <tombox1337@gmail.com>
+---
+diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
+index c147ad1..81f75d9 100644
+--- a/fs/overlayfs/copy_up.c
++++ b/fs/overlayfs/copy_up.c
+@@ -589,6 +589,7 @@ struct ovl_copy_up_ctx {
+ 	const struct ovl_fh *origin_fh;
+ 	bool origin;
+ 	bool indexed;
++	bool unlinked;
+ 	bool metacopy;
+ 	bool metacopy_digest;
+ 	bool metadata_fsync;
+@@ -806,24 +807,41 @@ static int ovl_copy_up_workdir(struct ovl_copy_up_ctx *c)
+ 	 * ovl_copy_up_data(), so lock workdir and destdir and make sure that
+ 	 * temp wasn't moved before copy up completion or cleanup.
+ 	 */
+-	rd.mnt_idmap = ovl_upper_mnt_idmap(ofs);
+-	rd.old_parent = c->workdir;
+-	rd.new_parent = c->destdir;
+-	rd.flags = 0;
+-	/* The name may have been taken since lookup, never replace it */
+-	err = start_renaming_dentry(&rd, LOOKUP_EXCL, temp,
+-				    &QSTR_LEN(c->destname.name, c->destname.len));
+-	if (err && err != -EEXIST) {
+-		/* temp or workdir moved underneath us? map to -EIO */
+-		err = -EIO;
+-	}
+-	if (err)
+-		goto cleanup_unlocked;
++	if (c->unlinked) {
++		inode_lock_nested(d_inode(c->workdir), I_MUTEX_PARENT);
++		if (temp->d_parent == c->workdir) {
++			err = ovl_copy_up_metadata(c, temp);
++			if (!err) {
++				/* Keep the dentry positive across vfs_unlink(). */
++				dget(temp);
++				err = ovl_do_unlink(ofs, d_inode(c->workdir), temp);
++				dput(temp);
++			}
++		} else {
++			err = -EIO;
++		}
++		inode_unlock(d_inode(c->workdir));
++	} else {
++		rd.mnt_idmap = ovl_upper_mnt_idmap(ofs);
++		rd.old_parent = c->workdir;
++		rd.new_parent = c->destdir;
++		rd.flags = 0;
++		/* The name may have been taken since lookup, never replace it */
++		err = start_renaming_dentry(&rd, LOOKUP_EXCL, temp,
++					    &QSTR_LEN(c->destname.name,
++						      c->destname.len));
++		if (err && err != -EEXIST) {
++			/* temp or workdir moved underneath us? map to -EIO */
++			err = -EIO;
++		}
++		if (err)
++			goto cleanup_unlocked;
+ 
+-	err = ovl_copy_up_metadata(c, temp);
+-	if (!err)
+-		err = ovl_do_rename_rd(&rd);
+-	end_renaming(&rd);
++		err = ovl_copy_up_metadata(c, temp);
++		if (!err)
++			err = ovl_do_rename_rd(&rd);
++		end_renaming(&rd);
++	}
+ 
+ 	if (err)
+ 		goto cleanup_unlocked;
+@@ -885,6 +903,10 @@ static int ovl_copy_up_tmpfile(struct ovl_copy_up_ctx *c)
+ 	err = ovl_copy_up_metadata(c, temp);
+ 	if (err)
+ 		goto out;
++	if (c->unlinked) {
++		newdentry = dget(temp);
++		goto install;
++	}
+ 
+ 	upper = ovl_start_creating_upper(ofs, c->destdir,
+ 					 &QSTR_LEN(c->destname.name,
+@@ -906,6 +928,7 @@ static int ovl_copy_up_tmpfile(struct ovl_copy_up_ctx *c)
+ 	if (err)
+ 		goto out;
+ 
++install:
+ 	if (c->metacopy_digest)
+ 		ovl_set_flag(OVL_HAS_DIGEST, d_inode(c->dentry));
+ 	else
+@@ -941,6 +964,12 @@ static int ovl_do_copy_up(struct ovl_copy_up_ctx *c)
+ 	struct name_snapshot name;
+ 	bool to_index = false;
+ 
++	/* An unlinked file has no upper name or index entry to install. */
++	if (c->unlinked) {
++		c->destdir = c->workdir;
++		goto copy_up;
++	}
++
+ 	/*
+ 	 * Indexed non-dir is copied up directly to the index entry and then
+ 	 * hardlinked to upper dir. Indexed dir is copied up to indexdir,
+@@ -996,11 +1025,18 @@ static int ovl_do_copy_up(struct ovl_copy_up_ctx *c)
+ 			goto out;
+ 	}
+ 
++copy_up:
+ 	/* Should we copyup with O_TMPFILE or with workdir? */
+ 	if (S_ISREG(c->stat.mode) && ofs->tmpfile)
+ 		err = ovl_copy_up_tmpfile(c);
+ 	else
+ 		err = ovl_copy_up_workdir(c);
++	if (c->unlinked) {
++		if (!err)
++			ovl_dentry_update_reval(c->dentry,
++						ovl_dentry_upper(c->dentry));
++		return err;
++	}
+ 	if (err)
+ 		goto out;
+ 
+@@ -1217,9 +1253,12 @@ static int ovl_copy_up_one(struct dentry *parent, struct dentry *dentry,
+ 		if (err > 0)
+ 			err = 0;
+ 	} else {
++		/* Unlink serializes with copy-up on the overlay inode lock. */
++		ctx.unlinked = ovl_is_unlinked(dentry);
+ 		if (!ovl_dentry_upper(dentry))
+ 			err = ovl_do_copy_up(&ctx);
+-		if (!err && parent && !ovl_dentry_has_upper_alias(dentry))
++		if (!err && parent && !ctx.unlinked &&
++		    !ovl_dentry_has_upper_alias(dentry))
+ 			err = ovl_link_up(&ctx);
+ 		if (!err && ovl_dentry_needs_data_copy_up_locked(dentry, flags))
+ 			err = ovl_copy_up_meta_inode_data(&ctx);
+diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+index 943291d..f339286 100644
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -547,6 +547,11 @@ static inline struct file *ovl_path_open(const struct path *path, int flags)
+ 
+ int ovl_copy_up_start(struct dentry *dentry, int flags);
+ void ovl_copy_up_end(struct dentry *dentry);
++static inline bool ovl_is_unlinked(struct dentry *dentry)
++{
++	return d_is_reg(dentry) && !READ_ONCE(d_inode(dentry)->i_nlink);
++}
++
+ bool ovl_already_copied_up(struct dentry *dentry, int flags);
+ char ovl_get_dir_xattr_val(struct ovl_fs *ofs, const struct path *path,
+ 			   enum ovl_xattr ox);
+diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
+index da70487..99f3b72 100644
+--- a/fs/overlayfs/util.c
++++ b/fs/overlayfs/util.c
+@@ -697,10 +697,11 @@ struct file *ovl_path_open_realfile(const struct file *user_file,
+ /* Caller should hold ovl_inode->lock */
+ static bool ovl_already_copied_up_locked(struct dentry *dentry, int flags)
+ {
+-	bool disconnected = dentry->d_flags & DCACHE_DISCONNECTED;
++	bool no_alias = (dentry->d_flags & DCACHE_DISCONNECTED) ||
++			ovl_is_unlinked(dentry);
+ 
+ 	if (ovl_dentry_upper(dentry) &&
+-	    (ovl_dentry_has_upper_alias(dentry) || disconnected) &&
++	    (ovl_dentry_has_upper_alias(dentry) || no_alias) &&
+ 	    !ovl_dentry_needs_data_copy_up_locked(dentry, flags))
+ 		return true;
+ 
+@@ -709,7 +710,8 @@ static bool ovl_already_copied_up_locked(struct dentry *dentry, int flags)
+ 
+ bool ovl_already_copied_up(struct dentry *dentry, int flags)
+ {
+-	bool disconnected = dentry->d_flags & DCACHE_DISCONNECTED;
++	bool no_alias = (dentry->d_flags & DCACHE_DISCONNECTED) ||
++			ovl_is_unlinked(dentry);
+ 
+ 	/*
+ 	 * Check if copy-up has happened as well as for upper alias (in
+@@ -725,7 +727,7 @@ bool ovl_already_copied_up(struct dentry *dentry, int flags)
+ 	 *      with rename.
+ 	 */
+ 	if (ovl_dentry_upper(dentry) &&
+-	    (ovl_dentry_has_upper_alias(dentry) || disconnected) &&
++	    (ovl_dentry_has_upper_alias(dentry) || no_alias) &&
+ 	    !ovl_dentry_needs_data_copy_up(dentry, flags))
+ 		return true;
+ 
 
-This is not a good name for the helper.
-Also note that it always comes with the same pattern, so please
-
-/* Called with inode lock held before modifying file data or size */
-  static int ovl_file_modify_prepare(struct file *file, bool killpriv)
-  {
-          struct inode *inode =3D file_inode(file);
-
-          if (IS_IMMUTABLE(inode))
-                  return -EPERM;
-
-          /* Update mode before checking suid/sgid bits */
-          ovl_copyattr(inode);
-          return killpriv ? file_remove_privs(file) : 0;
-  }
-
-For some of the callers the checks are redundant but they cost nothing.
-I'd also leave killpriv=3Dtrue in write and splice because it is simpler to=
- repeat
-that check than to explain why they are redundant.
-
-And please write an overlay fstest. There are already tests for chattr
-+i and copy up.
-
-Thanks,
-Amir.
-
-> +
->  static void ovl_file_end_write(struct kiocb *iocb, ssize_t ret)
->  {
->         ovl_file_modified(iocb->ki_filp);
-> @@ -372,6 +377,10 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, st=
-ruct iov_iter *iter)
->                 return 0;
->
->         inode_lock(inode);
-> +       ret =3D ovl_fileattr_check_write(inode);
-> +       if (ret)
-> +               goto out_unlock;
-> +
->         /* Update mode */
->         ovl_copyattr(inode);
->
-> @@ -436,6 +445,10 @@ static ssize_t ovl_splice_write(struct pipe_inode_in=
-fo *pipe, struct file *out,
->         struct kiocb iocb;
->
->         inode_lock(inode);
-> +       ret =3D ovl_fileattr_check_write(inode);
-> +       if (ret)
-> +               goto out_unlock;
-> +
->         /* Update mode */
->         ovl_copyattr(inode);
->
-> @@ -499,6 +512,10 @@ static long ovl_fallocate(struct file *file, int mod=
-e, loff_t offset, loff_t len
->         int ret;
->
->         inode_lock(inode);
-> +       ret =3D ovl_fileattr_check_write(inode);
-> +       if (ret)
-> +               goto out_unlock;
-> +
->         /* Update mode */
->         ovl_copyattr(inode);
->         ret =3D file_remove_privs(file);
-> @@ -550,6 +567,10 @@ static loff_t ovl_copyfile(struct file *file_in, lof=
-f_t pos_in,
->         loff_t ret;
->
->         inode_lock(inode_out);
-> +       ret =3D ovl_fileattr_check_write(inode_out);
-> +       if (ret)
-> +               goto out_unlock;
-> +
->         if (op !=3D OVL_DEDUPE) {
->                 /* Update mode */
->                 ovl_copyattr(inode_out);
-> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index b2cf151b10886..bebaf23a1547a 100644
-> --- a/fs/overlayfs/inode.c
-> +++ b/fs/overlayfs/inode.c
-> @@ -26,6 +26,9 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct d=
-entry *dentry,
->         bool full_copy_up =3D false;
->         struct dentry *upperdentry;
->
-> +       if ((attr->ia_valid & ATTR_SIZE) && IS_IMMUTABLE(d_inode(dentry))=
-)
-> +               return -EPERM;
-> +
->         err =3D setattr_prepare(idmap, dentry, attr);
->         if (err)
->                 return err;
->
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
