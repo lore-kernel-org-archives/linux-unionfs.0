@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009397;
-	b=2kvm+VsAYhNdB2p3qaujS7VFElLX3TkE/7KexgrBXxqIgyhrcHtd3UKuSB1ia3OPYiMX
-	 x2n+NjQ/CrhQEj4pvY4RSERA4ECfjBS8HBTCjzNo/t77QfBVunyBsFHMXiiB7iYI59omQ
-	 ZwgAP42APIhZWGm6IAhd2V2FZAIAl4qM06daXJg5+1NGg++w+DpNqlAYqZAznez4puVKn
-	 X/a58vac7ZQI3hL2kgs8tnyRPqIZTqloKbsn0rgnqZYREIQqlQFSWMHiypFDxGP69w8BX
-	 6B+WC+ptg6LTxBQ3pC9P5jDt/Ie1W9cvypkOh7Yd2AszMzqtkv6iKwO2+7G9NVBnM4Q==
+	t=1798009399;
+	b=pkJhBmDGG8w24n//JQBKmPJW9w6iB4YJkky0qe3cuh9AR0jCVfgz4vb17MRiXgC4rxsn
+	 TsvKbN+/RroKcf+AZJuBiZ17dLVmcp/4vIlJ3Xlnf1pVTAEz913vVwagrdn1Tz54TGg7k
+	 ssMgGNuAlK728gnal/lU+dyJMLXnyh/26kC2cNt6cVSzLeEAH6+JLYiN2u2cXM6ANgX8E
+	 NgZbvRguKzSxrwFKBbHWtI/Hkfa+0j2NLiOOZ5cDKEMfC1aZFjYvLBDbjciuYUyMj+ia8
+	 0JwJJYMu9KJZhQxm2B9Va8V3wyD7DJKXMb/Gd38uLy6wBRrnduBpTrpL0Vt0N4X2qcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009399;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+rCo3qxa2VXMqVdgNDXXWvIXMfVpDo6/H9sQBByJPf8=;
-	b=lXgs2nCNDN4rP4WvrKQmCzMqgonYdFoPc4R2nbGp3c6P603mz8zytTPJvveBCjrEwl8t
-	 P3gNuwgKcidXlLwQ29GXv+/YoP5rOMfyNl5aouJd5bpmxcalzd9lXx4fA44nLiIhy7Kj7
-	 tktmiyiRgs+X6nt5L+oS/3yx7CpZM70Q4yk2umIPlSyvsDIYyL0eEWwXAZe6v8cgxo1PY
-	 1OZYl29PAdZXcutu3X1s7N2AIfgfDc42tttapI8EENlmm0u0zLtsB39+WCJjd0p7hq9+0
-	 xUvvEfgdgqTHViCjGEZKyXlJMtFjzqNbSVvl0SvY9Sy4dlilZhfRnGzfLMZa0YXpfgA==
+	bh=iR8bR3SddE4g7ddTHaKkVFGQbptz1Ei86P+Y4fFTodk=;
+	b=o1a1omvDHxDik/ssl3LBVNJM1pVtI3z1HXSpOdVIcaeDXHML7zUgvdqs17hscc47HDSY
+	 GzmTABxeRTiHj7qoKt5YI+9sJVO6DbK948qdrTfEXheniFieyyis91QGlgvlrbW/UsNm+
+	 yrI4X76zG+J1wElbLWW/oaEDF7MyyXyNAr67JuVaJLcEAU+wjHvWmuroKIQKmRIrPLvOf
+	 MqykbTCD7Ggo3F3chtUe9Y26RDqUBM1KBIOiAwcBuBd8vLPlW1q80YX3lc9yD7lWxc/Hy
+	 YJPvZIbZzd+pylK8tNQrWUozZusFoWyxZi5iil8tWgSyT6U7sQuZ0AMk2UFJD7CdS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ndwvBrR1;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOasRmGs;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62280606A690
-	for <linux-unionfs@vger.kernel.org>; Wed, 23 Dec 2026 07:03:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62280606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEE2606A690;
+	Wed, 23 Dec 2026 07:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEE2606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ndwvBrR1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AOasRmGs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+r
-	Co3qxa2VXMqVdgNDXXWvIXMfVpDo6/H9sQBByJPf8=; b=ndwvBrR1FtJhiw2bHk
-	fX35HPRrv0bKS+mGbL204UamFdQr1ATTHhcYeII5a05lwRr/aGQ14nI6j7WC4I5e
-	ZUWBISYcCDt9Mu6+R3HhaPFOHIQasf0j+Cn3faW9qYY46VzjCtz2HgjOIzLR2vEh
-	LOObvXbF5OOYfHXgS1TU/O+MY=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iR
+	8bR3SddE4g7ddTHaKkVFGQbptz1Ei86P+Y4fFTodk=; b=AOasRmGsLgcUSa6sy+
+	XRjb28Xp+Y39QC5svqrAsMKxvuhZzdbsFWg2Y52/58oacTxSnuLpHub0CWC3gE7o
+	neQZ8cUWbmhVWo4ZWRcSazjtQI4M9KcTQiOvzpeO83s94UQCTQpAUFk7phaV08WV
+	MBnL5a7TyZDgOYCwyD4Y8IyIE=
 Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wDnr88kcitr3KDUQQ--.18207S2;
-	Wed, 23 Dec 2026 15:03:01 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnLyMrcitr8FdIRw--.56271S2;
+	Wed, 23 Dec 2026 15:03:07 +0800 (CST)
 From: Shawn Shao <shawnq1@163.com>
-To: linux-unionfs@vger.kernel.org
+To: fstests@vger.kernel.org
 Cc: amir73il@gmail.com,
-	miklos@szeredi.hu
-Subject: [PATCH v3] ovl: enforce immutable on open-file modifications
-Date: Wed, 23 Dec 2026 07:03:00 +0000
-Message-Id: <20261223070300.727942-1-shawnq1@163.com>
+	ebiggers@kernel.org,
+	linux-unionfs@vger.kernel.org
+Subject: [PATCH] overlay/118: test writes through open immutable files
+Date: Wed, 23 Dec 2026 07:03:07 +0000
+Message-Id: <20261223070307.727962-1-shawnq1@163.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
@@ -60,127 +61,89 @@ List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnr88kcitr3KDUQQ--.18207S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXr4fZF43Xr1kArW5ur43trb_yoWrXF1fpF
-	Z8tayYgrWrGry7Wr1SqF4DZ3WYganrKFWUu34Iga48ZFnrKwnrtFW5KFy3KrW5JFy8uryY
-	qF4DtrZrCF1UuF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UXjjgUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwVLWWsrciUS2QAA3E
+X-CM-TRANSID:_____wDnLyMrcitr8FdIRw--.56271S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFyxGrWDXFykXFyDtr4fKrg_yoW8Zw4kpa
+	4rCa4Yqr4ft3WxZFZxG3WxX3WfCr4kuF13Zrn2qr98ZFW8Ga10yayagrW5J3Z7JF42gw1Y
+	v3yvqFyDKr1UCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07je-eOUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwtMWmsrcisTpwAA3-
 
-The immutable flag is stored on the overlayfs inode, while the upper
-filesystem inode can remain mutable. A write-capable file opened before the
-flag is set is dispatched to the upper file, bypassing the upper filesystem's
-immutable check.
-
-Use one locked helper before file operations that can modify data or size.
-The helper rejects an immutable overlay inode, refreshes copied attributes,
-and removes privilege bits for operations that modify file contents. Keep the
-size-change check in ovl_setattr() for truncate and ftruncate.
-
-Shared writable mappings are not mediated by this change.
-
-Fixes: 096a218a588d ("ovl: consistent behavior for immutable/append-only inodes")
+Add a regression test for an overlayfs file opened writable before
+chattr +i. After setting the immutable flag through the overlay mount, the
+test writes through the existing descriptor and checks that the operation is
+rejected and the file contents are unchanged.
 Signed-off-by: Shawn Shao <shawnq1@163.com>
 
 ---
-Changes in v3:
-- Replace per-operation checks with ovl_file_modify_prepare() and use it in write, splice, fallocate, and copy/remap paths.
-- Keep the size-change check in ovl_setattr().
+Tested: bash -n tests/overlay/118 passed. The same pre-opened-descriptor
+write path was exercised by the patched-kernel QEMU reproducer.
 
-Tested: Full x86_64 bzImage build. Patched-kernel QEMU denied pwrite, ftruncate, fallocate, copy_file_range, and splice through pre-opened descriptors with EPERM; clearing the flag restored direct writes.
+ tests/overlay/118     | 50 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/overlay/118.out |  2 ++
+ 2 files changed, 52 insertions(+)
 
- fs/overlayfs/file.c  | 37 +++++++++++++++++++++++--------------
- fs/overlayfs/inode.c |  3 +++
- 2 files changed, 26 insertions(+), 14 deletions(-)
-
-diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
-index 41a3daf3e0663..89e1178270f3a 100644
---- a/fs/overlayfs/file.c
-+++ b/fs/overlayfs/file.c
-@@ -303,6 +303,19 @@ static void ovl_file_modified(struct file *file)
- 	ovl_copyattr(file_inode(file));
- }
- 
-+/* Called with inode lock held before modifying file data or size. */
-+static int ovl_file_modify_prepare(struct file *file, bool killpriv)
+diff --git a/tests/overlay/118 b/tests/overlay/118
+new file mode 100755
+index 0000000..2065f47
+--- /dev/null
++++ b/tests/overlay/118
+@@ -0,0 +1,50 @@
++#! /bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# FS QA Test 118
++#
++# An overlayfs file opened before chattr +i must reject writes through that fd.
++#
++. ./common/preamble
++_begin_fstest auto quick perms
++
++_cleanup()
 +{
-+	struct inode *inode = file_inode(file);
-+
-+	if (IS_IMMUTABLE(inode))
-+		return -EPERM;
-+
-+	/* Update mode before checking suid/sgid bits. */
-+	ovl_copyattr(inode);
-+	return killpriv ? file_remove_privs(file) : 0;
++	cd /
++	exec 3>&- 2>/dev/null
++	if [ -n "$testfile" ]; then
++		$CHATTR_PROG -i "$testfile" > /dev/null 2>&1
++	fi
++	rm -f $tmp.*
 +}
 +
- static void ovl_file_end_write(struct kiocb *iocb, ssize_t ret)
- {
- 	ovl_file_modified(iocb->ki_filp);
-@@ -372,8 +385,9 @@ static ssize_t ovl_write_iter(struct kiocb *iocb, struct iov_iter *iter)
- 		return 0;
- 
- 	inode_lock(inode);
--	/* Update mode */
--	ovl_copyattr(inode);
-+	ret = ovl_file_modify_prepare(file, true);
-+	if (ret)
-+		goto out_unlock;
- 
- 	realfile = ovl_real_file(file);
- 	ret = PTR_ERR(realfile);
-@@ -436,8 +450,9 @@ static ssize_t ovl_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 	struct kiocb iocb;
- 
- 	inode_lock(inode);
--	/* Update mode */
--	ovl_copyattr(inode);
-+	ret = ovl_file_modify_prepare(out, true);
-+	if (ret)
-+		goto out_unlock;
- 
- 	realfile = ovl_real_file(out);
- 	ret = PTR_ERR(realfile);
-@@ -499,9 +514,7 @@ static long ovl_fallocate(struct file *file, int mode, loff_t offset, loff_t len
- 	int ret;
- 
- 	inode_lock(inode);
--	/* Update mode */
--	ovl_copyattr(inode);
--	ret = file_remove_privs(file);
-+	ret = ovl_file_modify_prepare(file, true);
- 	if (ret)
- 		goto out_unlock;
- 
-@@ -550,13 +563,9 @@ static loff_t ovl_copyfile(struct file *file_in, loff_t pos_in,
- 	loff_t ret;
- 
- 	inode_lock(inode_out);
--	if (op != OVL_DEDUPE) {
--		/* Update mode */
--		ovl_copyattr(inode_out);
--		ret = file_remove_privs(file_out);
--		if (ret)
--			goto out_unlock;
--	}
-+	ret = ovl_file_modify_prepare(file_out, op != OVL_DEDUPE);
-+	if (ret)
-+		goto out_unlock;
- 
- 	realfile_out = ovl_real_file(file_out);
- 	ret = PTR_ERR(realfile_out);
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151b10886..bebaf23a1547a 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -26,6 +26,9 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	bool full_copy_up = false;
- 	struct dentry *upperdentry;
- 
-+	if ((attr->ia_valid & ATTR_SIZE) && IS_IMMUTABLE(d_inode(dentry)))
-+		return -EPERM;
++. ./common/filter
 +
- 	err = setattr_prepare(idmap, dentry, attr);
- 	if (err)
- 		return err;
++_require_scratch
++_require_chattr i
++
++_scratch_mkfs
++
++lowerdir=$OVL_BASE_SCRATCH_MNT/$OVL_LOWER
++mkdir -p "$lowerdir"
++printf 'original' > "$lowerdir/testfile"
++
++_scratch_mount
++testfile=$SCRATCH_MNT/testfile
++
++exec 3<> "$testfile" || _fail "cannot open test file for writing"
++$CHATTR_PROG +i "$testfile" || _fail "cannot set immutable flag"
++
++if printf X >&3 2>/dev/null; then
++	echo "write through an open file succeeded after chattr +i"
++fi
++exec 3>&-
++
++if [ "$(cat "$testfile")" != "original" ]; then
++	echo "write through an open file changed the immutable file"
++fi
++
++$CHATTR_PROG -i "$testfile"
++echo "Silence is golden"
++status=0
++exit
+diff --git a/tests/overlay/118.out b/tests/overlay/118.out
+new file mode 100644
+index 0000000..3daed86
+--- /dev/null
++++ b/tests/overlay/118.out
+@@ -0,0 +1,2 @@
++QA output created by 118
++Silence is golden
 
