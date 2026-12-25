@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195138;
-	b=bnR6BHS/F7yUs0Y+Hq5oQJ2MUDECjLOVVTf65DFvRYWCFYT1sNKgyP3X0kicIfjGVOG2
-	 lnbq9y8R8bVQZTlqi8TAs2aEQYRKRddNYEitvFFchUoYobgbiOVRTQKlnbkTXjC2pSoZy
-	 iEqgqykEYMkdvbRTUfstT7MzchGfdCWYd1Jgcolju4R1gVji1EsMLJImdUHiQFCrQdT17
-	 y1P1hfN42MNCZgvCBZVh5YlebwOTxXvGOrFaZpNrKo1ZElWlGvJwJVQcEdlvuIXgYMFYa
-	 6r4kIk8ESUV6yF0nYKMtxO7WR+TGT8SCTYCzJZ8+xHbeoxc/Kh0b6liZOTJQeKxwycA==
+	t=1798195407;
+	b=ypGfWyEyAJ0+Plts4weQ3Vvs1tXIRjIyMA3oj6UW42QqEJhViRv1NnfMBPuX774rc98p
+	 VS5B2aE1teudBHqn+LY1KMUBOkgat8W1SJUlHfJTOfHQ+kElJWxYHVeIgm/HWqh2ocTnq
+	 0zceCSvRPjt8rPkxm0WZYCfH7Bk2a4P4qlREimdRJEenV4v0cL0Zo67duBmbpCLB+H2Av
+	 gG6e4OiY/OxsH0NcUw3RB77BQiuHx0FC+DRlDjZni8Dz8CzeL2uxPRN4bow5yFsL5sRHy
+	 eeZnfq59sfZqWMsR6enIEYHPLV8sAypzeUVf/tWEKgcI2lcXGo9rQVvVyFy7za1659g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195138;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=sp/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=;
-	b=SC5RKvOWq4P77sEedPj5Br/TUxudc11oIKuSXZaxFbUd/vd4wPfPycB9N215p0w7uZyu
-	 JOCrrlhWe1e/tOJRLOK0SA3X+VY4S+s2xyC6oUwDDDa9ywuwZEFwE20wNPCrTX3dhHH6V
-	 UsSnSI+gK7L39yW1YyukMmNGvyz3at20EKckjpSYCikOpUS7iP1UYYDYaWgrfgZJK9xJn
-	 YrCVIichiXKi5YT7TMrfx7eftoTI1me8W08fY5Us1kUxGTCU3e4XkfIf5Sg0R6fY8+TkU
-	 m2YyJ/cECcTZq+OINsTn+oYagxZTmRaRprR7HkSBNqhKHPzSj/JwCjCbhg0iZBb/ZMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195407;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
+	b=UDGJdX2Yg0Axi6lXLVrZzv4UCm4BIt15N0bdCHUJ0JI86DEbQUUaTVni8jr7KI8MU9b/
+	 XNObpb8CDZiS6ofcs0FCDNjKHIOZG4VEM6DVQTpqXzethns6cZyZCpn2580I6VpLaBQj0
+	 YJoa84mLCLu+qQUmdwISVxY4FXXQMQ9DDKmKYELUeIkyu+OZ722ciV6dUscetT+knGhlh
+	 zPtUNUi5Ln/cBYn7sXfg/WsuguvXDNo4RJcq2LGh+qa3hbcp9txUiA6wRnDI7dKd+gvRF
+	 fu8m6bo8nC27UUtPxu7b5RHiSaETPuZgMzXGrG6UUNB3k4EQlTt7d9ek8N1hUwwp/Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD9j5xw7;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB27D606A31A;
-	Fri, 25 Dec 2026 10:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB27D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD51606A31F
+	for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 10:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WC3qfG+r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sp
-	/sWQez6I2fXCEos/FEsbky8iIMTHODQRye8Y1SVXo=; b=WC3qfG+rCr5VzmduNl
-	CliZUlO9Tp92R2GwEfAjGaRXEQ3os39FQCmQavO98E9lPjjoBBnr1V7HYFmH6vWv
-	grVDlU4FjdWPDX5WUajVn6ig47o2OOYrO4FWqL3vaXIWgYVFik1MeDnhuzCwXhrR
-	li0AX4vRrONf+5uY5d7WxERVw=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD33zG5Ry5rF2TCQw--.35146S2;
-	Fri, 25 Dec 2026 18:38:50 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: fstests@vger.kernel.org
-Cc: amir73il@gmail.com,
-	linux-unionfs@vger.kernel.org
-Subject: [PATCH v2] overlay/093: test immutable operations through open files
-Date: Fri, 25 Dec 2026 10:38:49 +0000
-Message-Id: <20261225103849.2552667-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD9j5xw7
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso3813492a12.3
+        for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 02:43:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798195405; x=1798800205; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
+        b=oD9j5xw7sE5DJ+pN9/AyWOhZxWvk9h6PBqEWtZ2pMaaauCB+UiAE/gcEreraxnWzfv
+         Cs7IcD4WtzlfueuTgxOUQdsStsgzZLS8PjCmhQON3dAmJmWJ8pseG/OG2VV0kaLGzbVH
+         2vuT/T1A5pzf4ddb8gFkfzGvOzukprXhVRL2k4M+XO+T1LHY5XbQuNLl1MMSCvG3ZJKq
+         HVRuf+20I2AwPTK7iUSMDSJHSl+yfqP/KoUqg07gJalZCKSsFN2FL/4xx5GZiLd8jtX8
+         xtuRgB+iovaMSEKfuT8EhaIfGDugRbF6PyddB9XWvGV0X6ovxCAd+lWPCJcU7qRP9FsJ
+         nImQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798195405; x=1798800205;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fm8kc9NT99D5+gddnLeb4EdelbqtUBXLA23f+P6+1eU=;
+        b=Zcmb6NY/DI6ED7+nf0GedZSUE5t43NwXw1nwNN/rsm1v5eVKc4ILoLvJIkOQlhoc1G
+         CJ5v2JjBT0E0mGdyh86JVgR6EruAfvvHQ4JE7QYa35853Rq/KZyFaTQQCIrN/pMpRcVF
+         o4mTijQGcJ2zoTy7QvLaduPq0fB8pGPU5WjG2Qao+Bl4npWvS6YZRRdv+ABP2qVt4dXB
+         MoqsKi2+oZRegMDSkpalH2BM5ofS+TV23a6FN9xrki2+QT/1Rwh31dMw4FtlwNXUYwql
+         L7woFv2+2dnXZaiiWdezPrFefhaX2G3433jUkli1XuXcHRklLaFLNKh8zZ3Lw2/eB3Te
+         Jo0w==
+X-Forwarded-Encrypted: i=1; AL+hErGEJoZBDIUWDHoYeGhzqfsVV6ksDsWdRbz9n0PX33uEUBZMZBHY+LFvUxJSLmrO+fQSQKSg5BdP3iggtTUw@vger.kernel.org
+X-Gm-Message-State: AB4q+uEl+c2Td5fELINYJLtmw53LjkI0CyoAsqA/U2kiYcIF6OY5Lpyi
+	E3PX8FXZGYPv1w+uxPQu/6AaHctj4oEHQh08/bQPmAWXiEIADpC1QPqu
+X-Gm-Gg: AZFdTZc9nb/bfxN1lNBwDDcYYGTkud8sYY1b/TYtFXfhG0d1tUjiMYOCZPrLurNbRBO
+	rtTnOJeghZml0lhMYXLQG6xeSgP31QUoNzF5H9mfLye+5NOF9y4+wa+0OD/OOgcjWH2yvmoKD3j
+	uwodfN+T0I04dm0wlsq1yePZkMiujRlRXVZXn4dFNUie8ONwvh9zn9wAKhmK6bnpjfvh5KCEsxM
+	bK3scjVrbnNz7sxZ/ArKmVCQgPULAqJv7+2XTRpzENHwGi9YylmTvdjobEVzoTLaPxv2RNMySMV
+	nKhLGWyn+OPsxWQ4/dMJp/kKV8it6CCWvSfoJcVb4AYWSYU7dkdQHUBRNL2z1XWZeo3Auw4owZ9
+	X4R2XUn4DbRmMEf+kqxY7x37Hj8x4jS/qa+mck4FpZLOfigAqrpPX02wjWm+mUE0VT2CGfFJRtd
+	cOCnO4pwPnGoUornL5vXNR8fTo8yLB54PL7+SmpKP9VnHNTdNT8Wskq+oGorvzFXCkpvphOd0Wq
+	oAo+71iDf0BZVb9tltDsX6nfJSYIS3q1xVinbQ7ZzGlJqWeIoM875Idi3fWdi9s1hurnhDw3MEr
+	9EwH4JnZ5ii95MbcPok8cdIkhNWluwFndY8dWdGk6y45moB51u41+Ta/vMO++6jYlfhmMRgOTUb
+	VvXbnUL6PUgydb6SDSpj/g3whMYJxyA2S
+X-Received: by 2002:a05:6402:1cc5:b0:6c3:5923:1e7a with SMTP id 4fb4d7f45d1cf-6d2fff907f6mr6028812a12.29.1798195405125;
+        Fri, 25 Dec 2026 02:43:25 -0800 (PST)
+Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf86e05b8fsm5025269a12.0.2026.12.25.02.43.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:43:24 -0800 (PST)
+From: Amir Goldstein <amir73il@gmail.com>
+To: Qijun Xie <xqjun0315@gmail.com>
+Cc: linux-kselftest@vger.kernel.org, linux-unionfs@vger.kernel.org, shuah@kernel.org, miklos@szeredi.hu
+Subject: Re: [PATCH] selftests/ovl: test RWF_NOAPPEND on an O_APPEND file
+Date: Fri, 25 Dec 2026 11:31:11 +0100
+Message-ID: <7420ea16a0e34d7eb8c99aad348fa339@gmail.com>
+In-Reply-To: <20261224122142.969434-1-xqjun0315@gmail.com>
+References: <20261224122142.969434-1-xqjun0315@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -59,138 +99,16 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33zG5Ry5rF2TCQw--.35146S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF1DtF4DJw1DJr4xWF17ZFb_yoWrGr1fp3
-	yFg3s0gwnxW3WIqwnxKFZ2vFy5uw4kCF1UZrs2vry3XryUWw4Syay8K34aqa48JF97Xw1Y
-	v390qr9rCw1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeE_NUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RpmdGsuR7pRLAAA38
 
-Test write, truncate, and fallocate through a writable overlayfs file opened
-before the immutable flag is set.
+On Thu, Dec 24, 2026 at 1:21 PM Qijun Xie <xqjun0315@gmail.com> wrote:
+>
+> Before commit afa735786a89 ("backing-file: pass RWF_NOAPPEND to
+> synchronous writes"), overlayfs could append data even though
+> pwritev2() returned success. The synchronous write to the backing
+> file lost RWF_NOAPPEND, so O_APPEND took effect again.
+[...]
 
-Run each operation on the same xfs_io file descriptor used to set the flag.
-Cover an upper-origin file and a lower file copied up by the initial
-writable open. Clear the flag on the backing upper inode so the test also
-cleans up after kernels that do not enforce it through the overlay inode.
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Changes in v2:
-- Match the xfs_io operation names in expected failure output.
-- Exercise the test against the v3 overlayfs patch on an ext4 upper layer.
+Applied.
 
-Tested: xfstests overlay/093 on x86_64 QEMU with the v3 overlayfs patch
-applied; passed all 1 tests.
-
-tests/overlay/093     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++
- tests/overlay/093.out |  2 ++
- 2 files changed, 94 insertions(+)
-
-diff --git a/tests/overlay/093 b/tests/overlay/093
-new file mode 100755
-index 0000000..dc1fd9c
---- /dev/null
-+++ b/tests/overlay/093
-@@ -0,0 +1,92 @@
-+#! /bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# FS QA Test 093
-+#
-+# Writes, truncates, and fallocates through an open overlayfs file must fail
-+# after the immutable flag is set, for upper and copied-up files.
-+#
-+. ./common/preamble
-+_begin_fstest auto quick perms
-+
-+# Import common functions.
-+. ./common/attr
-+. ./common/filter
-+
-+_require_test
-+_require_scratch
-+_require_chattr i
-+_require_xfs_io_command "chattr"
-+_require_xfs_io_command "falloc"
-+
-+_scratch_mkfs
-+
-+lowerdir=$OVL_BASE_SCRATCH_MNT/$OVL_LOWER
-+upperdir=$OVL_BASE_SCRATCH_MNT/$OVL_UPPER
-+mkdir -p "$lowerdir" "$upperdir"
-+
-+for layer in upper copyup; do
-+	for operation in write truncate fallocate; do
-+		name="ovl-immutable-$layer-$operation"
-+		if [ "$layer" = upper ]; then
-+			printf original > "$upperdir/$name"
-+		else
-+			printf original > "$lowerdir/$name"
-+		fi
-+	done
-+done
-+
-+_scratch_mount
-+
-+clear_immutable_flags()
-+{
-+	local file
-+
-+	for file in "$upperdir"/ovl-immutable-*; do
-+		[ -e "$file" ] || continue
-+		$CHATTR_PROG -i "$file" > /dev/null 2>&1
-+	done
-+}
-+_register_cleanup clear_immutable_flags
-+
-+check_open_file_operation()
-+{
-+	local layer=$1
-+	local operation=$2
-+	local command=$3
-+	local name="ovl-immutable-$layer-$operation"
-+	local file="$SCRATCH_MNT/$name"
-+	local upperfile="$upperdir/$name"
-+	local output="$tmp.$name"
-+	local command_name=$4
-+
-+	# xfs_io opens the file before running these commands.  Keep that fd
-+	# open while setting the flag and attempting the operation.
-+	$XFS_IO_PROG -x -c "chattr +i" -c "$command" "$file" > "$output" 2>&1
-+	if ! grep -Eq "^$command_name:.*(Operation not permitted|Permission denied)" \
-+		"$output"; then
-+		echo "$layer $operation did not fail on the immutable file"
-+		cat "$output"
-+	fi
-+
-+	# On older kernels, clean up through the backing upper inode in case
-+	# the immutable flag was copied to the upper filesystem.
-+	$CHATTR_PROG -i "$upperfile" > /dev/null 2>&1
-+
-+	if [ ! -e "$upperfile" ]; then
-+		echo "$layer $operation did not create an upper file"
-+	elif [ "$(stat -c %s "$file")" != 8 ] ||
-+	     [ "$(cat "$file")" != original ]; then
-+		echo "$layer $operation changed the immutable file"
-+	fi
-+}
-+
-+for layer in upper copyup; do
-+	check_open_file_operation "$layer" write "pwrite 0 1" pwrite
-+	check_open_file_operation "$layer" truncate "truncate 0" ftruncate
-+	check_open_file_operation "$layer" fallocate "falloc 0 4096" fallocate
-+done
-+
-+echo "Silence is golden"
-+status=0
-+exit
-diff --git a/tests/overlay/093.out b/tests/overlay/093.out
-new file mode 100644
-index 0000000..f1c4027
---- /dev/null
-+++ b/tests/overlay/093.out
-@@ -0,0 +1,2 @@
-+QA output created by 093
-+Silence is golden
-
+Thanks,
+Amir.
