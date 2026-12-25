@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798181932;
-	b=jS2KVi3X8DXcn6UFlx2VbVG2TDI127h8+q31Gl4jTHvgm/HLAfbwN6G53vnX76Qak790
-	 G8SPLZEXnHGnJaAFd+Nw64S68rF8yJWVNIswBjXvMLJQbx9wTqD42WgwcTQl9dkIMiVA1
-	 dUkLFmREvk9kUFUtNizLFMR2v1nJd/qjnXCVsEMpnEfoTm+SRNEsYtqSw6/MRrs6XgVdo
-	 nSUqGWi2qNnq85yY6QmD+qNjDfRT/wlvTKbb4HMA36U+oNZhg8NPt8UinPCwT1hF/sm2I
-	 VcBV/zq3XCB/MggRt4WjkMQf8k+EOa1R+nXEW+N8VpOYJrm+Yf55fWhTqffew/jzyVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798181932;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798182242;
+	b=tHtFPoi13slTc11JMd8zMyqPTaZXhZSkI2D5FlvVSCzETwpP1wCCMkZcy5Xv0Oh7tiU9
+	 LhZlrzKhUV9p0S/ukmv24k4RzoBRhl9QLQbG+xy2dEwWmsZsrRSfgYQsykxeKkZ9iaw75
+	 CmpuIWpsaiBVkhwmSblPU6I//kVOv32dMy/CpKcvMOyRWSXbWqitwbK1ptWKMpgM+fkTl
+	 X6ZjN6TSEznSlOhQoJ4BbwtyEjJDTb1e1nTxLhC3bWsvQkhxsK/zCuR4wK1jSGI6Rw2tJ
+	 jav0ljskOWUi7pU9q/aSelMeE3guuo8oP5lSe4474CM8RjENkwv3ZroGPGV0QVXi2Lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182242;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YQditICdlNgF3WoDIzKNBMTFx8xo6U7f/4S0ZsC9XKs=;
-	b=C0LzNn0yjRKTPDr6CHWirKT+JdXMYG+OF/WLGmthCFthiBvX1tnh83A4b9C9eqZ6wf9z
-	 LtHVbnO9PUSc179cG+JM8hpS0Hi3d9Q+x7h+PLLajIo3OSC9KOk9w5wspnuYgL8j2fYQU
-	 CAI/l5tNRtawinJzHxao276Vkqo58wwKDjSoiJL5jMrZ2i0wIGAlH8DEqYQgS2WtG3hY+
-	 RVGz1rdwgoU+PkZm0NS1pX4GlvEyEPK4S83R/2mr7UY7SumU42na8ER55dL/6hojRSJ2K
-	 bupBUht8a3AOXPwc6U1ixSjO8/ATaeyV14Ts6V5QXYHNwFsfRUwa/gyJrIgZcIbRjLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=p3fGqKtjV7t7hk7ORE6+fJrvPx/5OmGNbBdGbitAHqo=;
+	b=v+IO3leXsg66gPEnyWv2/fUjReXIE/X1XPn5FpY19tWVqAroJ0WLoNV9ll2lxe4yFM6J
+	 QYuZqGIiqjhglvI+VafV6IUTdggfnn5FeLYD2u+JjqPfL1CPzP7Gj7YZqGDsleSicmcRD
+	 GEwQyGF2epGgtL5MgzyET+NRMenCOLmIO+ujtFL+/MEuc7+20fTjTb0AQlzqIDJrOC8J/
+	 vcSnBk0XdI96bxW4VGIn1XKmG0ZCDHxIPCcTMgR4xp17mASni6NBz11WX6iPCj8LMzUzo
+	 dM51mOCQWc/TY0ZVvlVYuy+Rte/2hC3NP5vVzGmZDu/osVgKET1df8xadBIFF+GNtGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQh0a662;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G8BXXzBd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF8D606A31F
-	for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 06:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF8D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF52606A33C
+	for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 07:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF52606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQh0a662
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so4531498eec.1
-        for <linux-unionfs@vger.kernel.org>; Thu, 24 Dec 2026 22:58:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G8BXXzBd
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5ad0c9d86so2205543e87.3
+        for <linux-unionfs@vger.kernel.org>; Thu, 24 Dec 2026 23:04:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798182240; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Wdqiu+rhf+9DMgOqs7jFA1ZoqlDRfEMxM3bvib4euhnGfYt9b/+HIaarXQS9iin5Ja
+         Vs1nCgBKN8+HgN3nXixBjHWy1ufSrri4TynKNGPyUe4eeiZgeaBgproBTeKXSX2zI5hc
+         YG7JUFoEQtNvWZ3z/cno8KhSVAwZtxiuycC9M4lcomcA5U+Eo04Bwll2rCC0qoNXI7R7
+         d4t4rHVZZ9syoYHRQCjIge5q/rrSaGdpDb1Bbm2XLIaAiVJyKI8R7TzWUIWu3MG8d/0s
+         AuzkhM2qDiFpWhvRwj4lbNIkecJCbwyhFk8s+x7G0WvXQOpXJAXYi8OJsWujXhifRmUI
+         XkWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=p3fGqKtjV7t7hk7ORE6+fJrvPx/5OmGNbBdGbitAHqo=;
+        fh=qApBJ1Ed9FGKtF+lChez9pwGyS/7Ly+jPCdaP8c3vcE=;
+        b=Kalsdea+cxZoFYwcPM5qLYdKVPDdXHaA3zYIM88bkUPYZHC3mspFOHuLLjjJtyIj0K
+         blAilsvHmRHlqbiAE+k0Q2gjjkZ2HOrdyCiWT1SET+HVqhgYpHidIV1zg/dqHSWd6QgK
+         anI1uldAmY4C7bdVlUhAvCgHNZYcIBOaTWEzREQbe54GMJ7kCYMxLu3IyvTH5GvoxVba
+         vj4GURCghJ13Mm4Zpv0RbXxevtWYFRZucizl/XulfQBRuV9QXb0Yxkv7v/xSA3+0H9gI
+         Ohnx8xGJzJNtC52r+EzeHQpmCnZ1odmCBDqYNuZDmPzSS8k+BwNbOcjhchNdMD733+k/
+         1meg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798181931; x=1798786731; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YQditICdlNgF3WoDIzKNBMTFx8xo6U7f/4S0ZsC9XKs=;
-        b=MQh0a662uTZzEV0m0wtnvmI7uZYCxyAKQ1K3fPxJnT7JVa5Ts1dtF7D2VFpp1kmei3
-         CXVCXvsAcRcJ3JVBcD+61HF7aAezgVBWdV32rafcdlnHWUHvXzqCd+X9JHn+KrdTCxZb
-         rI+WJFI4gsDCc/ICB1DeiZCZY78ZGQ+TJ22OLElLCqTim8E6gwT/65QDPuR0in3aea/O
-         SKm0b/EWsAtFRwEprBYsx9yZO/O2ZgERshu0QSCP5Axpj1jm2mUUrCEnLvV76hJAUsVn
-         Cc7BlngqbTVY3IIbMJujrnh1LGz8Tq5dvahpG+kNqupeVObQ5R5lKw/SMbyDFzAGLP/W
-         hgPg==
+        d=gmail.com; s=20260707; t=1798182240; x=1798787040; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=p3fGqKtjV7t7hk7ORE6+fJrvPx/5OmGNbBdGbitAHqo=;
+        b=G8BXXzBd3U4S4lnQiRyqzdMrUxNwBPKKHNBP8+QeCaG/1JXFVW3WJeJicHCUmw8rzh
+         iN+sYndc+ajwhKi1BjjdfSiLt/8G4t1ie8WdxoBc2H3UOV2M+FhOudQetcs8c9GyMNZv
+         /crn06bSeimsy0ctQ+CzNBRV2MZ5RHiuWm6uu1Lugw0rPytrgv2OMf9d+8aoAyTT66Sz
+         6jrq35XWv58t0VfYTQxeY8dWGE5r6Yo7yuZ82zLXJ3eLcqWYW6co66ZVW9rwew+zdmi9
+         +bj7fGZQAnZW0KKpxTsIgXFpOahradcApJID1H6IEm0Xd6pKPGB/5ANKJM6d60dBJmrl
+         GdjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798181931; x=1798786731;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YQditICdlNgF3WoDIzKNBMTFx8xo6U7f/4S0ZsC9XKs=;
-        b=JLNzBsRvOpE31ivRlSy1Hd2zTeLb2UEXmZaS7PUYVeOXceIMhHRjROckED6Nv1rVSw
-         00oApLxL+yevFxg6S+NGxYAbldcjLK13txJaQZGhJzYPiKN8vzzJDqPqKlUxU06ZAo6T
-         3V0bSNbxgOzvaRDvOUwjHGZcHHcW1IHi/SwfvaGQ5R1NBB9F65ykJ7KRGbZ/xgnGvx1M
-         4vITZPSfBf5OeNL97Mr8QriteZiNiHXOANbUzoh0aqi/vyt66nImeNAwCWv1b7iszl7G
-         2Huwj75r3Hl7VOlc/7tvxO1Rcg/E5vDi9GbmVajPzmWTNnsclAx9KHmOdUGcjVhg4Jnr
-         dcTA==
-X-Gm-Message-State: AB4q+uFG14ZWZF61eBsTJYrPx4Ho7cE9TzR35k+CZ4PmMKeusG1Ao7aN
-	zIlyZYHAVvscW9FDDRhqJgejRDiOszTUbBt7CWy7hhggv+AEnx2n0F8DQd3xjjjtpYM=
-X-Gm-Gg: AZFdTZdGYn8hknRDFI6j/8JjavyTNoEL/00jUS4jLFtUqu7OvrKsk6C2wgIl5mqu6qC
-	0wPrpx+sUHv1q3BpRd3Vof8jZrjzuUXAcr25oEeK67xC9DDp5dghQMTG5aFzaQxbcw/wcCQhCqJ
-	NXR5opPIlFUeeFta6qnjZ4R7Mg3VpQqmy6f9nwY/PERTZi24AHFV8Gg6FM+6+HkMcYgMVOviYbU
-	X/TnfgGnJP1pY1ND+xP6BbusBocqufu4Y/tacWmjGxI3E6PAxh57Oa9yd6/WjS4KG8fl6+RqKY+
-	jCes+RiFu9FaICSrlso+UVj7apsoL5IPZ7Ak3bBWcWDn/mJjAKE33uk6Zi26yI363s4ZPoUxGgS
-	NFDBgMBPL9ps8+M6inyFgdtzs+F5CsgxEdOvcq1IyRAtK3X94CY1AJBO5TB4b9lH01CA+osSLMj
-	ZU45oHhGIeAuERLlyWR7QlHEFF2Ha+P3J5njEXmcO7wceCI5EIZOYcTVGIMIlI3GyrAvCCngs8r
-	jZ1Yj/EM1MnjVPYNezdBEiSZgsMK03Ky96D/KgZyqIcEglNoLhIfuIcnqo6gTrSWRfhm1vCvHHN
-	rMTEf80aMJ2WYVaarPRU4It+RIasUnw39TZmvhszYedvWQIXwcrgvwOndBqtg68hPy7/tVNq8TE
-	qWCgcafhwh28vMU7IJAzAx9pgKm7Klm3Tk2cwEGdnEApwSA==
-X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr11115436eec.22.1798181931130;
-        Thu, 24 Dec 2026 22:58:51 -0800 (PST)
-Received: from LAPTOP-NTHRMJ1N (dot1xs1355.14-192-19.wlan.ms.dendai.ac.jp. [133.14.197.75])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm57222872eec.17.2026.12.24.22.58.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 22:58:50 -0800 (PST)
-From: JUCK-Kurohasu <rinkairinne2.28@gmail.com>
-To: linux-unionfs@vger.kernel.org
-Cc: miklos@szeredi.hu,
-	amir73il@gmail.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	"JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
-Subject: [PATCH v4 2/2] selftests: add overlayfs copy up inode identity test
-Date: Fri, 25 Dec 2026 15:58:31 +0900
-Message-ID: <20261225065831.1110-3-rinkairinne2.28@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261225065831.1110-1-rinkairinne2.28@gmail.com>
-References: <20261225065831.1110-1-rinkairinne2.28@gmail.com>
+        d=1e100.net; s=20260707; t=1798182240; x=1798787040;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p3fGqKtjV7t7hk7ORE6+fJrvPx/5OmGNbBdGbitAHqo=;
+        b=Op4L/G9zMV7kKeta6BJbZQXiCQt2k78Ezsa14KL5YujnoMJ2LjlbvyrMdChP8oKqOP
+         oA6qy9b3WSBoZseCRJZoYHeea7lWOBiTBjGoObXXnfuGKAVXNyXs5YgtoDg/kGtDhrvm
+         KIE68yiDzuaSCWy+eTUcCZYcJXnm/WHZWIFYeg6eohtD/LDh52Pov5Yemot6YfhpMkaa
+         Bhilh6UBlSzC/czlxxQuMkTd3HY6k0vifadW8tsnM7+GoRZi0w10/mWIe6fogXF8vNz5
+         aCD9JFU6uaa1JmEjNvqox9MXeURnj7RiOCTu/sBWvGofsRwLQGOo+964NWdrlKuTJ6+z
+         y8bA==
+X-Gm-Message-State: AB4q+uG77wyqBUYUxxb8KR2VPEI7AFyXsLImUb8MC3/8OTsUuX8AjLS3
+	HVZyaO1AZtWhjf9X0bXlWQXAorFLP24Vcmt5uliCGVJnET1+Z9pU5IEdHhcJv8Q6oVFDKY+Lha2
+	GhC7sHMoAwECg4rdOtMZx9ddYzfhvWptMfnLEKdBHqQ==
+X-Gm-Gg: AZFdTZc4g2Nb+sqUtnEG8p8NKTe8XuSGx0VGCim7Upn52Lebu/+i907rmuG+5EF6Z3b
+	lWBz0vds/bQPVfDqBG2NTfRG48hHg3GoU5CHcKFiZRMTMykypVr9BtuKDeOT7CfvuM4MD+A2Xw2
+	KFQGTBvrfELPASdYCcNWB3CVb/AnH0XPWRJ/TcXwKp78OLj+r5LhaFB1hoZpRAPiMw7Va6eUjX6
+	D/9STRxuuGT+bcwxv25eUcv7APW4YDA7mflICF4gFbNGtKeKJ30MsR0gLoMK6LZh7/sPa1CPmuR
+	dKHIB/LuFpXP8UZ2eGpNwu10f2baszU+aIxwYq2M0eWLJpSjJWPWuQECuReZCpIvgTYWu3V7C2y
+	NCHeVBqKoUteJ6ziraxRFYMBdwNfkHfU37rSRtFBUc9w+dqL2XTCe0UJ3t5g=
+X-Received: by 2002:a05:6512:1109:b0:5c5:1c97:6502 with SMTP id
+ 2adb3069b0e04-5c5a3ae5926mr2600151e87.2.1798182239310; Thu, 24 Dec 2026
+ 23:03:59 -0800 (PST)
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
 List-Post: <mailto:linux-unionfs@vger.kernel.org>
@@ -100,390 +103,370 @@ List-Unsubscribe: <mailto:linux-unionfs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-unionfs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214121529.1640-1-rinkairinne2.28@gmail.com>
+ <CAOQ4uxjo8PWXongNAE+PZA7rD0+OHNVQeeXskA0AZTq8UZ6qKQ@mail.gmail.com>
+ <CALKwNC-fjjyg9OgRuZ_+PAXEK-MWr9EM7nEHzdzYootpWVozHA@mail.gmail.com>
+ <CAOQ4uxi4YW-PeaK7JUhE7Qg71f3HgYpAg-JiPQ2AnBuYNV4hVw@mail.gmail.com>
+ <CAOQ4uxjSZ0ux=whLUvWRNxMD=zRtvUizeiuS2rj6=NTHoGcksg@mail.gmail.com>
+ <CAOQ4uxgRbve07+RH5TvY6Re_pFh2x6DkA=+LxAXq4pqN6THhHg@mail.gmail.com>
+ <CALKwNC_2oB51LUGQLRSs5igN6Ah_uvU_QuET=APbZdCD3xrFXA@mail.gmail.com> <CAOQ4uxiKDq49ionmR-S4Pfs-x5eSF6hv7E2bs3H4ZjPa-GNVdQ@mail.gmail.com>
+In-Reply-To: <CAOQ4uxiKDq49ionmR-S4Pfs-x5eSF6hv7E2bs3H4ZjPa-GNVdQ@mail.gmail.com>
+From: =?UTF-8?B?44GY44KD44Gj44GP?= <rinkairinne2.28@gmail.com>
+Date: Fri, 25 Dec 2026 16:03:46 +0900
+X-Gm-Features: Aa3M54poyQp6gFYCIvejkUiiskTJO6e8C8U11ik1pz2BLDEo9B6hid7cUePHoho
+Message-ID: <CALKwNC-Cftn1XPe9D8e1fFupxT0+-kFMvv_JowVebcug_w-kBQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] ovl: keep one overlay inode per upper inode after
+ copy up
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: linux-unionfs@vger.kernel.org, Miklos Szeredi <miklos@szeredi.hu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: "JUCK (Kohei Shimo)" <rinkairinne2.28@gmail.com>
+Hi Amir,
 
-Add a test that a file which was copied up is still one overlay inode,
-both through a new hardlink and through the same name after its dentry
-is evicted while the inode is pinned by an inotify watch, and that st_ino
-does not change on copy up.
+Thanks for bringing it back to the list, I replied only to you by
+mistake.
 
-It covers the two common cases in which copy up stores a null origin file
-handle: a mount made in a user namespace, and a ramfs lower, which has no
-export operations, in the initial user namespace.  The ramfs tests run
-with and without metacopy, and they also check a merge directory, which
-is still found by its lower inode.
+> Go with (a) please, because it meets an important principle:
+> Corner cases (*) should not complicate the code.
 
-The user namespace tests also run without root.  The ramfs tests need
-root and write /proc/sys/vm/drop_caches.
-Signed-off-by: JUCK (Kohei Shimo) <rinkairinne2.28@gmail.com>
----
- .../filesystems/overlayfs/.gitignore          |   1 +
- .../selftests/filesystems/overlayfs/Makefile  |   2 +
- .../selftests/filesystems/overlayfs/config    |   5 +
- .../filesystems/overlayfs/copy_up_inode.c     | 319 ++++++++++++++++++
- 4 files changed, 327 insertions(+)
- create mode 100644 tools/testing/selftests/filesystems/overlayfs/config
- create mode 100644 tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
+Done, I posted v4 with (a) and with st_ino kept constant across copy up.
+It also fixes the metacopy case without a separate patch, because the
+key is the upper inode both before and after the data copy up.
 
-diff --git a/tools/testing/selftests/filesystems/overlayfs/.gitignore b/tools/testing/selftests/filesystems/overlayfs/.gitignore
-index b343cc4300..4b081ffc7b 100644
---- a/tools/testing/selftests/filesystems/overlayfs/.gitignore
-+++ b/tools/testing/selftests/filesystems/overlayfs/.gitignore
-@@ -3,3 +3,4 @@ dev_in_maps
- set_layers_via_fds
- idmapped_mounts
- automount_in_layer
-+copy_up_inode
-diff --git a/tools/testing/selftests/filesystems/overlayfs/Makefile b/tools/testing/selftests/filesystems/overlayfs/Makefile
-index 382a59bda5..186bc76404 100644
---- a/tools/testing/selftests/filesystems/overlayfs/Makefile
-+++ b/tools/testing/selftests/filesystems/overlayfs/Makefile
-@@ -10,8 +10,10 @@ TEST_GEN_PROGS := dev_in_maps
- TEST_GEN_PROGS += set_layers_via_fds
- TEST_GEN_PROGS += idmapped_mounts
- TEST_GEN_PROGS += automount_in_layer
-+TEST_GEN_PROGS += copy_up_inode
- 
- include ../../lib.mk
- 
- $(OUTPUT)/set_layers_via_fds: ../utils.c
- $(OUTPUT)/idmapped_mounts: ../utils.c
-+$(OUTPUT)/copy_up_inode: ../utils.c
-diff --git a/tools/testing/selftests/filesystems/overlayfs/config b/tools/testing/selftests/filesystems/overlayfs/config
-new file mode 100644
-index 0000000000..f83744b45a
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/overlayfs/config
-@@ -0,0 +1,5 @@
-+CONFIG_INOTIFY_USER=y
-+CONFIG_OVERLAY_FS=y
-+CONFIG_TMPFS=y
-+CONFIG_TMPFS_XATTR=y
-+CONFIG_USER_NS=y
-diff --git a/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
-new file mode 100644
-index 0000000000..68d76703b4
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/overlayfs/copy_up_inode.c
-@@ -0,0 +1,319 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A file that was copied up must still be one overlay inode, whatever name
-+ * it is reached by: a new hardlink, or the same name after its dentry was
-+ * evicted while the inode stays pinned (here by an inotify watch).  Two
-+ * overlay inodes for one upper inode give the names different st_ino and
-+ * separate flock() locks and inotify watches.
-+ *
-+ * This is easy to get wrong when the origin of the copy up cannot be
-+ * decoded, so that a lookup of the upper only knows the upper inode: in a
-+ * mount made in a user namespace, and with a lower fs that has no export
-+ * operations (ramfs).  st_ino must not change on copy up in these mounts
-+ * either.
-+ *
-+ * The tests that evict dentries write /proc/sys/vm/drop_caches.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/file.h>
-+#include <sys/inotify.h>
-+#include <sys/mount.h>
-+#include <sys/stat.h>
-+#include <sys/xattr.h>
-+
-+#include "kselftest_harness.h"
-+#include "../wrappers.h"
-+#include "../utils.h"
-+
-+/* Each test mounts its own tmpfs here, in a private mount namespace */
-+#define BASE	"/tmp"
-+
-+static bool ovl_supported(void)
-+{
-+	int fd = sys_fsopen("overlay", 0);
-+
-+	if (fd < 0)
-+		return false;
-+	close(fd);
-+	return true;
-+}
-+
-+static int create_file(const char *path)
-+{
-+	int fd = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0644);
-+
-+	if (fd < 0)
-+		return -1;
-+	if (write(fd, "lower", 5) != 5) {
-+		close(fd);
-+		return -1;
-+	}
-+	return close(fd);
-+}
-+
-+/*
-+ * One pass of drop_caches only clears DCACHE_REFERENCED on a dentry that was
-+ * used recently, so do three passes to evict it.
-+ */
-+static int drop_dentries(void)
-+{
-+	int fd, i;
-+
-+	sync();
-+	fd = open("/proc/sys/vm/drop_caches", O_WRONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -1;
-+	for (i = 0; i < 3; i++) {
-+		if (pwrite(fd, "2", 1, 0) != 1) {
-+			close(fd);
-+			return -1;
-+		}
-+	}
-+	return close(fd);
-+}
-+
-+static bool same_ino(const char *a, const char *b)
-+{
-+	struct stat sa, sb;
-+
-+	return !lstat(a, &sa) && !lstat(b, &sb) &&
-+	       sa.st_dev == sb.st_dev && sa.st_ino == sb.st_ino;
-+}
-+
-+/* An exclusive flock() through one name must block one through the other */
-+static bool flock_conflicts(const char *a, const char *b)
-+{
-+	bool blocked = false;
-+	int fa, fb;
-+
-+	fa = open(a, O_RDONLY | O_CLOEXEC);
-+	fb = open(b, O_RDONLY | O_CLOEXEC);
-+	if (fa >= 0 && fb >= 0 && !flock(fa, LOCK_EX | LOCK_NB))
-+		blocked = flock(fb, LOCK_EX | LOCK_NB) == -1 &&
-+			  errno == EWOULDBLOCK;
-+	if (fa >= 0)
-+		close(fa);
-+	if (fb >= 0)
-+		close(fb);
-+	return blocked;
-+}
-+
-+/* Overlay mounted in a user namespace, so the origin fh is null */
-+FIXTURE(userns) {
-+};
-+
-+FIXTURE_SETUP(userns)
-+{
-+	if (enter_userns())
-+		SKIP(return, "cannot create a user namespace");
-+	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
-+	/* fsopen() needs the privileges that the user namespace gives */
-+	if (!ovl_supported())
-+		SKIP(return, "test requires overlayfs");
-+	if (mount("tmpfs", BASE, "tmpfs", 0, "mode=0755"))
-+		SKIP(return, "cannot mount tmpfs: %s", strerror(errno));
-+	ASSERT_EQ(mkdir(BASE "/l", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/u", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/w", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/m", 0755), 0);
-+	ASSERT_EQ(create_file(BASE "/l/f"), 0);
-+	ASSERT_EQ(symlink("target", BASE "/l/s"), 0);
-+
-+	if (mount("overlay", BASE "/m", "overlay", 0,
-+		  "lowerdir=" BASE "/l,upperdir=" BASE "/u,workdir=" BASE "/w,userxattr"))
-+		SKIP(return, "cannot mount overlayfs in a user namespace: %s",
-+		     strerror(errno));
-+}
-+
-+FIXTURE_TEARDOWN(userns)
-+{
-+}
-+
-+TEST_F(userns, hardlink_of_copied_up_file)
-+{
-+	/* link() copies up f */
-+	ASSERT_EQ(link(BASE "/m/f", BASE "/m/h"), 0);
-+	EXPECT_TRUE(same_ino(BASE "/m/f", BASE "/m/h"));
-+	EXPECT_TRUE(flock_conflicts(BASE "/m/f", BASE "/m/h"));
-+}
-+
-+TEST_F(userns, hardlink_of_copied_up_symlink)
-+{
-+	/* a symlink is copied up through the workdir, not with O_TMPFILE */
-+	ASSERT_EQ(link(BASE "/m/s", BASE "/m/s2"), 0);
-+	EXPECT_TRUE(same_ino(BASE "/m/s", BASE "/m/s2"));
-+}
-+
-+TEST_F(userns, const_ino_on_copy_up)
-+{
-+	struct stat before, after;
-+	int fd;
-+
-+	fd = open(BASE "/m/f", O_RDONLY | O_CLOEXEC);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(fstat(fd, &before), 0);
-+	ASSERT_EQ(chmod(BASE "/m/f", 0600), 0);
-+	ASSERT_EQ(access(BASE "/u/f", F_OK), 0);
-+	ASSERT_EQ(fstat(fd, &after), 0);
-+	EXPECT_EQ(before.st_dev, after.st_dev);
-+	EXPECT_EQ(before.st_ino, after.st_ino);
-+	close(fd);
-+}
-+
-+/*
-+ * Overlay mounted in the initial user namespace on a ramfs lower, which has
-+ * no export operations, so the origin fh is null here too.
-+ */
-+FIXTURE(nofh) {
-+	int in;
-+};
-+
-+FIXTURE_VARIANT(nofh) {
-+	const char *opts;
-+	bool metacopy;
-+};
-+
-+FIXTURE_VARIANT_ADD(nofh, full) {
-+	.opts = "metacopy=off",
-+};
-+
-+FIXTURE_VARIANT_ADD(nofh, metacopy) {
-+	.opts = "metacopy=on,redirect_dir=on",
-+	.metacopy = true,
-+};
-+
-+FIXTURE_SETUP(nofh)
-+{
-+	char opts[256];
-+
-+	if (geteuid())
-+		SKIP(return, "test requires root");
-+	if (!ovl_supported())
-+		SKIP(return, "test requires overlayfs");
-+	self->in = inotify_init1(IN_CLOEXEC);
-+	if (self->in < 0)
-+		SKIP(return, "test requires inotify: %s", strerror(errno));
-+
-+	ASSERT_EQ(unshare(CLONE_NEWNS), 0);
-+	ASSERT_EQ(mount("", "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
-+	if (mount("tmpfs", BASE, "tmpfs", 0, "mode=0755"))
-+		SKIP(return, "cannot mount tmpfs: %s", strerror(errno));
-+	ASSERT_EQ(mkdir(BASE "/l", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/u", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/w", 0755), 0);
-+	ASSERT_EQ(mkdir(BASE "/m", 0755), 0);
-+	ASSERT_EQ(mount("ramfs", BASE "/l", "ramfs", 0, "mode=0755"), 0);
-+	ASSERT_EQ(create_file(BASE "/l/f"), 0);
-+	ASSERT_EQ(mkdir(BASE "/l/d", 0755), 0);
-+	ASSERT_EQ(create_file(BASE "/l/d/inner"), 0);
-+
-+	snprintf(opts, sizeof(opts),
-+		 "lowerdir=" BASE "/l,upperdir=" BASE "/u,workdir=" BASE "/w,%s",
-+		 variant->opts);
-+	ASSERT_EQ(mount("overlay", BASE "/m", "overlay", 0, opts), 0);
-+
-+	/* overlayfs falls back to metacopy=off if upper has no xattr support */
-+	if (variant->metacopy) {
-+		ASSERT_EQ(create_file(BASE "/l/probe"), 0);
-+		ASSERT_EQ(chmod(BASE "/m/probe", 0600), 0);
-+		if (getxattr(BASE "/u/probe", "trusted.overlay.metacopy",
-+			     NULL, 0) < 0)
-+			SKIP(return, "no metacopy: %s", strerror(errno));
-+	}
-+}
-+
-+FIXTURE_TEARDOWN(nofh)
-+{
-+	close(self->in);
-+}
-+
-+TEST_F(nofh, hardlink_of_copied_up_file)
-+{
-+	int wd_f, wd_h;
-+
-+	wd_f = inotify_add_watch(self->in, BASE "/m/f", IN_ATTRIB);
-+	ASSERT_GE(wd_f, 0);
-+	/* link() copies up f */
-+	ASSERT_EQ(link(BASE "/m/f", BASE "/m/h"), 0);
-+	EXPECT_TRUE(same_ino(BASE "/m/f", BASE "/m/h"));
-+	EXPECT_TRUE(flock_conflicts(BASE "/m/f", BASE "/m/h"));
-+	wd_h = inotify_add_watch(self->in, BASE "/m/h", IN_ATTRIB);
-+	EXPECT_EQ(wd_f, wd_h);
-+}
-+
-+TEST_F(nofh, copied_up_file_after_dentry_eviction)
-+{
-+	int wd1, wd2;
-+
-+	wd1 = inotify_add_watch(self->in, BASE "/m/f", IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	ASSERT_EQ(chmod(BASE "/m/f", 0600), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, BASE "/m/f", IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+TEST_F(nofh, copied_up_dir_after_dentry_eviction)
-+{
-+	int wd1, wd2;
-+
-+	wd1 = inotify_add_watch(self->in, BASE "/m/d", IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	ASSERT_EQ(chmod(BASE "/m/d", 0700), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, BASE "/m/d", IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+}
-+
-+/* With metacopy, the data is copied up after the inode was copied up */
-+TEST_F(nofh, data_copy_up_after_dentry_eviction)
-+{
-+	int fd, wd1, wd2;
-+
-+	wd1 = inotify_add_watch(self->in, BASE "/m/f", IN_ATTRIB);
-+	ASSERT_GE(wd1, 0);
-+	ASSERT_EQ(link(BASE "/m/f", BASE "/m/h"), 0);
-+	fd = open(BASE "/m/f", O_WRONLY | O_CLOEXEC);
-+	ASSERT_GE(fd, 0);
-+	close(fd);
-+	ASSERT_LT(getxattr(BASE "/u/f", "trusted.overlay.metacopy", NULL, 0), 0);
-+	ASSERT_EQ(drop_dentries(), 0);
-+
-+	wd2 = inotify_add_watch(self->in, BASE "/m/f", IN_ATTRIB);
-+	EXPECT_EQ(wd1, wd2);
-+	EXPECT_TRUE(same_ino(BASE "/m/f", BASE "/m/h"));
-+}
-+
-+TEST_F(nofh, const_ino_on_copy_up)
-+{
-+	struct stat before, after;
-+	int fd, wfd;
-+
-+	fd = open(BASE "/m/f", O_RDONLY | O_CLOEXEC);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(fstat(fd, &before), 0);
-+
-+	ASSERT_EQ(chmod(BASE "/m/f", 0600), 0);
-+	ASSERT_EQ(access(BASE "/u/f", F_OK), 0);
-+	ASSERT_EQ(fstat(fd, &after), 0);
-+	EXPECT_EQ(before.st_dev, after.st_dev);
-+	EXPECT_EQ(before.st_ino, after.st_ino);
-+
-+	wfd = open(BASE "/m/f", O_WRONLY | O_CLOEXEC);
-+	ASSERT_GE(wfd, 0);
-+	close(wfd);
-+	ASSERT_EQ(fstat(fd, &after), 0);
-+	EXPECT_EQ(before.st_dev, after.st_dev);
-+	EXPECT_EQ(before.st_ino, after.st_ino);
-+	close(fd);
-+}
-+
-+TEST_HARNESS_MAIN
+About the in-flight lookup issue: I have now reproduced it on v3 with a
+delay before ovl_get_inode(), and the new data was lost. With the same
+delay, v4 keeps it.
+
+> assuming you do not find any flaws in this plan, I will be happy to
+> get it as patch 2.
+
+I read the code with the origin xino plan in mind. I like it, and I think
+it covers the metacopy case too. I found no blocker, but I have some
+questions:
+
+1. i_ino is not always unique. When a lower hardlink is broken on copy
+up, the overlay inode keeps the i_ino of the lower inode, so several
+broken hardlinks can have the same i_ino. The same can happen on xino
+overflow. What about using i_ino only as the hash value, and still
+comparing the real inode in ovl_inode_test()? The lookup by xino origin
+would use another test function, which compares i_ino and the real upper.
+Then a collision only makes a hash chain longer. The other users of the
+real inode key, ovl_lookup_inode() and the trap inodes, would need to
+compute the same hash value.
+
+2. The mapped i_ino depends on the mount. The fsid depends on the order
+of the layers, and the number of xino bits on the number of filesystems.
+After a mount with other layers, a stored value can match an unrelated
+inode. Comparing the real upper catches this for a cached inode. But if
+no inode is cached, there is nothing to compare with. Should we then
+ignore the xino origin and use the upper st_ino? In that case st_ino is
+stable while the inode is cached, but not after eviction or a mount
+cycle. Or do you want to report the stored value as st_ino?
+
+3. xino=3Dauto falls back to xino=3Doff when a layer cannot decode file
+handles, or has a bad uuid. These are the cases that need the xino
+origin, so without an explicit xino=3Don it would only work when all layers
+are on the same fs. Should xino=3Dauto stay enabled in these cases?
+
+4. A symlink or special file with userxattr cannot store any origin, so I
+think it has to stay with the solution of patch 1.
+
+I would like to finish v4 first and then try this as a separate series,
+with fstests based on the existing xino tests. I will look at userns and
+idmapped support for the unionmount testsuite after that.
+
+I used an AI assistant to read the code and to write this mail. The
+points above come from reading the code, I have not written a prototype
+yet.
+
+Thanks,
+JUCK
+
+2026=E5=B9=B412=E6=9C=8819=E6=97=A5(=E5=9C=9F) 23:01 Amir Goldstein <amir73=
+il@gmail.com>:
+>
+> On Fri, Dec 18, 2026 at 6:18=E2=80=AFAM =E3=81=98=E3=82=83=E3=81=A3=E3=81=
+=8F <rinkairinne2.28@gmail.com> wrote:
+> >
+> > Hi Amir,
+> >
+> > Thanks, I went through the sashiko review. Most points look valid to me
+> > from reading the code. Two of them affect the approach itself, so I wou=
+ld
+> > like your opinion before I write v4.
+>
+> This discussion has become too important for the public to have privately=
+.
+> There is nothing private in here so I took the liberty to bring it
+> back to the list.
+> Below quoted my "redirect_dir=3Dorigin" proposal which is needed for cont=
+ext.
+>
+> > > > On Thu, Dec 17, 2026 at 2:08=E2=80=AFPM Amir Goldstein <amir73il@gm=
+ail.com> wrote:
+> > > > >
+> > > > >
+> > > > > Note that this approach has potential to solve another issue,
+> > > > > not only the two inodes after copy up, but also stable st_ino
+> > > > > across evict and mount cycle, which origin is meant to solve.
+> > > > >
+> > > > > In theory, granted that admin opts in to preserving st_ino on cop=
+y up
+> > > > > when decoding origin is not possible, treat non-metacopy copy up =
+similar
+> > > > > to metacopy copy up: with the opt-in we ALWAYS write a redirect o=
+n copy
+> > > > > up, we update it on rename and link as we do for metacopy files, =
+we DO
+> > > > > NOT remove it after data copy up, and lookup continues to follow =
+it to
+> > > > > the origin.
+> > > > >
+> > > > > Lower hardlinks are not solved by this; same as with origin, they=
+ still
+> > > > > get the upper st_ino unless index is enabled.
+> > > > >
+> > > > > All this is very much hand waving and I did read the code to conf=
+irm
+> > > > > everything, but the basic concept stands - redirect could be a re=
+placement
+> > > > > for origin, when decoding origin is not possible, same as for dir=
+ectories.
+> > > > >
+> > > > > The implication on users is probably minimal, unless the unpriv c=
+ontainers
+> > > > > maybe becomes more commonly used, so I would not want this to ove=
+r
+> > > > > complicate the ovl_lookup code. But perhaps if the code is writte=
+n
+> > > > > nicely, all pieces of the puzzle should already exist for directo=
+ries,
+> > > > > so maybe it won't complicate the code too much. I hope.
+> > > > >
+> > > > > For opt-in I would choose a new redirect_dir mode, stronger than
+> > > > > "redirect_dir=3Don":
+> > > > >
+> > > > > Mount options:
+> > > > >
+> > > > > - "redirect_dir=3Dorigin":
+> > > > >     Redirects are created and followed to the lower origin.
+> > > > > - "redirect_dir=3Don":
+> > > > >     Redirects are created and followed for directories and metaco=
+py.
+> > > > > - "redirect_dir=3Dfollow":
+> > > > >     Redirects are not created, but followed.
+> > > > > - "redirect_dir=3Dfollowdata":
+> > > > >     Redirects are not created.
+> > > > >     Only redirects from lower to lowerdata are followed.
+> > > > > - "redirect_dir=3Dnofollow":
+> > > > >     Redirects are not created and not followed.
+> > > > > - "redirect_dir=3Doff":
+> > > > >     Redirects are not created.
+> > > > >     Which redirects are followed depends on "redirect_always_foll=
+ow" in the
+> > > > >     kernel/module config, on data-only lower layers and on the "u=
+serxattr"
+> > > > >     mount option.
+> > > > >
+> > > > > Good luck!
+> > > >
+> > > > Forgot to say, if you do decide to follow up with this improvement,
+> > > > Please keep the fix for the race in patch 2 independent of the new =
+mode,
+> > > > so it can be merged first.
+> > > >
+> > > > You can also defer this work to another patch set.
+> > > > For this "new" feature you would need to also update
+> > > > Documentation/filesystems/overlayfs.rst and write some fstests,
+> > > > both very important skills for a newbie kernel developer.
+> > > >
+> > > > For an example of what that looks like, see the test that Giuseppe
+> > > > wrote for the recently added "redirect_dir=3Dfollowdata" mode -
+> > > > overlay/090 and the
+> > > > _require_scratch_overlay_redirect_followdata() helper in common/ove=
+rlay:
+> > > >
+> > > > We might also consider auto converting redirect_dir=3Don to redirec=
+t_dir=3Dorigi
+> > > > in current situations where default index on is disabled (e.g. user=
+ns)
+> > > > similar to auto enabling followdata in some situations.
+> > > >
+> > > > Thanks,
+> > > > Amir.
+>
+> >
+> > 1. Rehashing a live inode (patches 1 and 2) is not RCU safe.
+> > remove_inode_hash() uses hlist_del_init_rcu(), and __insert_inode_hash(=
+)
+> > right after it overwrites i_hash.next with the head of the new bucket.
+> > ilookup(), find_inode_rcu(), find_inode_by_ino_rcu() and iunique() walk
+> > the global inode_hashtable under RCU and do not retry on a miss, so a
+> > reader on the old bucket can be diverted and miss other inodes, of any
+> > filesystem. So please don't take patch 1 as is.
+> >
+>
+> I never had a good gut feeling about it anyway ;)
+>
+> > 2. Moving the key while the inode can have other upper hardlinks races
+> > with a lookup that is already in flight. If a lookup of another hardlin=
+k
+> > reads the metacopy xattr before the data copy up and calls
+> > ovl_get_inode() after the rehash, it misses the inode and creates a
+> > second one without OVL_UPPERDATA. A later write through that name copie=
+s
+> > the lower data up again, over the new upper data. I think this also
+> > applies to the sequence you suggested (remove metacopy, rehash, remove
+> > redirect), because the lookup computes its key from xattrs it read
+> > earlier.
+>
+> True.
+>
+> >
+> > For the metacopy case, I would like to try your approach without the
+> > rehash and without removing the redirect: set an absolute redirect on
+> > metacopy copy up when the origin cannot be decoded, keep it after the
+> > data copy up, and let lookup follow it for a non-metacopy upper with no
+> > origin. The key then stays the lower inode and nothing moves. If the
+> > redirect cannot be set (redirect_max), fall back to a full copy up.
+> >
+>
+> OK, but there are some caveats.
+> Following an absolute redirect costs, so it needs to be opt-in e.g.
+> redirect_dir=3Dorigin.
+> We may choose this mode automatically for fs without origin support
+> but ONLY if the user hasn't explicitly specified another redirect mode,
+> so there is a way to at least opt-out of this cost.
+> NOTE that userxattr do not allow redirect_dir=3Don nor metadata at all,
+> so the metacopy case is narrowed down to lower fs without fh or bad uuid
+>
+> > For the non-metacopy case, including userxattr mounts where redirects
+> > are not allowed, I see these options:
+> >
+> > a) Do not hash by the lower inode at lookup when copy up will not store
+> >    a decodable origin, as for a lower hardlink that will be broken. The
+> >    inode is then hashed only once, by the upper inode on copy up. The
+> >    cost is that in such mounts an inotify watch on a lower file that is
+> >    not copied up can be lost after its dentry is evicted, which is what
+> >    764baba80168 fixed.
+> > b) Keep hashing by the lower inode, and add a per-sb map from the upper
+> >    inode to the overlay inode for these cases, which lookup checks when
+> >    it finds no lower. Nothing moves in the inode hash and fsnotify keep=
+s
+> >    working, but it is new code.
+> > c) Wait for an RCU grace period between the remove and the insert. That
+> >    adds a synchronize_rcu() to every such copy up, so I don't think it
+> >    is acceptable.
+> >
+> > Which direction would you prefer?
+>
+> Go with (a) please, because it meets an important principle:
+>
+> Corner cases (*) should not complicate the code.
+> If we can deal with them as an existing case (lower hardlink) this is bet=
+ter.
+>
+> However, please take care about this:
+>
+>         if (bylower)
+>                 ovl_set_flag(OVL_CONST_INO, inode);
+>
+> Today, bylower means two things which are always aligned:
+> 1. node stays hashed by lower
+> 2. st_ino is const across copy up
+>
+> For lower hardlinks (no index) both are false.
+>
+> For the new case, 1 is false, but 2 SHOULD remain true.
+>
+> Consequence: inotify watch still broken, but applications
+> that rely on stable st_ino of an open file do not break.
+>
+> (*) Now let's say that rootless containers are not a corner case and
+> people do really need this to work.
+>
+> After a simple patch 1 with modified (a) with Fixes and cc stable,
+> we can consider an improvement, a simplified form of (b)
+> upper to lower index -
+> unique st_ino is promised with ovl_same_fs() or with xino, so in
+> case of ovl_same_dev():
+> - hash ovl inode by the ovl i_ino instead of by the real inode
+> - without origin support, we currently anyway store a null (empty) origin=
+ xattr
+> - define ovl fh flag OVL_FH_FLAG_XINO,which implies that fid[] is 64bit i=
+no
+> - ovl_check_fb_len() on old kernels already treats this the same as null =
+fh
+> - compute i_ino with ovl_map_ino() before hashing ovl inode
+> - if by_lower is true, store i_ino in origin xattr instead of null fh
+> - on lookup we anyway always read the null origin, so we will
+>   also *consult* an xino origin for existing hashed inode
+> - we never trust xino origin so we can allow it with userxattr
+> - we lookup and inode by xino origin and if we find one we compare
+>   its real upper to the upper we found on lookup
+>
+> > I will fix the other points in v4:
+> > the origin xattr that is not stored for a symlink with userxattr or wit=
+h
+>
+> near zero consequences not hashing lower symlink with userxattr
+>
+> > noxattr, the origin check in patch 2, and the selftest issues.
+> >
+>
+> I'm not sure, but I think the origin xino plan also deals with
+> the metadata case?
+>
+> Having written this plan down, it doesn't sound so bad,
+> so assuming you do not find any flaws in this plan, I will be happy to
+> get it as patch 2.
+>
+> XINO_AUTO is almost always a good idea.
+> The only reason it wasn't enabled by default is:
+> "The mapped 64bit inode numbers might not be compatible with applications=
+ that
+> expect 32bit inodes. If compatibility with applications that expect
+> 32bit inodes is
+> not an issue, then it is safe and recommended to say Y here
+>
+> Once we have implemented origin xino, we document the benefit that
+> it brings to rootless containers in Kconfig and in overlayfs.rst  and it =
+is
+> up to distros and container runtimes to pick this up.
+>
+> > These conclusions come from reading the code with the AI assistant; I
+> > have not reproduced the RCU or the in-flight lookup issue.
+>
+> It's always better to have code for which we do not need to prove
+> that there are no data races ;)
+>
+> I like the shaping solution. I hope it works out.
+>
+> For the simple patch 1 fix a sefltest is probably the best
+> as you sent in v3.
+>
+> For the origin xino, proper regression tests in fstests are needed,
+> probably variants of the existing xino tests.
+>
+> One thing I was thinking about - adding userns support to
+> unionmount testsuite, which has a setup step and run step.
+>
+> Then it is a simple matter of cloning the fstests that run, e.g.:
+> _unionmount_testsuite_run --ov --xino --verify
+>
+> To something like:
+> _unionmount_testsuite_run --ov --userns --xino --verify
+>
+> And we can easily get test coverage for all the test variants in
+> rootless containers.
+>
+> Apropos containers, if you take on this task, please consider
+> also implementing and testing idmapped overlayfs:
+> _unionmount_testsuite_run --ov --idmapped
+>
+> NOTE that this is idmapped overlayfs, not idmapped layers.
+> Those can already be tested by setting IDMAPPED_MOUNTS=3Dtrue.
+>
+> Thanks,
+> Amir.
