@@ -1,93 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262637;
-	b=ohgeWszW7Q6U+oyRa2sOQN7KhdJIFyQrSUT31Rhrrwd2Nw8axXjPbctmFDTbaVoWu0/s
-	 WP4r3U8Xo4VZAIcc2CgrE5Ci2jW57eiSuTkZJ0744iEOgzr63B+JzsdPcq+lKZBh29aSN
-	 Jz6xRUby9inXIgkzfqIRtJ/caLc+DAN8wDhE0Kl5w4ygpPqP33V9icumOaCq2SS4DK36S
-	 NO4hE6700hTtGNiERP32o9BUsYaHY23CvGdb5G5lC+cm837pmzx9D4sZNEC++qPC7dkgg
-	 BweT1/sgqvN+BNBT7tchy9iEvxMT/9IoYAI1JeReiC1myNFZP85peuSpd1B7/kandiw==
+	t=1798262654;
+	b=mYZh+NiPcJ/W+o52Vz8nt1U4CsTuF8ZZ0acPfSSpHqN3yDaRaZnyLabhkx7tpKG9OpYL
+	 Kpjv7bKKNjSoYK18lpmztbHbAFVCMNw03wJsGEo/VtMh5apjJejVfN6DUl6Rv8PweindP
+	 9LaZwbjCHN8CDZ+RvimV3KUuEjasgxn+X26TDugxiXYx2Bhfi/LSJSpqJKqH/KgrGvx7T
+	 AwaC3XyXI/MuJzJ2kahl7zWVHx3b3WdspcZvhGK8708dtGp3XCsitLP/3tAUqaB+ZYzwd
+	 dR4TmAgQx3mSPQdRxBrGr8x9mkQn6PpveS1Lj8v2JLEW6++I2JnBgJYWEH9z+vAh6BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-	b=M52v1U+oEbMu49fE0FR6cmBo9/J23zW7xbFX6fXI0esgLF3vaj66x4tpM6BpSjqgLCdF
-	 sv6+th0+KNQFgzJXgJ/MOrvgjmslxJUuXbLyNJRxgaTDveBJHJawxMCFYPIgByIO131zu
-	 lw5H02iwYZgIxPrgVrhwDoh66KvnQMymN/E0EGuLR4sN+ZeogkuraA5SvXVi+wT5MsxD+
-	 MicfQuqawlIu70ihNXiE4QCtWHRIb0opUyOdQamUQEqmMOP6yrJSqmb1CYCPce5Qyx+i7
-	 5gCGNF8EVpKciHGB0O0t6bQI7q4fV5wTp8p2dKSwimlYAhrx+ShzRUdCzyRFrpAdJKg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=utKMIkK3V0Pz7iVY1qQa02wyB3PcSazz/Eoh0Sl8nJM=;
+	b=mfSqZ3Q1KFlKhGbWn1+6uJsn2UCdSGU0RdQ94Lv41YfiYpyv/GQuhdXtxxsc2HxAh7h2
+	 AsbyzSnhUQW+c4DYHR6Dx4zS8LERbjnuENv7EU0Rbkvkq3ajpo7156TwKW6WkDX6sGUOc
+	 VEpMFnw9qppFTTDFDSAzWUUOS2wiAy2fymCtszxQTMUXUbmUgZcR9XJYXoTIJGLg6prwZ
+	 fV4PPLODtBmFikcbsWlYvHJK4TNVH0jvt94bf+VU3vdtTCuDgH1euQLh+1JtuwhxGlmlz
+	 ZXeC30rnrUJhXspO3HNwWlK4F0C1/mM/o+YcPw+kQRwp0FyNU1egsB9JHyx075hWE0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh1Hgfu8;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKK5gio4;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073D8606A31F
-	for <linux-unionfs@vger.kernel.org>; Sat, 26 Dec 2026 05:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073D8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7112A606A31A
+	for <linux-unionfs@vger.kernel.org>; Sat, 26 Dec 2026 05:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7112A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eh1Hgfu8
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aa699ce1cso6552557eec.1
-        for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 21:23:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zKK5gio4
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38d387cb0a3so389816eec.1
+        for <linux-unionfs@vger.kernel.org>; Fri, 25 Dec 2026 21:24:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262636; x=1798867436; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798262653; x=1798867453; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-        b=Eh1Hgfu8RlyqfiJYGB24P7Fec3UetOztNVqMypeKKpSHoMSyos+aYItsCAwZvWzlzL
-         PkHLD/sARXqbh7DnK8e008OMWmGUcEw3mW4Com7Fxd3DUg0VXSu/VAW8dvRwr9cBUeKB
-         UVbP/FeWAqimKXDAl2jVAt/67WisP9KB0HyBztr39pvOO6R253wXTAB4x6jqOaBbtzBm
-         lNnpWIIHSwhyBIIsN3p715NtYkT2/RsNyHfaTY2tEkQVKwjAbbVg1PEPDBGRlUroRm2N
-         Ky3WhZJm6sJ2Oaoio6ccaYqisPfeVV3YRnbOReONhCp4LjYDYXvWcxRiR1KCZ6bdXlrC
-         YEsw==
+        bh=utKMIkK3V0Pz7iVY1qQa02wyB3PcSazz/Eoh0Sl8nJM=;
+        b=zKK5gio4aFrshDK1Ony/U8FkQIx8cxwf+bShEU2S4goAzzTY5yePTflEc7olX5HKE2
+         BaumEuP09kbTlchkPLRF/C3tvhIIeHeOq+76FftcFGXx+sZNRbb+6Aa3tV8ffYrMFGbu
+         KxbPKS8u3HbpUm9bzj+3Ge+GyvSv4vPdz6BgYDZr08wx9Z9zfCyXFquUGxU6B1OxnUbB
+         HQjW7VkzKIGAAjqNJg4fhhy14kp/vqVsbwVtQQPAzM0QLS4J8fsXtqY2Yzq4Zt0jl1HT
+         j/3dE6G/K1P+vxFboKmhWP6kIbuPDAamlPAwzAPnmmaKxBTSYAu92AEIXBAduaoTDBsc
+         iU+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262636; x=1798867436;
+        d=1e100.net; s=20260707; t=1798262653; x=1798867453;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dz2DcDKDg91khpYkgGfQnBO7ByTHyabTWnC904sVQKU=;
-        b=yHxwDrTG/1iYnOdE2eCcLpMv0qEGK/TfS+k3Om44Fta/e58Xeb46j+HUYCJkmt3Gxb
-         AHAFSQYZozWJ8O/xbKtvb4n3xl9V9+0C+Gt7TDqq1qiVaMw+4vAh9XObZAc4arZVzij3
-         aAuh0Chbv01yNwzLnkJ3dLdwdTZh1LKqWso7Yq6NeU+osWNAmui7cCtsPzwfl5P1scez
-         dLEJCWOVnjJPRx6IA7aYBCZzMftXaSo3axhwzRMalNHSZ+E16lL+uTnVXHqH/xlEWkb6
-         qbJofmAnsOSJRpOvAfYYxKKLQ/mpUREorxFRktYb3p3gOm/B60YmysJgc55VdrrbLxKl
-         XMKA==
-X-Forwarded-Encrypted: i=1; AL+hErFXe9xIwYeyhuygTDBeOqL68XkR84pZ+aIo0tGg5ewlQD5inuRKMLdSJNScrBF7VlajO/SvnT5RmKPSZi6K@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHLAB/TxE5og59ICmgBhGpOzXYpLSFRb18bkGOEc6Xkn3CgWfl
-	SuLHNZcjguxR9YtMe4rGKcO5jDUUxycVyYTeHVzTsgwPvwYMhUemyC1HD4SOnyA6K/MlvA==
-X-Gm-Gg: AZFdTZeMOHgtdGEqIb/n5nQ0XYOok695gTfjIhpCSsKDVIPLvSbeNPTeQ0zI1toJjbn
-	M3djxmldoJ617aImAx1X7rNPbvnyjN53YKK0nAHcQJMh8i5p6nhj4w676yB8uzLRdfqwGgtqRbV
-	od3IHdqMfyIiGP6QPS/LcrgcnmZwlDK0mMXktqm8M1+ll/xbcXVisoxnzSBR5uRCCycGzvo4dgk
-	k4UT6FB/2um1evKrs+VFzY3rulneS8LgujEt2o7OwF6tNGt8ccNrFf/NdU5tNsPL1ODrut6AnRW
-	EUHdYNSP9nofy7H4eyaJpTgeeWixTcl1vMJb27mCLq+gL6NpIw0gU8K7r1aGwtqgbfd55B6AJLu
-	bzTkHVLpon7Dfdt/2vpnnrDs7jj2Qb7W6VUDF3evmT7LgwDQlPhkrpPCyxVIxB44i7Il3C7YuN4
-	P3JEyptPMzD4FBeWdgFmBA7bj3Ns1d7LnFksEhQ1SZE2ifsi/H260VqtUHV5z3b9UkZNCl9riEw
-	bkFmdQTDwSEATGMcoMXOQ0gMFaruGYwlRbIHuN4MwiGJMf3LKl+F3rXDHkbIhVgTFfmMq8wANy6
-	yrtVl5vCoXnM5S23/IjtWXObFOunPTpnH0RAjkA1tiaWpPp3rU/eHxQNSdJVi1nZToe6/ml2WRH
-	7zygiXl++05A=
-X-Received: by 2002:a05:693c:41cb:20b0:38d:2963:b845 with SMTP id 5a478bee46e88-38d2963bdafmr4850755eec.31.1798262635926;
-        Fri, 25 Dec 2026 21:23:55 -0800 (PST)
+        bh=utKMIkK3V0Pz7iVY1qQa02wyB3PcSazz/Eoh0Sl8nJM=;
+        b=Y/XwneKhgJ2Ayd1ZTVI7e1V/g2CwvRaejeG9Bo566lSA5V6ibqkj2pTAA0LQ0+W0CR
+         crM6Zx1hSqA6CDatAt257alVWSrIsO49AbkwNExUuXaNxR7RoXse8Al4byCqbay5Gowv
+         HTWpDb3kmAoUg4j9zJftOqBFw2c46uNpaV5Oj4LyU0xj7llR15BLJ5xvB+uD2hobilV4
+         Pl62jFihJ4IQSeAwy6o2auhrQ9lJVNWbwwvUWkLDgkmHvZrC01JYoSdQRyTcAC84MwQ9
+         6qxZqf3mMlhUi8zTCyKrbotqn+Ge6Uc3X/5awKvsMlIIhuyFiQhxg4h8svDW6MJw5mNT
+         hxZA==
+X-Gm-Message-State: AB4q+uGT0bQzBiGz7nqsJ4V47JoQcqUQHDwnzoyrjyvbS2SkQcLfIiXu
+	EAcNfQacXneX9mwVuiOXb0MBoXgE37Uofnc2G7C6PQ72Uxq7g1TytTlx
+X-Gm-Gg: AZFdTZem+cPj3nlqjb1f1mH5I3C+DcenIPLGprmqtBh53N+7g3X6k7e0R1gvxqqC1UL
+	jy7BfYc62Yl1hSS6vOKI2kEq8G6eLxrT1KCiuc2wcWWSBvQRvNdWdjnPylhD5CdXrL8dgY9nayN
+	tXcXQq2iCvXvCzBWjcyOXrjPv07YHzlsyCleKzb63hi4leoMlIVb98jMzdktTPGPdI6Y4GcQvzw
+	+FnySckp/G8uby2X5q5ZXyFsHjSta+KN6uq+NoxEeYW1r2EVzBsuOAEDYVYM5OpsP6nipI3wIaE
+	4+wRbcQDk6rxvDF3mr2mde4A3tctskvk4aExG8h9iTJJUxrPffCDWjL4z+DA/Mf02u4/tSaCfvh
+	Me6XljhlqrNLubACnBzTtEGlv7EhRUsaObZOWVHgaaH7xy4oCGi/q6enfSZaELbJIqPI4XO0Cvp
+	jcPDF1TjW7Ump9XqBBnjhwMahWTfARApIquXJJQ04sW53/8744xv3ACmEmDpRydO6Cey+HcQxg6
+	9pR9utR37iE7iJwESX0gn/2e+x9DrtW5+Qe5a60xd121nwDn494FqIefMmawtltCu/uTUaFHRUI
+	+oEcI0UN2p6lpVv+T0cKluwU2mjHDKOyP8uNanWaJ3Anfrx+GmObYt43UXug6q9WXJ5xSpZob8+
+	WVS9IiLfST1s=
+X-Received: by 2002:a05:7300:a199:b0:38a:4653:4fd6 with SMTP id 5a478bee46e88-38b27addb65mr21954771eec.15.1798262653421;
+        Fri, 25 Dec 2026 21:24:13 -0800 (PST)
 Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm53643896c88.2.2026.12.25.21.23.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm1825725eec.17.2026.12.25.21.24.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:23:55 -0800 (PST)
+        Fri, 25 Dec 2026 21:24:12 -0800 (PST)
 From: Qijun Xie <xqjun0315@gmail.com>
-To: linux-kselftest@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	shuah@kernel.org,
-	miklos@szeredi.hu,
-	amir73il@gmail.com
-Cc: josef@bacik.io
-Subject: [PATCH] selftests/ovl: test readdir on an idmapped overlay
-Date: Sat, 26 Dec 2026 05:23:52 +0000
-Message-ID: <20261226052352.212691-1-xqjun0315@gmail.com>
+To: amir73il@gmail.com,
+	miklos@szeredi.hu
+Cc: linux-unionfs@vger.kernel.org
+Subject: [PATCH] ovl: share upper file installation between files and directories
+Date: Sat, 26 Dec 2026 05:24:10 +0000
+Message-ID: <20261226052410.215346-1-xqjun0315@gmail.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-unionfs@vger.kernel.org
 List-Id: <linux-unionfs.vger.kernel.org>
@@ -100,97 +95,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading a directory does not require search permission.  On an
-idmapped overlay, however, readdir could silently omit a copied-up
-file from a merged directory.  The internal lookup to get the inode
-number checked search permission using the reader's mount idmap and
-failed when the directory owner was unmapped.
+Since commit 18e48d0e2c7b ("ovl: store upper real file in ovl_file
+struct"), regular files cache the upper file after copy up just as
+directories do. Both paths have to handle concurrent opens on the
+same overlay file: only one reference is kept and each losing opener
+must drop its own reference and use the cached file.
 
-Copy up a file before applying the idmap, then check that readdir
-lists it even though the reader cannot search the directory.
+Factor this into ovl_cache_upperfile() so that the publication and
+reference handling stay together. Leave the different open paths and
+error handling in the callers. Update the directory comment which
+still describes the old temporary file behaviour.
 
 Made with an AI coding assistant, reviewed by the submitter.
 
-Link: https://lore.kernel.org/r/20261217-b4-ovl-fixes-v1-3-96b0ddbee4fc@bacik.io
 Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
-Tested idmapped_mounts on x86-64 under QEMU:
+Tested on x86-64 under QEMU with four vCPUs, with and without the
+patch. For each of regular files, directories and metacopy files,
+ran 64 mount cycles with four threads calling fsync() on the same
+file descriptor after copy up. Each cycle closed the descriptor
+and unmounted the overlay. Both kernels also passed all 25 overlayfs
+kselftests without skips.
 
-  mainline (19ccdec18fd3):             8/9 passed
-  mainline + 99034f3aaca5 alone:       9/9 passed
-  linux-next (742bc5bf1c12):           9/9 passed
+In a separate instrumented build, confirmed that both paths dropped
+a racing open and that an injected -EACCES on open was not cached.
 
-Only idmapped_overlay.readdir failed on mainline.  The kernel logged:
-  overlayfs: failed to look up (file) for ino (-13)
+ fs/overlayfs/file.c      | 23 +++++++++++++++--------
+ fs/overlayfs/overlayfs.h |  1 +
+ fs/overlayfs/readdir.c   | 17 +++--------------
+ 3 files changed, 19 insertions(+), 22 deletions(-)
 
- .../filesystems/overlayfs/idmapped_mounts.c   | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
-
-diff --git a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-index bff3bc474..e0b9301fa 100644
---- a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-+++ b/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #define _GNU_SOURCE
- 
-+#include <dirent.h>
- #include <fcntl.h>
- #include <limits.h>
- #include <sched.h>
-@@ -283,6 +284,52 @@ TEST_F(idmapped_overlay, getattr)
- 	EXPECT_EQ(close(ovl), 0);
+diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+index 41a3daf3e..ba86e667f 100644
+--- a/fs/overlayfs/file.c
++++ b/fs/overlayfs/file.c
+@@ -114,4 +114,17 @@ void ovl_file_free(struct ovl_file *of)
  }
  
-+TEST_F(idmapped_overlay, readdir)
++/* Consume @upperfile and return a borrowed reference to the cached file. */
++struct file *ovl_cache_upperfile(struct file **slot, struct file *upperfile)
 +{
-+	char path[PATH_MAX];
-+	struct dirent *de;
-+	bool found = false;
-+	DIR *dir;
-+	int ovl;
++	struct file *old;
 +
-+	if (!ovl_supported())
-+		SKIP(return, "overlayfs not supported");
++	old = cmpxchg_release(slot, NULL, upperfile);
++	if (!old)
++		return upperfile;
 +
-+	/*
-+	 * Leave the upper directory owner outside the idmap so the reader
-+	 * can read the directory but cannot search it.
-+	 */
-+	snprintf(path, sizeof(path), "%s/u", self->base);
-+	ASSERT_EQ(chown(path, 0, 0), 0);
-+	ASSERT_EQ(chmod(path, 0744), 0);
-+	snprintf(path, sizeof(path), "%s/l/file", self->base);
-+	ASSERT_EQ(mknod(path, S_IFREG | 0644, 0), 0);
-+
-+	ovl = ovl_mount(self->base, false);
-+	ASSERT_GE(ovl, 0);
-+	/*
-+	 * Change the mode while we can still look up the file.  Copy-up
-+	 * makes the directory impure, so readdir looks up the copied-up
-+	 * file to get its inode number.
-+	 */
-+	ASSERT_EQ(fchmodat(ovl, "file", 0600, 0), 0);
-+	ASSERT_EQ(ovl_idmap(ovl), 0);
-+
-+	/* Reopen the mount fd, as even looking up "." needs search permission. */
-+	snprintf(path, sizeof(path), "/proc/self/fd/%d", ovl);
-+	dir = opendir(path);
-+	ASSERT_NE(dir, NULL);
-+	errno = 0;
-+	while ((de = readdir(dir))) {
-+		if (!strcmp(de->d_name, "file"))
-+			found = true;
-+	}
-+	EXPECT_EQ(errno, 0);
-+	EXPECT_TRUE(found);
-+	EXPECT_EQ(closedir(dir), 0);
-+	EXPECT_EQ(close(ovl), 0);
++	fput(upperfile);
++	return old;
 +}
 +
- /*
-  * Every creation path initializes the new owner through the mount idmap:
-  * created as caller id ID_NS, stored on the upper layer as overlay-final
+ static bool ovl_is_real_file(const struct file *realfile,
+ 			     const struct path *realpath)
+@@ -137,17 +150,11 @@ static struct file *ovl_real_file_path(const struct file *file,
+ 	if (unlikely(!ovl_is_real_file(realfile, realpath))) {
+ 		struct file *upperfile = READ_ONCE(of->upperfile);
+-		struct file *old;
+ 
+-		if (!upperfile) { /* Nobody opened upperfile yet */
++		if (!upperfile) {
+ 			upperfile = ovl_open_realfile(file, realpath);
+ 			if (IS_ERR(upperfile))
+ 				return upperfile;
+ 
+-			/* Store the upperfile for later */
+-			old = cmpxchg_release(&of->upperfile, NULL, upperfile);
+-			if (old) { /* Someone opened upperfile before us */
+-				fput(upperfile);
+-				upperfile = old;
+-			}
++			upperfile = ovl_cache_upperfile(&of->upperfile, upperfile);
+ 		}
+ 		/*
+diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+index 943291da8..72b0f9dcf 100644
+--- a/fs/overlayfs/overlayfs.h
++++ b/fs/overlayfs/overlayfs.h
+@@ -947,4 +947,5 @@ struct ovl_file;
+ struct ovl_file *ovl_file_alloc(struct file *realfile);
+ void ovl_file_free(struct ovl_file *of);
++struct file *ovl_cache_upperfile(struct file **slot, struct file *upperfile);
+ 
+ /* copy_up.c */
+diff --git a/fs/overlayfs/readdir.c b/fs/overlayfs/readdir.c
+index e15a3fcb2..eff27f0e5 100644
+--- a/fs/overlayfs/readdir.c
++++ b/fs/overlayfs/readdir.c
+@@ -1012,17 +1012,10 @@ static struct file *ovl_dir_open_realfile(const struct file *file,
+ }
+ 
+-/*
+- * Like ovl_real_fdget(), returns upperfile if dir was copied up since open.
+- * Unlike ovl_real_fdget(), this caches upperfile in file->private_data.
+- *
+- * TODO: use same abstract type for file->private_data of dir and file so
+- * upperfile could also be cached for files as well.
+- */
++/* Like regular files, cache the upper file if copied up since open. */
+ struct file *ovl_dir_real_file(const struct file *file, bool want_upper)
+ {
+-
+ 	struct ovl_dir_file *od = file->private_data;
+ 	struct dentry *dentry = file->f_path.dentry;
+-	struct file *old, *realfile = od->realfile;
++	struct file *realfile = od->realfile;
+ 
+ 	if (!OVL_TYPE_UPPER(ovl_path_type(dentry)))
+@@ -1042,9 +1035,5 @@ struct file *ovl_dir_real_file(const struct file *file, bool want_upper)
+ 				return realfile;
+ 
+-			old = cmpxchg_release(&od->upperfile, NULL, realfile);
+-			if (old) {
+-				fput(realfile);
+-				realfile = old;
+-			}
++			return ovl_cache_upperfile(&od->upperfile, realfile);
+ 		}
+ 	}
 -- 
 2.47.3
 
